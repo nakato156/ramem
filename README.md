@@ -19,16 +19,30 @@ release.
 
 ## Instalación
 
-RAMEM requiere Python 3.12. El nombre del paquete en PyPI es `ramem-cli` —`ramem` pertenece a otro
-proyecto—, pero el ejecutable conserva el nombre `ramem`.
+RAMEM requiere Python 3.12. **Todavía no está publicado en PyPI**: `pip install ramem-cli` no
+funciona por ahora, y `ramem` en PyPI pertenece a otro proyecto. Instálalo desde GitHub; el
+ejecutable se llama `ramem`.
 
 ```bash
 # Runtime recomendado: GGUF/llama.cpp
-uv tool install "ramem-cli[llama]"
+uv tool install "ramem-cli[llama] @ git+https://github.com/nakato156/ramem"
 
 # Alternativa de referencia para GPU
-uv tool install "ramem-cli[transformers]"
+uv tool install "ramem-cli[transformers] @ git+https://github.com/nakato156/ramem"
 ```
+
+Desde una copia local (desarrollo):
+
+```bash
+git clone https://github.com/nakato156/ramem.git
+cd ramem
+uv sync --extra dev --locked
+uv run ramem doctor
+uv run pytest
+```
+
+> **Pesos del generador:** `ramem model pull` descarga `nakato156/ramem-gemma-1b`, que aún no
+> es público en Hugging Face. Hasta que se publique, ese paso falla para usuarios externos.
 
 El embedder oficial, EmbeddingGemma, forma parte de la instalación base. Los pesos del generador
 se distribuyen por separado bajo los términos de Gemma.
