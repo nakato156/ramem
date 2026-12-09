@@ -111,3 +111,13 @@ datasets:
     function: test_only
     blocked: true
     notes: Select two or three small domains and verify each underlying license.
+  - name: SOC-2508-MULTI
+    version: a94d7b817488c8e201623e43186893f38335af45
+    url: https://huggingface.co/datasets/marcodsn/SOC-2508-MULTI
+    license: CC-BY-4.0
+    license_status: verified
+    authorized_splits: [train]
+    sha256: ab9dc2712a407c157637289b52759a8262bbf8b09463cc2b55a09e4bf435bab6
+    function: demo_only
+    blocked: false
+    notes: Synthetic multi-session chats (Qwen3-235B-A22B-Instruct-2507, July 2025; Spanish translation by gemma-3n-E4B-it). Used only by scripts/demo/soc_demo.py, which checks it shares no message or 13-gram with SQuAD-es train. Never use for training.

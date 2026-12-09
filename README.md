@@ -22,7 +22,11 @@ La implementación funcional de V1 está completa en la rama de desarrollo. El c
 almacenamiento conversacional, recuperación híbrida, REPL, backends de generación, administración,
 adaptadores de benchmark y gates automatizados. **Esto no equivale a una release publicada**:
 RaMem-Memory-ES sigue siendo un borrador de 10 casos, faltan el holdout revisado, las mediciones con
-100.000 mensajes, la comparación GGUF/BF16 y la publicación en PyPI/Hugging Face.
+100.000 mensajes, la comparación GGUF/BF16 y la publicación en PyPI. Los pesos ya están en Hugging
+Face como versión preliminar.
+
+Para ver RAMEM funcionando con conversaciones públicas e inventadas, y qué hace bien y qué no,
+mira [la demo](docs/demo.md).
 
 El estado verificable, los pendientes y la relación entre documentos están en
 [`docs/README.md`](docs/README.md). No se deben interpretar métricas smoke como evidencia de

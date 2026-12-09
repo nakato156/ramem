@@ -27,3 +27,6 @@ reports/figures/*
 !reports/figures/.gitkeep
 reports/model_cards/*
 !reports/model_cards/.gitkeep
+
+# Isolated data dir for the SOC demo (docs/demo.md)
+.demo-data/

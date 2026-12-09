@@ -79,14 +79,11 @@ def load_memory_benchmark(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
     return tuple(cases)
 
 
-def evaluate_memory_retrieval(
+def ingest_cases(
     service: ConversationService,
     cases: tuple[MemoryBenchmarkCase, ...],
-    *,
-    k: int = 10,
-) -> MemoryBenchmarkResult:
-    if k <= 0:
-        raise ValueError("k must be positive")
+) -> dict[tuple[str, str], str]:
+    """Store every case session and index it; map (corpus, source_id) to session id."""
     source_sessions: dict[tuple[str, str], str] = {}
     for case in cases:
         corpus_id = case.corpus_id or case.case_id
@@ -105,6 +102,18 @@ def evaluate_memory_retrieval(
                 for chunk in service.chunker.build_exchange_chunks(messages):
                     service.store.add_chunk(chunk)
     service.worker.process(limit=max(100, service.store.stats().chunks + 1))
+    return source_sessions
+
+
+def evaluate_memory_retrieval(
+    service: ConversationService,
+    cases: tuple[MemoryBenchmarkCase, ...],
+    *,
+    k: int = 10,
+) -> MemoryBenchmarkResult:
+    if k <= 0:
+        raise ValueError("k must be positive")
+    source_sessions = ingest_cases(service, cases)
 
     latencies: list[float] = []
     recalls: list[float] = []

@@ -101,6 +101,7 @@ module = [
   "ramem.cli.app",
   "ramem.generation.backends",
   "ramem.evaluation.generation",
+  "ramem.evaluation.benchmark_adapters",
   "ramem.evaluation.prepare",
   "ramem.generation.transformers",
   "ramem.memory.embeddings",
