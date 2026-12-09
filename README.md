@@ -5,6 +5,17 @@ SQLite, recupera evidencia relevante de conversaciones anteriores y responde con
 finetuneado mostrando citas `[D1]`, `[D2]`, etc. No ejecuta comandos, no inspecciona repositorios y
 no modifica archivos.
 
+## Cómo funciona
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/ramem-v1-flow-dark.svg">
+  <img src="docs/img/ramem-v1-flow.svg" alt="Flujo de un turno en RAMEM V1: 1) el usuario escribe en el REPL ramem; 2) el mensaje se guarda en SQLite antes de inferir; 3) se arma la consulta con el mensaje y los dos anteriores; 4) LanceDB busca en modo híbrido (EmbeddingGemma, FTS y RRF); 5) se deduplica, se aplica MMR y se ajusta al presupuesto de tokens; 6) se construye el prompt con la memoria como datos no confiables; 7) llama.cpp (GGUF Q4_K_M) o Transformers generan con ramem-gemma-1b descargado de Hugging Face; 8) se eliminan las citas [D#] inválidas; 9) la respuesta se guarda en SQLite; 10) el IndexWorker trocea el intercambio y actualiza LanceDB.">
+</picture>
+
+Cada paso numerado del diagrama corresponde a una etapa de `ConversationService.ask`. SQLite es la
+única fuente de verdad y el índice de LanceDB se puede reconstruir desde ella. El detalle está en
+[`docs/architecture.md`](docs/architecture.md).
+
 ## Estado del proyecto
 
 La implementación funcional de V1 está completa en la rama de desarrollo. El código incluye

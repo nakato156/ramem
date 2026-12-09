@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMEM V1 — cómo responde, paso a paso</title>
+<style>
+/* engineered-paper theme (cool near-white, one accent, mono labels)
+ * All colors/fonts flow through the :root tokens — tweak tokens, not scattered values. */
+:root {
+  color-scheme: light;
+  --color-paper:   oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.5% 0.005 252);
+  --color-rule:    oklch(93% 0.007 255);    /* graph-paper grid */
+  --color-rule-2:  oklch(83% 0.011 255);    /* hairline borders */
+  --color-muted:   oklch(56% 0.013 255);
+  --color-neutral: oklch(46% 0.015 255);    /* neutral edges */
+  --color-ink-2:   oklch(34% 0.018 257);
+  --color-ink:     oklch(24% 0.020 258);
+  --color-accent:  oklch(58% 0.20 256);     /* primary-flow edges, one signal color */
+  --color-graphite:oklch(24% 0.018 260);    /* dark tile for white/light logos */
+  /* group palette A — warm vendor (e.g. Cloudflare/AWS orange). Retune hue per vendor. */
+  --color-g1:      oklch(68% 0.15 55);
+  --color-g1-soft: oklch(78% 0.12 55);
+  --color-g1-ink:  oklch(52% 0.14 50);
+  --color-g1-tint: oklch(96.5% 0.015 60 / .5);
+  /* group palette B — accent-family (repo/tooling groups) */
+  --color-accent-soft: oklch(58% 0.20 256 / .45);
+  --color-accent-tint: oklch(97% 0.012 256 / .5);
+  /* JP glyphs: name JP faces explicitly — bare sans-serif fallback on Linux picks Chinese-variant CJK */
+  --font-display: "Geist", "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --radius-card: 10px; --radius-tile: 12px;
+  /* translucent veil behind node label text: matches paper on plain canvas, blends into
+     group tints instead of punching an off-color rectangle through them */
+  --color-veil: oklch(98.5% 0.004 250 / .78);
+}
+/* Dark variant: set data-theme="dark" on <html>. Tiles stay white — brand logos are drawn
+   for light grounds. Everything (arrowheads via context-stroke, legend via border-color)
+   follows the tokens, so toggling the attribute is all it takes. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper:   oklch(18% 0.012 255);
+  --color-paper-2: oklch(22% 0.014 255);
+  --color-rule:    oklch(24% 0.013 255);
+  --color-rule-2:  oklch(38% 0.018 255);
+  --color-muted:   oklch(65% 0.014 255);
+  --color-neutral: oklch(72% 0.012 255);
+  --color-ink-2:   oklch(85% 0.010 255);
+  --color-ink:     oklch(94% 0.008 255);
+  --color-accent:  oklch(70% 0.16 256);
+  --color-graphite:oklch(31% 0.020 260);
+  --color-g1:      oklch(70% 0.14 55);
+  --color-g1-soft: oklch(58% 0.11 55);
+  --color-g1-ink:  oklch(78% 0.12 55);
+  --color-g1-tint: oklch(26% 0.030 60 / .40);
+  --color-accent-soft: oklch(70% 0.16 256 / .5);
+  --color-accent-tint: oklch(28% 0.045 256 / .35);
+  --color-veil: oklch(18% 0.012 255 / .78);
+}
+@font-face { font-family:"Geist"; font-style:normal; font-weight:100 900; font-display:swap;
+  src:url(data:font/woff2;base64,%%FONT_DISPLAY%%) format("woff2"); }
+@font-face { font-family:"JetBrains Mono"; font-style:normal; font-weight:100 800; font-display:swap;
+  src:url(data:font/woff2;base64,%%FONT_JBM%%) format("woff2"); }
+/* JetBrains Mono reads cramped at 9.5–11px; open every mono label slightly */
+.kicker, .node .role, .el, .legend, .foot { letter-spacing: 0.04em; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { overflow-x: clip; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+.page { width: fit-content; max-width: 100%; margin: 0 auto; }
+
+.head { display:grid; grid-template-columns: 1fr auto; gap: var(--space-lg); align-items:end;
+  padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-rule-2); margin-bottom: var(--space-lg); }
+.kicker { font-family: var(--font-mono); font-size: 11px;
+  color: var(--color-accent); margin-bottom: var(--space-sm); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: -0.005em; line-height: 1.2; }
+.lede { max-width: 300px; font-size: 12px; line-height: 1.7; color: var(--color-neutral); padding-bottom: 2px; }
+@media (max-width: 680px) { .head { grid-template-columns: 1fr; align-items:start; } .lede { max-width:none; } }
+
+.scroller { overflow-x: auto; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
+/* CANVAS SIZE: set width/height here AND on svg.edges AND its viewBox — keep the three in sync */
+.canvas { position: relative; width: 1270px; height: 740px; background: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px; }
+
+.group { position:absolute; border-radius: var(--radius-tile); }
+/* group labels are names like node names (display font), written in the brand's own case.
+   They sit inside the top-left corner, so the border stays unbroken and needs no mask */
+.g-label { position:absolute; top:12px; left:12px; display:flex; align-items:center; gap:6px;
+  font-family: var(--font-display); font-size: 12px; font-weight: 600;
+  color: var(--color-neutral); white-space: nowrap; }
+.g-label img { width: 14px; height: 14px; }
+/* group labels sit on the group's tint, not on a white tile: in the dark theme swap in the brand's own
+   dark-theme logo (lt/dk pair), or give a mark with black parts a white plate */
+.g-label img.dk, .tile img.dk { display:none; }
+[data-theme="dark"] .g-label img.lt, [data-theme="dark"] .tile img.lt { display:none; }
+[data-theme="dark"] .g-label img.dk, [data-theme="dark"] .tile img.dk { display:block; }
+[data-theme="dark"] .g-label img.plate { background:#fff; border-radius:3px; padding:2px; width:18px; height:18px; }
+.group.ga { border:1.5px solid var(--color-g1); background: var(--color-g1-tint); }
+.group.ga-nested { border:1.5px dashed var(--color-g1-soft); }
+.group.gb { border:1.5px solid var(--color-accent-soft); background: var(--color-accent-tint); }
+.group.ga > .g-label, .group.ga-nested > .g-label { color: var(--color-g1-ink); }
+.group.gb > .g-label { color: var(--color-accent); }
+.group.aws { border:1.5px solid var(--color-ink); border-radius:0; }
+.group.aws > .g-label { top:-1.5px; left:-1.5px; gap:8px; color: var(--color-ink); }
+.group.aws > .g-label img { width:30px; height:30px; }
+.group.aws.az > .g-label { top:8px; left:12px; }
+.group.aws.region, .group.aws.az { border-color:#00A4A6; border-style:dashed; }
+.group.aws.vpc { border-color:#8C4FFF; }
+.group.aws.private { border-color:#00A4A6; }
+.group.aws.public { border-color:#7AA116; }
+.group.gcp { border:1.5px solid #4285F4; border-radius:6px; }
+.group.azure { border:1.5px solid #0078D4; border-radius:6px; }
+.group.gcp > .g-label, .group.azure > .g-label { gap:8px; color: var(--color-ink); }
+.group.gcp > .g-label img, .group.azure > .g-label img { width:20px; height:20px; }
+.group.gcp.region, .group.azure.region { border-color: var(--color-rule-2); background: var(--color-paper-2); }
+.group.gcp.vpc { border:1.5px dashed var(--color-ink-2); }
+.group.gcp.subnet { border:1px dashed var(--color-neutral); }
+.group.gcp.zone { border-color:#34A853; }
+.group.azure.rg { border:1.5px dashed #0096D7; }
+.group.azure.vnet { border:1.5px solid #A4CBFB; }
+.group.azure.subnet { border:1px solid #A4CBFB; }
+.group.azure.zone { border-color:#FFD965; }
+
+.node { position:absolute; width:132px; text-align:center; }
+.tile { width:60px; height:60px; margin:0 auto; border-radius: var(--radius-tile);
+  background:#fff; border:1px solid var(--color-rule-2); display:grid; place-items:center;
+  box-shadow: 0 1px 2px oklch(24% 0.02 258 / 0.05); transition: border-color .15s cubic-bezier(0.16,1,0.3,1); }
+.node:hover .tile { border-color: var(--color-accent); }
+.tile img { width:34px; height:34px; object-fit:contain; }
+.tile.wide img { width:44px; }                       /* wide-aspect logos */
+.tile.dark { background: var(--color-graphite); border-color: var(--color-graphite); }  /* white/light logos */
+.tile.bare { background:none; border:none; box-shadow:none; }
+.tile.bare img { width:60px; height:60px; }
+.tile.bare.res img { width:44px; height:44px; }
+.node .name { font-family: var(--font-display); font-weight:600; font-size:13px; margin-top: var(--space-sm); letter-spacing:0; }
+.node .role { font-family: var(--font-mono); font-size:9.5px; color: var(--color-muted); margin-top:2px; }
+/* veil behind label spans: crossing edges/grid fade behind text; translucent so it
+   blends into group tints (a solid paper rectangle looks pasted-on inside tinted groups) */
+.node .name span, .node .role span { background: var(--color-veil); backdrop-filter: blur(1.5px);
+  padding: 0 var(--space-xs); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+svg.edges { position:absolute; inset:0; width:1270px; height:740px; pointer-events:none; }
+.e  { stroke: var(--color-accent); stroke-width:1.6; fill:none; }   /* primary flow */
+.n  { stroke: var(--color-neutral); stroke-width:1.4; fill:none; }  /* internal */
+path.aws { stroke: var(--color-ink); stroke-width:1.6; fill:none; }
+.dash { stroke-dasharray:4 5; }                                     /* dev / deploy */
+.el { font-family: var(--font-mono); font-size:10.5px; fill: var(--color-neutral);
+  paint-order: stroke; stroke: var(--color-paper); stroke-width:4px; stroke-linejoin:round; }  /* halo */
+.el.a { fill: var(--color-accent); }
+
+.legend { display:flex; gap: var(--space-lg); align-items:center; margin-top: var(--space-md);
+  font-family: var(--font-mono); font-size:10px; color: var(--color-muted); flex-wrap:wrap; }
+.legend .sw { display:inline-block; width:30px; vertical-align:middle; margin-right:6px;
+  border-top:1.6px solid var(--color-accent); }
+.legend .sw.n { border-color: var(--color-neutral); border-top-width:1.4px; }
+.legend .sw.dash { border-top-style: dashed; }
+
+.foot { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2);
+  display:flex; justify-content:space-between; gap: var(--space-md); flex-wrap:wrap;
+  font-family: var(--font-mono); font-size:10px; color: var(--color-muted); }
+.foot a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 2px; }
+.foot a:hover { color: var(--color-accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <div>
+      <div class="kicker">ramem · V1 · flujo de un turno</div>
+      <h1>Cómo responde RAMEM V1, paso a paso</h1>
+    </div>
+    <p class="lede">Cada mensaje se guarda antes de inferir. La memoria se recupera de conversaciones pasadas y la respuesta cita evidencias [D#].</p>
+  </header>
+
+  <div class="scroller">
+  <div class="canvas">
+
+    <!-- GROUPS ============================================================ -->
+    <div class="group gb" style="left:30px; top:50px; width:320px; height:210px;">
+      <div class="g-label">Terminal</div>
+    </div>
+    <div class="group gb" style="left:370px; top:50px; width:510px; height:210px;">
+      <div class="g-label">Contexto · ConversationService</div>
+    </div>
+    <div class="group ga" style="left:170px; top:310px; width:470px; height:400px;">
+      <div class="g-label">Memoria local</div>
+    </div>
+    <div class="group ga" style="left:910px; top:50px; width:330px; height:470px;">
+      <div class="g-label"><img class="lt" src="%%ICON_llamacpp%%" alt=""><img class="dk" src="%%ICON_llamacpp_dark%%" alt="">Generador</div>
+    </div>
+
+    <!-- EDGES ============================================================= -->
+    <svg class="edges" viewBox="0 0 1270 740" aria-hidden="true">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <!-- 1 usuario -> CLI -->
+      <path class="e" d="M154 140 H226" marker-end="url(#ar)"/>
+      <text class="el a" x="190" y="132" text-anchor="middle">mensaje</text>
+      <!-- 2 CLI -> SQLite -->
+      <path class="e" d="M285 214 V366" marker-end="url(#ar)"/>
+      <text class="el a" x="295" y="290">guarda</text>
+      <!-- 3 CLI -> consulta -->
+      <path class="e" d="M294 140 H426" marker-end="url(#ar)"/>
+      <text class="el a" x="398" y="132" text-anchor="middle">texto</text>
+      <!-- 4 consulta -> LanceDB -> selección -->
+      <path class="e" d="M460 214 V280 H535 V366" marker-end="url(#ar)"/>
+      <text class="el a" x="497" y="273" text-anchor="middle">busca</text>
+      <path class="e" d="M565 366 V295 H640 V214" marker-end="url(#ar)"/>
+      <text class="el a" x="650" y="252">candidatos</text>
+      <!-- 5 selección -> prompt -->
+      <path class="e" d="M674 140 H756" marker-end="url(#ar)"/>
+      <text class="el a" x="715" y="132" text-anchor="middle">contexto</text>
+      <!-- 6 prompt -> llama.cpp -->
+      <path class="e" d="M824 140 H966" marker-end="url(#ar)"/>
+      <text class="el a" x="852" y="132" text-anchor="middle">prompt</text>
+      <!-- 7 llama.cpp -> citas -->
+      <path class="e" d="M945 214 V400 H824" marker-end="url(#ar)"/>
+      <text class="el a" x="955" y="300">respuesta</text>
+      <!-- 9 citas -> SQLite -->
+      <path class="e" d="M790 474 V510 H300 V476" marker-end="url(#ar)"/>
+      <text class="el a" x="690" y="502" text-anchor="middle">guarda respuesta</text>
+      <!-- pesos del modelo -->
+      <path class="n" d="M1050 366 V214" marker-end="url(#ar)"/>
+      <path class="n" d="M1100 366 V214" marker-end="url(#ar)"/>
+      <text class="el" x="1075" y="300" text-anchor="middle">pesos</text>
+      <!-- embeddings -->
+      <path class="n" d="M550 556 V476" marker-end="url(#ar)"/>
+      <text class="el" x="560" y="540">embeddings</text>
+      <!-- 10 indexación tras el turno -->
+      <path class="n dash" d="M260 474 V556" marker-end="url(#ar)"/>
+      <text class="el" x="250" y="532" text-anchor="end">chunks</text>
+      <path class="n dash" d="M294 590 H420 V400 H516" marker-end="url(#ar)"/>
+      <text class="el" x="468" y="392" text-anchor="middle">upsert</text>
+      <!-- instalación del modelo -->
+      <path class="n dash" d="M1075 556 V476" marker-end="url(#ar)"/>
+      <text class="el" x="1085" y="540">model pull</text>
+    </svg>
+
+    <!-- NODES ============================================================= -->
+    <div class="node" style="left:54px;top:110px">
+      <div class="tile"><img src="%%ICON_user%%" alt=""></div>
+      <div class="name"><span>Usuario</span></div><div class="role"><span>terminal</span></div>
+    </div>
+    <div class="node" style="left:194px;top:110px">
+      <div class="tile"><img src="%%ICON_cli%%" alt=""></div>
+      <div class="name"><span>1 · ramem</span></div><div class="role"><span>REPL · Typer + Rich</span></div>
+    </div>
+    <div class="node" style="left:394px;top:110px">
+      <div class="tile"><img src="%%ICON_query%%" alt=""></div>
+      <div class="name"><span>3 · Consulta</span></div><div class="role"><span>mensaje + 2 previos</span></div>
+    </div>
+    <div class="node" style="left:574px;top:110px">
+      <div class="tile"><img src="%%ICON_mmr%%" alt=""></div>
+      <div class="name"><span>5 · Selección</span></div><div class="role"><span>dedup · MMR · tokens</span></div>
+    </div>
+    <div class="node" style="left:724px;top:110px">
+      <div class="tile"><img src="%%ICON_prompt%%" alt=""></div>
+      <div class="name"><span>6 · Prompt</span></div><div class="role"><span>MEMORIA no confiable</span></div>
+    </div>
+    <div class="node" style="left:934px;top:110px">
+      <div class="tile"><img src="%%ICON_llamacpp%%" alt=""></div>
+      <div class="name"><span>7 · llama.cpp</span></div><div class="role"><span>GGUF Q4_K_M</span></div>
+    </div>
+    <div class="node" style="left:1084px;top:110px">
+      <div class="tile"><img src="%%ICON_huggingface%%" alt=""></div>
+      <div class="name"><span>Transformers</span></div><div class="role"><span>alternativa GPU</span></div>
+    </div>
+
+    <div class="node" style="left:194px;top:370px">
+      <div class="tile"><img src="%%ICON_sqlite%%" alt=""></div>
+      <div class="name"><span>2 · 9 · SQLite</span></div><div class="role"><span>fuente canónica</span></div>
+    </div>
+    <div class="node" style="left:484px;top:370px">
+      <div class="tile"><img src="%%ICON_lancedb%%" alt=""></div>
+      <div class="name"><span>4 · LanceDB</span></div><div class="role"><span>denso + FTS + RRF</span></div>
+    </div>
+    <div class="node" style="left:724px;top:370px">
+      <div class="tile"><img src="%%ICON_cite%%" alt=""></div>
+      <div class="name"><span>8 · Citas</span></div><div class="role"><span>quita [D#] inválidas</span></div>
+    </div>
+    <div class="node" style="left:1009px;top:370px">
+      <div class="tile"><img src="%%ICON_gemma%%" alt=""></div>
+      <div class="name"><span>ramem-gemma-1b</span></div><div class="role"><span>Gemma 1B finetuneado</span></div>
+    </div>
+
+    <div class="node" style="left:194px;top:560px">
+      <div class="tile"><img src="%%ICON_jobs%%" alt=""></div>
+      <div class="name"><span>10 · IndexWorker</span></div><div class="role"><span>index_jobs → LanceDB</span></div>
+    </div>
+    <div class="node" style="left:484px;top:560px">
+      <div class="tile"><img src="%%ICON_gemma%%" alt=""></div>
+      <div class="name"><span>EmbeddingGemma</span></div><div class="role"><span>300M · Matryoshka</span></div>
+    </div>
+    <div class="node" style="left:1009px;top:560px">
+      <div class="tile"><img src="%%ICON_huggingface%%" alt=""></div>
+      <div class="name"><span>Hugging Face</span></div><div class="role"><span>SHA-256 verificado</span></div>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="sw"></span>turno de chat (pasos 1–9)</span>
+    <span><span class="sw n"></span>uso interno</span>
+    <span><span class="sw n dash"></span>después del turno / instalación</span>
+  </div>
+
+  <div class="foot">
+    <span>RAMEM V1 · detalle en docs/architecture.md</span>
+    <span>icons: svgl / Lucide / logos oficiales de LanceDB, llama.cpp (ggml-org) y Gemma (Google DeepMind) · made with <a href="https://github.com/caru-ini/stack-diagram" target="_blank" rel="noopener">stack-diagram</a></span>
+  </div>
+
+</div>
+</body>
+</html>
