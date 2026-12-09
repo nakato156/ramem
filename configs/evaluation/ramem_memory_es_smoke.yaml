@@ -20,7 +20,7 @@ context:
   total_token_budget: 4096
 generation:
   provider: auto
-  model_id: nakato156/ramem-gemma-1b
+  model_id: Percep3/ramem-gemma-1b
   model_revision: main
   gguf_filename: ramem-gemma-1b-q4_k_m.gguf
   load_in_4bit: true

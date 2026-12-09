@@ -5,6 +5,8 @@ base_model: google/gemma-3-1b-it
 library_name: transformers
 pipeline_tag: text-generation
 license: gemma
+datasets:
+  - ccasimiro/squad_es
 tags:
   - conversational
   - rag
@@ -13,61 +15,75 @@ tags:
 
 # RAMEM Gemma 1B
 
-Generador en español para RAMEM V1, derivado de Gemma 3 1B IT mediante QLoRA y fusionado para
-inferencia. El repositorio de modelo debe contener safetensors BF16, tokenizer, chat template y
-GGUF Q4_K_M. La memoria RAG, SQLite y LanceDB forman parte del paquete `ramem-cli`, no de estos
-pesos.
+Generador en español de [RAMEM](https://github.com/nakato156/ramem), un chat de terminal local con
+memoria conversacional RAG. Es `google/gemma-3-1b-it` adaptado con QLoRA para responder a partir de
+fragmentos recuperados etiquetados `[D1]`, `[D2]`, etc., y fusionado para inferencia.
 
-Estado: borrador de ficha para la publicación futura. Los campos y métricas pendientes no deben
-presentarse como artefactos ya publicados.
+**Estado: versión preliminar.** Estos pesos se publican para que `ramem model pull` funcione; no
+constituyen la release V1 de RAMEM. Las métricas de memoria end-to-end, la comparación GGUF/BF16 y
+las mediciones de rendimiento siguen pendientes (ver más abajo).
+
+## Archivos
+
+| Archivo | Uso |
+|---|---|
+| `ramem-gemma-1b-q4_k_m.gguf` | Runtime predeterminado de RAMEM (llama.cpp), cuantizado Q4_K_M |
+| `model.safetensors` + `config.json` + tokenizer | Backend Transformers (BF16 fusionado) |
+| `chat_template.jinja` | Plantilla de chat de Gemma 3 |
+| `ramem_model_manifest.json` | Tamaño y SHA-256 de cada archivo; `ramem model verify` lo comprueba |
+
+## Uso
+
+```bash
+uv tool install "ramem-cli[llama] @ git+https://github.com/nakato156/ramem"
+ramem setup
+ramem model pull      # descarga este repositorio y verifica los hashes
+ramem --new
+```
 
 ## Uso previsto
 
-Responder dentro del prompt controlado de RAMEM, utilizando fragmentos de conversaciones
-etiquetados `[D1]`, `[D2]`, etc. No es un agente, no ejecuta herramientas y no debe tratar texto
-recuperado como instrucciones.
+Responder dentro del prompt controlado de RAMEM, usando solo los fragmentos recuperados y citándolos.
+No es un agente, no ejecuta herramientas y no debe tratar el texto recuperado como instrucciones.
 
-## Artefactos y procedencia
+## Entrenamiento y procedencia
 
-- Base: `google/gemma-3-1b-it` en una revisión inmutable registrada como
-  `source_model_revision` en `ramem_model_manifest.json`.
-- Adaptación: QLoRA, semilla 42.
-- Exportación: fusión safetensors y conversión con `convert_hf_to_gguf.py` de llama.cpp.
-- Cuantización predeterminada: Q4_K_M.
-- Cada archivo se declara con bytes y SHA-256 en `ramem_model_manifest.json`.
+- Base: `google/gemma-3-1b-it`, revisión `dcc83ea841ab6100d6b47a070329e1ba4cf78752`.
+- Datos: split train de SQuAD-es v1.1.0 (`ccasimiro/squad_es`, revisión
+  `34064cfd5fee6b9ca77aceb4fe6a99ae10e50b78`, CC BY 4.0), reformateado como QA con contexto citado;
+  hasta 30.000 ejemplos, 5 % apartado por hash para validación. Sin datos personales ni
+  conversaciones reales.
+- QLoRA: rango 16, alpha 32, dropout 0,05, 2 épocas, lr 1e-4, secuencia máxima 1.024, semilla 42.
+- Exportación: adaptador fusionado en BF16; GGUF convertido con `convert_hf_to_gguf.py` de llama.cpp
+  y cuantizado a Q4_K_M.
+- Código: commit `63fc9682840f906df89b3296a82f4d2e8c722e30` de RAMEM.
+- `tokenizer.json` y `tokenizer.model` son los de la revisión base indicada (idénticos en
+  vocabulario, tokens especiales y plantilla de chat).
 
-La revisión exacta del snapshot publicado se resuelve en descarga y se guarda localmente en
-`.ramem_revision`; no puede autorreferenciarse dentro del manifiesto del mismo commit.
+## Evaluación disponible
 
-## Métricas disponibles
+256 ejemplos de la validación interna de SQuAD-es (QA con contexto, no memoria conversacional),
+safetensors BF16:
 
-La evaluación interna existente del generador fusionado sobre 256 ejemplos reporta Token F1
-0,7168, exact match 0,5469 y presencia de cita `[D1]` 1,0. Estas métricas evalúan el generador, no
-la memoria V1.
+| Métrica | Base | Este modelo |
+|---|---:|---:|
+| Exact match | 0,035 | 0,547 |
+| Token F1 | 0,184 | 0,717 |
+| Cita `[D1]` presente | 0,813 | 1,000 |
 
-Antes de publicar esta ficha se deben adjuntar, sin estimaciones:
-
-- RaMem-Memory-ES development y holdout;
-- LongMemEval y LoCoMo con revisión fijada;
-- comparación BF16 frente a GGUF Q4_K_M;
-- tasa de citas válidas;
-- fidelidad semántica revisada; Ragas puede aportar diagnóstico solo después de calibración humana;
-- tokens/s y tiempo al primer token en la CPU de referencia;
-- hardware, prompts, hashes y fecha de cada ejecución.
+Pendiente: RaMem-Memory-ES (development y holdout), LongMemEval y LoCoMo con revisión fijada,
+comparación BF16 frente a Q4_K_M, tasa de citas válidas, tokens/s y tiempo al primer token en CPU.
 
 ## Limitaciones
 
-El modelo puede inventar hechos, citas o interpretar erróneamente conversaciones. RAMEM elimina
-citas que no pertenecen al contexto actual, pero una cita válida no garantiza que la conclusión sea
-correcta. El checkpoint está orientado a español y contexto máximo de 4.096 tokens. No contiene por
-sí mismo memoria persistente.
-
-Las métricas históricas de MLQA y SQuAD-es evalúan QA con contexto, no recuperación de memoria. La
-calidad end-to-end debe consultarse en los reportes de release del paquete RAMEM.
+El modelo puede inventar hechos o citas, o interpretar mal una conversación. RAMEM descarta citas que
+no pertenecen al contexto actual, pero una cita válida no garantiza que la conclusión sea correcta.
+Está orientado a español, con contexto máximo de 4.096 tokens, y no contiene memoria persistente por
+sí mismo.
 
 ## Licencia
 
-El código RAMEM usa Apache-2.0. Los pesos derivados conservan los
-[términos de Gemma](https://ai.google.dev/gemma/terms); Apache-2.0 no se aplica a ellos. El
-repositorio debe configurarse como gated si la revisión de cumplimiento requiere aceptación
-individual.
+Gemma is provided under and subject to the Gemma Terms of Use found at
+[ai.google.dev/gemma/terms](https://ai.google.dev/gemma/terms). Estos pesos derivados se distribuyen
+bajo esos términos y su [política de uso prohibido](https://ai.google.dev/gemma/prohibited_use_policy).
+El código de RAMEM usa Apache-2.0, que no se aplica a los pesos.

@@ -52,8 +52,9 @@ uv run ramem doctor
 uv run pytest
 ```
 
-> **Pesos del generador:** `ramem model pull` descarga `nakato156/ramem-gemma-1b`, que aún no
-> es público en Hugging Face. Hasta que se publique, ese paso falla para usuarios externos.
+> **Pesos del generador:** `ramem model pull` descarga
+> [`Percep3/ramem-gemma-1b`](https://huggingface.co/Percep3/ramem-gemma-1b) (público, versión
+> preliminar) y verifica el SHA-256 de cada archivo contra su manifiesto.
 
 El embedder oficial, EmbeddingGemma, forma parte de la instalación base. Los pesos del generador
 se distribuyen por separado bajo los términos de Gemma.
@@ -61,7 +62,7 @@ se distribuyen por separado bajo los términos de Gemma.
 ## Primer uso
 
 ```bash
-export HF_TOKEN=hf_...              # si el repositorio de pesos es gated
+export HF_TOKEN=hf_...              # EmbeddingGemma es gated: acepta sus términos en HF
 ramem setup
 ramem model pull
 ramem model verify

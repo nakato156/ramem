@@ -32,7 +32,7 @@ pendientes. Una casilla solo se marca con evidencia reproducible, no por existen
 - [ ] Pérdida Q4 ≤2 puntos Token F1 frente a BF16.
 - [ ] CPU ≥5 tokens/s y primer token <5 s en máquina documentada.
 - [ ] Model card, métricas, términos de Gemma y gating revisados.
-- [ ] Repositorio Hugging Face publicado; `model pull` resuelve y verifica un SHA inmutable.
+- [x] Repositorio Hugging Face publicado (`Percep3/ramem-gemma-1b`, versión preliminar); `model pull` resuelve y verifica un SHA inmutable.
 
 ## Sistema
 

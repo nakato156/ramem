@@ -47,7 +47,7 @@ class ContextConfig(StrictConfig):
 
 class GenerationConfig(StrictConfig):
     provider: str = "auto"
-    model_id: str = "nakato156/ramem-gemma-1b"
+    model_id: str = "Percep3/ramem-gemma-1b"
     model_revision: str = "main"
     gguf_filename: str = "ramem-gemma-1b-q4_k_m.gguf"
     gguf_path: Path | None = None

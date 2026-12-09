@@ -12,7 +12,7 @@ pendientes y figuran en `docs/release.md`.
 
 ```bash
 python scripts/export/build_release_manifest.py artifacts/export/release \
-  --repo-id nakato156/ramem-gemma-1b \
+  --repo-id Percep3/ramem-gemma-1b \
   --source-model-revision COMMIT_HF_BASE_INMUTABLE \
   --source-commit COMMIT_GIT
 ```
