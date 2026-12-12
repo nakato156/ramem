@@ -1,0 +1,26 @@
+tasks:
+- id: validate-memory-evaluator
+  title: Evaluator sanity checks using reviewed, source-traceable development rows
+  status: draft
+  prior_progress: blocked_pending_real_dev_data
+- id: measure-isolated-generator
+  title: Isolated model baseline
+  status: draft
+  prior_progress: blocked_pending_data_review
+- id: compare-document-retrieval
+  title: Lexical vs dense vs hybrid retrieval
+  status: draft
+  prior_progress: skeleton_ready
+  reference: docs/archive/retrieval_evaluation.md
+- id: compare-embedding-dimensions
+  title: Embedding dimension ablation
+  status: draft
+  prior_progress: planned
+- id: compare-conversation-chunking
+  title: Chunking ablation
+  status: draft
+  prior_progress: planned
+- id: compare-context-budgets
+  title: Top-k and context-budget ablation
+  status: draft
+  prior_progress: planned

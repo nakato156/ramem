@@ -3,5 +3,17 @@ repos:
     rev: v0.12.4
     hooks:
       - id: ruff-check
+        stages: [pre-commit]
         args: [--fix]
       - id: ruff-format
+        stages: [pre-commit]
+  - repo: local
+    hooks:
+      - id: evaluation-backlog
+        name: Validate evaluation backlog before push
+        entry: python scripts/evaluate/evaluation_backlog.py check
+        language: python
+        additional_dependencies: [PyYAML==6.0.2]
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
