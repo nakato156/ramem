@@ -19,3 +19,8 @@
 
 - Usa palabras claras y directas. Prefiere términos completos cuando faciliten la comprensión.
 - Define cada acrónimo, abreviatura o etiqueta de nomenclatura antes de utilizarlo; por ejemplo, explica el significado de `SERO`, `E1` o `E6` antes de mencionarlos como identificadores. No introduzcas etiquetas que no sean necesarias.
+
+# Commits
+
+- Usa Conventional Commits: comienza el asunto con un tipo como `feat:`, `fix:`, `docs:`, `refactor:` o `test:`, seguido de una descripción breve en inglés y en imperativo. Añade un alcance entre paréntesis cuando aporte claridad, por ejemplo `fix(retrieval):`.
+- Agrupa los cambios relacionados en commits pequeños y coherentes.
