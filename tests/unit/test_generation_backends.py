@@ -194,3 +194,15 @@ def test_auto_backend_is_always_gguf(
 
     assert isinstance(backend, _Backend)
     assert observed["path"] == tmp_path / "ramem-gemma-1b-q4_k_m.gguf"
+
+
+def test_llama_backend_rejects_requested_gpu_without_offload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setitem(
+        sys.modules,
+        "llama_cpp",
+        types.SimpleNamespace(Llama=_FakeLlama, llama_supports_gpu_offload=lambda: False),
+    )
+    with pytest.raises(RuntimeError, match="no admite aceleración GPU"):
+        LlamaCppBackend(tmp_path / "model.gguf", GenerationConfig(gpu_layers=-1))

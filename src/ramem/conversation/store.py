@@ -259,6 +259,8 @@ class ConversationStore:
         session_id: UUID | str,
         role: str,
         content: str,
+        *,
+        created_at: datetime | None = None,
     ) -> ConversationMessage:
         normalized = content.strip()
         if not normalized:
@@ -283,7 +285,7 @@ class ConversationStore:
                 sequence=sequence,
                 role=cast(Literal["user", "assistant"], role),
                 content=normalized,
-                created_at=now,
+                created_at=created_at or now,
                 content_hash=digest,
             )
             connection.execute(
@@ -393,7 +395,7 @@ class ConversationStore:
                 FROM memory_chunks_fts
                 JOIN memory_chunks AS c USING(chunk_id)
                 WHERE memory_chunks_fts MATCH ?
-                ORDER BY bm25(memory_chunks_fts), c.created_at DESC
+                ORDER BY bm25(memory_chunks_fts), c.created_at DESC, c.chunk_id
                 LIMIT ?""",
                 (expression, fetch_limit),
             ).fetchall()
@@ -417,6 +419,13 @@ class ConversationStore:
 
     def mark_job_failed(self, job_id: str, error: str) -> None:
         self._set_job(job_id, "failed", error=error[:1000])
+
+    def index_job_errors(self) -> tuple[str, ...]:
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT DISTINCT error FROM index_jobs WHERE status = 'failed' LIMIT 5"
+            ).fetchall()
+        return tuple(str(row["error"]) for row in rows)
 
     def reset_index_jobs(self) -> None:
         with self.transaction() as connection:

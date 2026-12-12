@@ -3,7 +3,7 @@ from __future__ import annotations
 import threading
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 from pydantic import BaseModel, ConfigDict
 
@@ -45,16 +45,18 @@ class GeneratorBackend(Protocol):
 class LlamaCppBackend:
     def __init__(self, model_path: Path, config: GenerationConfig) -> None:
         try:
-            from llama_cpp import Llama  # type: ignore[import-not-found]
+            import llama_cpp  # type: ignore[import-not-found]
         except ImportError as error:
             raise RuntimeError("Instala el backend GGUF con: uv sync --extra llama") from error
+        if config.gpu_layers and not llama_cpp.llama_supports_gpu_offload():
+            raise RuntimeError("llama-cpp no admite aceleración GPU en esta instalación")
         if not model_path.is_file():
             raise FileNotFoundError(
                 f"No se encontró el GGUF en {model_path}. Ejecuta `ramem model pull`."
             )
         self.model_path = model_path
         self.config = config
-        self._llm = Llama(
+        self._llm = llama_cpp.Llama(
             model_path=str(model_path),
             n_ctx=config.context_length,
             n_gpu_layers=config.gpu_layers,
@@ -80,7 +82,7 @@ class LlamaCppBackend:
         cancelled: Callable[[], bool] | None = None,
     ) -> str:
         stream = self._llm.create_chat_completion(
-            messages=list(messages),
+            messages=cast(Any, list(messages)),
             max_tokens=self.config.max_new_tokens,
             temperature=self.config.temperature,
             top_p=self.config.top_p,

@@ -18,3 +18,6 @@ experiments:
   - id: E05
     status: planned
     description: Top-k and context-budget ablation
+  - id: E06
+    status: completed
+    description: RAMEM V1 LoCoMo and LongMemEval retrieval, with LoCoMo generation and citations

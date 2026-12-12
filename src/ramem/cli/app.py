@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -32,7 +33,8 @@ from ramem.conversation.models import ContextBundle, ConversationSession, Retrie
 from ramem.conversation.service import ConversationService
 from ramem.conversation.store import ConversationStore
 from ramem.evaluation.memory import (
-    evaluate_memory_retrieval,
+    Mode,
+    evaluate_memory_modes,
     load_memory_benchmark,
     write_benchmark_result,
 )
@@ -233,6 +235,10 @@ def benchmark(
     dataset: Annotated[Path | None, typer.Option("--dataset", exists=True)] = None,
     output: Annotated[Path | None, typer.Option("--output")] = None,
     k: Annotated[int, typer.Option("--k", min=1)] = 10,
+    mode: Annotated[Mode, typer.Option("--mode")] = "hybrid",
+    all_modes: Annotated[bool, typer.Option("--all-modes")] = False,
+    predictions: Annotated[Path | None, typer.Option("--predictions")] = None,
+    checkpoint: Annotated[Path | None, typer.Option("--checkpoint")] = None,
     config: ConfigOption = None,
 ) -> None:
     """Mide recuperación local o ejecuta RaMem-Memory-ES reproduciblemente."""
@@ -244,6 +250,17 @@ def benchmark(
             and os.environ.get("RAMEM_RELEASE_CANDIDATE_FROZEN") != "yes"
         ):
             raise typer.BadParameter("el holdout requiere RAMEM_RELEASE_CANDIDATE_FROZEN=yes")
+        resume = None
+        if checkpoint is not None:
+            with dataset.open("rb") as stream:
+                fingerprint = hashlib.file_digest(stream, "sha256")
+            fingerprint.update(loaded.model_dump_json().encode())
+            fingerprint.update(repr((k, mode, all_modes, predictions is not None)).encode())
+            source_root = Path(__file__).resolve().parents[1]
+            for path in sorted(source_root.rglob("*.py")):
+                fingerprint.update(path.read_bytes())
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            resume = (checkpoint, fingerprint.hexdigest())
         with tempfile.TemporaryDirectory(prefix="ramem-benchmark-") as temporary:
             root = Path(temporary)
             isolated = loaded.model_copy(
@@ -259,14 +276,29 @@ def benchmark(
                     ),
                 }
             )
-            result = evaluate_memory_retrieval(
-                _service(isolated),
-                cases,
-                k=k,
+            records: list[dict[str, object]] = []
+            results = evaluate_memory_modes(
+                _service(isolated), cases, k=k,
+                modes=("bm25", "dense", "hybrid") if all_modes else (mode,),
+                predictions=records if predictions else None,
+                checkpoint=resume,
             )
-        if output is not None:
-            write_benchmark_result(result, output)
-        console.print_json(result.model_dump_json())
+        if predictions is not None:
+            predictions.parent.mkdir(parents=True, exist_ok=True)
+            predictions.write_text("".join(json.dumps(row) + "\n" for row in records))
+        if all_modes:
+            payload = json.dumps(
+                {key: value.model_dump(mode="json") for key, value in results.items()}
+            )
+            if output is not None:
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(payload, encoding="utf-8")
+        else:
+            result = results[mode]
+            payload = result.model_dump_json()
+            if output is not None:
+                write_benchmark_result(result, output)
+        console.print_json(payload)
         return
 
     service = _service(loaded)

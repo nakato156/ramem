@@ -48,6 +48,8 @@ class ConversationService:
             config.retrieval.embedding_provider,
             config.retrieval.embedding_model_id,
             config.retrieval.embedding_dimension,
+            device=config.retrieval.embedding_device,
+            batch_size=config.retrieval.embedding_batch_size,
         )
         self.index = LanceMemoryIndex(lance_path, self.embedder)
         self.worker = IndexWorker(self.store, self.index)
@@ -104,24 +106,13 @@ class ConversationService:
         user_message = self.store.append_message(session_id, "user", text)
         context: ContextBundle | None = None
         try:
-            backend = self.backend
-            counter = getattr(backend, "count_tokens", None)
-            truncator = getattr(backend, "truncate_tokens", None)
-            if callable(counter) and callable(truncator):
-                self.context_builder.use_tokenizer(counter, truncator)
+            self._configure_context_tokenizer()
+            counter = getattr(self.backend, "count_tokens", None)
+            if callable(counter) and callable(getattr(self.backend, "truncate_tokens", None)):
                 self.chunker.use_tokenizer(counter)
             context = self.context_builder.build(session_id, text)
             self.last_context = context
-            prompt = self._prompt(context)
-            answer = backend.generate(
-                prompt,
-                on_token=on_token,
-                cancelled=cancelled,
-            ).strip()
-            if cancelled is not None and cancelled():
-                raise GenerationCancelled("generation cancelled")
-            if not answer:
-                raise RuntimeError("el modelo no produjo una respuesta")
+            answer, cited, invalid = self._generate(context, on_token, cancelled)
         except BaseException as error:
             self.trace_sink.write(
                 session_id=session_id,
@@ -133,20 +124,11 @@ class ConversationService:
                 error=error,
             )
             raise
-        all_cited = tuple(dict.fromkeys(CITATION_PATTERN.findall(answer)))
-        valid = {item.evidence_id for item in context.memories}
-        invalid = tuple(item for item in all_cited if item not in valid)
-        if invalid:
-            invalid_pattern = re.compile(
-                r"\[(?:" + "|".join(re.escape(item) for item in invalid) + r")\]"
-            )
-            answer = re.sub(r" {2,}", " ", invalid_pattern.sub("", answer)).strip()
         assistant_message = self.store.append_message(session_id, "assistant", answer)
         messages = self.store.messages(session_id, limit=3)
         for chunk in self.chunker.build_exchange_chunks(messages):
             self.store.add_chunk(chunk)
         self.worker.process()
-        cited = tuple(item for item in all_cited if item in valid)
         self.last_cited_evidence_ids = cited
         self.trace_sink.write(
             session_id=session_id,
@@ -168,6 +150,43 @@ class ConversationService:
             cited_evidence_ids=cited,
             invalid_citation_ids=invalid,
         )
+
+    def _configure_context_tokenizer(self) -> None:
+        counter = getattr(self.backend, "count_tokens", None)
+        truncator = getattr(self.backend, "truncate_tokens", None)
+        if callable(counter) and callable(truncator):
+            self.context_builder.use_tokenizer(counter, truncator)
+
+    def answer_read_only(
+        self, query: str, memories: tuple[RetrievedMemory, ...],
+    ) -> tuple[str, ContextBundle, tuple[str, ...], tuple[str, ...]]:
+        self._configure_context_tokenizer()
+        context = self.context_builder.build_from_memories(query, memories)
+        answer, cited, invalid = self._generate(context)
+        return answer, context, cited, invalid
+
+    def _generate(
+        self,
+        context: ContextBundle,
+        on_token: Callable[[str], None] | None = None,
+        cancelled: Callable[[], bool] | None = None,
+    ) -> tuple[str, tuple[str, ...], tuple[str, ...]]:
+        answer = self.backend.generate(
+            self._prompt(context), on_token=on_token, cancelled=cancelled,
+        ).strip()
+        if cancelled is not None and cancelled():
+            raise GenerationCancelled("generation cancelled")
+        if not answer:
+            raise RuntimeError("el modelo no produjo una respuesta")
+        all_cited = tuple(dict.fromkeys(CITATION_PATTERN.findall(answer)))
+        valid = {item.evidence_id for item in context.memories}
+        invalid = tuple(item for item in all_cited if item not in valid)
+        if invalid:
+            invalid_pattern = re.compile(
+                r"\[(?:" + "|".join(re.escape(item) for item in invalid) + r")\]"
+            )
+            answer = re.sub(r" {2,}", " ", invalid_pattern.sub("", answer)).strip()
+        return answer, tuple(item for item in all_cited if item in valid), invalid
 
     def delete_session(self, session_id: UUID | str) -> None:
         chunk_ids = self.store.delete_session(session_id)

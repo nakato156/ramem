@@ -138,10 +138,14 @@ ramem-release-gates reports/metrics/release-metrics.json \
   --output reports/metrics/release-gates.json
 ```
 
-El dataset incluido es un borrador de desarrollo y no sustituye la revisión humana ni el holdout.
-LongMemEval y LoCoMo se ejecutan y califican con sus herramientas oficiales; el protocolo está en
-[evaluación de memoria](docs/memory-evaluation.md). No se publica una cifra de release hasta
-cumplir todos los gates.
+El dataset incluido es un borrador de desarrollo. El benchmark E06 del
+11 de diciembre de 2026 evaluó **RAMEM V1** en GPU. Midió recuperación en
+LoCoMo y LongMemEval S cleaned, y generación de respuestas y citas en LoCoMo
+con `Percep3/ramem-gemma-1b`. El notebook de FunctionGemma corresponde a la
+línea experimental de V2 y quedó fuera de esta corrida.
+
+- [Protocolo y tabla de resultados](docs/memory-evaluation.md#resultados-de-locomo-y-longmemeval-en-gpu)
+- [Resultados por pregunta, métricas y registros](reports/benchmarking/locomo-longmemeval-2026-12-11/README.md)
 
 Ragas se adoptará únicamente como dependencia opcional de evaluación semántica. Precision y recall
 por IDs seguirán en el runner determinista de RAMEM porque las variantes ID-based de Ragas aún

@@ -57,6 +57,15 @@ class ConversationalContextBuilder:
             token_budget=self.config.token_budget,
         )
 
+    def build_from_memories(
+        self, query: str, memories: tuple[RetrievedMemory, ...],
+    ) -> ContextBundle:
+        selected, rendered, tokens = self._pack_memories(memories)
+        return ContextBundle(
+            query=query, recent_messages=(), memories=selected, rendered_context=rendered,
+            memory_tokens=tokens, recent_tokens=0, token_budget=self.config.token_budget,
+        )
+
     def _recent_window(
         self,
         messages: tuple[ConversationMessage, ...],

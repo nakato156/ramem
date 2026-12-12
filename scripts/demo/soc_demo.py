@@ -41,6 +41,13 @@ def overlap(cases_path: Path, squad_parquet: Path) -> int:
         for turn in session.turns
         for text in (turn.user, turn.assistant)
     ]
+    demo.extend(case.answer for case in cases if case.answer)
+    demo.extend(
+        message.content
+        for case in cases
+        for session in case.sessions
+        for message in session.messages
+    )
     demo_hashes = {_normalized_hash(text) for text in demo}
     demo_grams = set().union(*(ngrams(text) for text in demo))
     rows = pq.read_table(squad_parquet, columns=["context", "question"]).to_pylist()

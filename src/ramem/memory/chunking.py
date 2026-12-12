@@ -57,6 +57,28 @@ class ConversationChunker:
             adjacent = message
         return tuple(chunks)
 
+    def build_history_chunks(
+        self, messages: Sequence[ConversationMessage],
+    ) -> tuple[MemoryChunk, ...]:
+        chunks: list[MemoryChunk] = []
+        index = 0
+        while index < len(messages):
+            message = messages[index]
+            if (
+                message.role == "user" and index + 1 < len(messages)
+                and messages[index + 1].role == "assistant"
+            ):
+                chunks.extend(self.build_exchange_chunks(messages[max(0, index - 1):index + 2]))
+                index += 2
+                continue
+            rendered = self._render([message])
+            if self._tokens(rendered) <= self.max_tokens:
+                chunks.append(self._chunk([message], rendered, start=0, end=len(rendered)))
+            else:
+                chunks.extend(self._split_oversized_message(message))
+            index += 1
+        return tuple(chunks)
+
     def _split_oversized_message(
         self,
         message: ConversationMessage,

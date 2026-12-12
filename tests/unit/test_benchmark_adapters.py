@@ -11,17 +11,20 @@ def test_longmemeval_adapter_preserves_official_evidence_sessions(tmp_path: Path
             [
                 {
                     "question_id": "q1",
+                    "answer": "verde",
                     "question_type": "knowledge-update",
                     "question": "¿Cuál es el dato vigente?",
-                    "haystack_session_ids": ["s1"],
-                    "haystack_dates": ["2026/01/01"],
+                    "haystack_session_ids": ["answer_s1", "filler", "filler"],
+                    "haystack_dates": ["2026/01/01", "2026/01/02", "2026/01/03"],
                     "haystack_sessions": [
                         [
-                            {"role": "user", "content": "Ahora es verde"},
+                            {"role": "user", "content": "Ahora es verde", "has_answer": True},
                             {"role": "assistant", "content": "Entendido"},
-                        ]
+                        ],
+                        [{"role": "assistant", "content": "Distractor"}],
+                        [{"role": "assistant", "content": "Distractor"}],
                     ],
-                    "answer_session_ids": ["s1"],
+                    "answer_session_ids": ["answer_s1"],
                 }
             ]
         ),
@@ -31,8 +34,11 @@ def test_longmemeval_adapter_preserves_official_evidence_sessions(tmp_path: Path
     case = convert_longmemeval(source)[0]
 
     assert case.category == "update"
-    assert case.sessions[0].source_id == "s1"
-    assert case.relevant_session_ids == ("s1",)
+    assert case.sessions[0].source_id == "session-001"
+    assert case.relevant_session_ids == ("session-001",)
+    assert case.relevant_turn_ids == ("session-001#0",)
+    assert len({session.source_id for session in case.sessions}) == 3
+    assert "answer_s1" not in case.model_dump_json()
 
 
 def test_locomo_adapter_maps_dialog_evidence_to_session(tmp_path: Path) -> None:
@@ -47,6 +53,12 @@ def test_locomo_adapter_maps_dialog_evidence_to_session(tmp_path: Path) -> None:
                         "speaker_b": "Luis",
                         "session_1_date_time": "1 Jan 2026",
                         "session_1": [
+                            {
+                                "speaker": "Luis",
+                                "dia_id": "d0",
+                                "text": "Mira",
+                                "blip_caption": "Una foto",
+                            },
                             {"speaker": "Ana", "dia_id": "d1", "text": "Viajo a Lima"},
                             {"speaker": "Luis", "dia_id": "d2", "text": "Buen viaje"},
                         ],
@@ -57,7 +69,8 @@ def test_locomo_adapter_maps_dialog_evidence_to_session(tmp_path: Path) -> None:
                             "answer": "Lima",
                             "category": 1,
                             "evidence": ["d1"],
-                        }
+                        },
+                        {"question": "¿Viaja a Roma?", "category": 5, "evidence": ["d0"]},
                     ],
                 }
             ]
@@ -65,10 +78,13 @@ def test_locomo_adapter_maps_dialog_evidence_to_session(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    case = convert_locomo(source)[0]
+    case, adversarial = convert_locomo(source)
 
-    assert case.category == "extraction"
+    assert case.category == "cross_session"
     assert case.relevant_session_ids == ("session_1",)
+    assert case.sessions[0].messages[0].content == "Luis: Mira [shared a photo: Una foto]"
+    assert adversarial.category == "abstention"
+    assert adversarial.relevant_turn_ids == ("d0",)
 
 
 def test_soc_adapter_splits_sessions_on_long_delays() -> None:

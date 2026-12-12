@@ -29,6 +29,7 @@ class EmbeddingGemmaEmbedder:
         dimension: int,
         *,
         device: str | None = None,
+        batch_size: int = 32,
     ) -> None:
         try:
             from sentence_transformers import SentenceTransformer  # type: ignore[import-untyped]
@@ -36,6 +37,7 @@ class EmbeddingGemmaEmbedder:
             raise RuntimeError("EmbeddingGemma requiere: uv sync --extra retrieval") from error
         self.model_id = model_id
         self.dimension = dimension
+        self.batch_size = batch_size
         self._model = SentenceTransformer(model_id, device=device)
 
     def embed_documents(self, texts: list[str]) -> np.ndarray:
@@ -43,6 +45,7 @@ class EmbeddingGemmaEmbedder:
             return np.empty((0, self.dimension), dtype=np.float32)
         vectors = self._model.encode_document(
             texts,
+            batch_size=self.batch_size,
             normalize_embeddings=True,
             convert_to_numpy=True,
             show_progress_bar=False,
@@ -82,9 +85,10 @@ def build_embedder(
     dimension: int,
     *,
     device: str | None = None,
+    batch_size: int = 32,
 ) -> TextEmbedder:
     if provider == "hashing":
         return HashingEmbedder(dimension)
     if provider != "embeddinggemma":
         raise ValueError(f"unknown embedding provider {provider!r}")
-    return EmbeddingGemmaEmbedder(model_id, dimension, device=device)
+    return EmbeddingGemmaEmbedder(model_id, dimension, device=device, batch_size=batch_size)

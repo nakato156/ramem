@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from ramem.evaluation.memory import (
+    BenchmarkMessage,
     BenchmarkSession,
     BenchmarkTurn,
     MemoryBenchmarkCase,
@@ -24,22 +25,6 @@ LONGMEM_CATEGORY: dict[str, Category] = {
 }
 
 
-def _paired_turns(messages: list[dict[str, Any]]) -> tuple[BenchmarkTurn, ...]:
-    turns: list[BenchmarkTurn] = []
-    pending_user: str | None = None
-    for message in messages:
-        role = str(message.get("role", "")).casefold()
-        content = str(message.get("content", "")).strip()
-        if not content:
-            continue
-        if role == "user":
-            pending_user = content
-        elif role == "assistant" and pending_user is not None:
-            turns.append(BenchmarkTurn(user=pending_user, assistant=content))
-            pending_user = None
-    return tuple(turns)
-
-
 def convert_longmemeval(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
     """Convert the official dataset without reimplementing its answer evaluator."""
     payload = json.loads(path.read_text(encoding="utf-8"))
@@ -55,20 +40,41 @@ def convert_longmemeval(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
         if not (len(session_ids) == len(dates) == len(histories)):
             raise ValueError(f"unaligned LongMemEval sessions in {question_id}")
         sessions_list: list[BenchmarkSession] = []
-        for source_id, date, messages in zip(
-            session_ids,
-            dates,
-            histories,
-            strict=True,
+        relevant_sessions = []
+        relevant_messages: list[str] = []
+        gold = set(row["answer_session_ids"])
+        if gold - set(session_ids):
+            raise ValueError(f"unresolved gold session in {question_id}")
+        for index, (source_id, date, messages) in enumerate(
+            zip(
+                session_ids,
+                dates,
+                histories,
+                strict=True,
+            ),
+            start=1,
         ):
-            turns = _paired_turns(messages)
-            if turns:
-                sessions_list.append(
-                    BenchmarkSession(
-                        title=f"{source_id} · {date}",
-                        source_id=source_id,
-                        turns=turns,
-                    )
+            sid = f"session-{index:03d}"
+            history = tuple(
+                BenchmarkMessage(
+                    source_id=f"{sid}#{i}", role=message["role"], content=message["content"]
+                )
+                for i, message in enumerate(messages)
+            )
+            sessions_list.append(
+                BenchmarkSession(
+                    title=f"{sid} · {date}",
+                    source_id=sid,
+                    date=date,
+                    messages=history,
+                )
+            )
+            if source_id in gold and not abstention:
+                relevant_sessions.append(sid)
+                relevant_messages.extend(
+                    item.source_id
+                    for item, message in zip(history, messages, strict=True)
+                    if message.get("has_answer") is True
                 )
         category: Category = (
             "abstention"
@@ -78,12 +84,15 @@ def convert_longmemeval(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
         cases.append(
             MemoryBenchmarkCase(
                 case_id=question_id,
+                corpus_id=question_id,
+                source_category=str(row["question_type"]),
+                answer=str(row["answer"]),
+                split="holdout",
                 category=category,
                 sessions=tuple(sessions_list),
                 query=str(row["question"]),
-                relevant_session_ids=()
-                if abstention
-                else tuple(str(value) for value in row["answer_session_ids"]),
+                relevant_session_ids=tuple(relevant_sessions),
+                relevant_turn_ids=tuple(relevant_messages),
             )
         )
     return tuple(cases)
@@ -112,25 +121,29 @@ def convert_locomo(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
         dialog_to_session: dict[str, str] = {}
         sessions: list[BenchmarkSession] = []
         for key in session_keys:
-            messages: list[dict[str, Any]] = []
+            messages = []
             for turn in conversation[key]:
-                dialog_to_session[str(turn["dia_id"])] = key
+                dia_id = str(turn["dia_id"])
+                dialog_to_session[dia_id] = key
+                content = f"{turn['speaker']}: {turn['text']}"
+                if turn.get("blip_caption"):
+                    content += f" [shared a photo: {turn['blip_caption']}]"
                 messages.append(
-                    {
-                        "role": "user" if str(turn["speaker"]) == speaker_a else "assistant",
-                        "content": str(turn["text"]),
-                    }
-                )
-            paired = _paired_turns(messages)
-            if paired:
-                date = str(conversation.get(f"{key}_date_time", ""))
-                sessions.append(
-                    BenchmarkSession(
-                        title=f"{key} · {date}",
-                        source_id=key,
-                        turns=paired,
+                    BenchmarkMessage(
+                        source_id=dia_id,
+                        role="user" if turn["speaker"] == speaker_a else "assistant",
+                        content=content,
                     )
                 )
+            date = str(conversation.get(f"{key}_date_time", ""))
+            sessions.append(
+                BenchmarkSession(
+                    title=f"{key} · {date}",
+                    source_id=key,
+                    date=date,
+                    messages=tuple(messages),
+                )
+            )
         for index, qa in enumerate(sample["qa"]):
             evidence = tuple(
                 dict.fromkeys(
@@ -139,19 +152,24 @@ def convert_locomo(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
                     if str(dialog_id) in dialog_to_session
                 )
             )
-            raw_category = int(qa.get("category", 1))
-            category_by_number: dict[int, Category] = {
-                1: "extraction",
-                2: "cross_session",
-                3: "temporal",
-                4: "abstention",
+            raw_category = int(qa["category"])
+            categories: dict[int, tuple[Category, str]] = {
+                1: ("cross_session", "multi_hop"),
+                2: ("temporal", "temporal"),
+                3: ("extraction", "open_domain"),
+                4: ("extraction", "single_hop"),
+                5: ("abstention", "adversarial"),
             }
-            category = category_by_number.get(raw_category, "cross_session")
+            category, source_category = categories[raw_category]
             cases.append(
                 MemoryBenchmarkCase(
                     case_id=f"locomo-{sample_id}-{index:04d}",
                     corpus_id=f"locomo-{sample_id}",
                     category=category,
+                    source_category=source_category,
+                    split="holdout",
+                    answer=str(qa.get("answer", qa.get("adversarial_answer", ""))),
+                    relevant_turn_ids=tuple(dict.fromkeys(qa.get("evidence", []))),
                     sessions=tuple(sessions) if index == 0 else (),
                     query=str(qa["question"]),
                     relevant_session_ids=evidence,

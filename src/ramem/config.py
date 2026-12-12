@@ -21,6 +21,8 @@ class RetrievalConfig(StrictConfig):
     embedding_dimension: int = Field(default=256, gt=0)
     embedding_model_id: str = "google/embeddinggemma-300m"
     embedding_provider: str = "embeddinggemma"
+    embedding_device: str | None = None
+    embedding_batch_size: int = Field(default=32, gt=0)
     chunk_tokens: int = Field(default=512, gt=0)
     memory_token_budget: int = Field(default=2048, gt=0)
     mmr_lambda: float = Field(default=0.75, ge=0.0, le=1.0)
