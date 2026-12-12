@@ -138,14 +138,38 @@ ramem-release-gates reports/metrics/release-metrics.json \
   --output reports/metrics/release-gates.json
 ```
 
-El dataset incluido es un borrador de desarrollo. El benchmark E06 del
+El dataset incluido es un borrador de desarrollo. El benchmark del
 11 de diciembre de 2026 evaluó **RAMEM V1** en GPU. Midió recuperación en
 LoCoMo y LongMemEval S cleaned, y generación de respuestas y citas en LoCoMo
 con `Percep3/ramem-gemma-1b`. El notebook de FunctionGemma corresponde a la
 línea experimental de V2 y quedó fuera de esta corrida.
 
+### Resultados de LoCoMo y LongMemEval en GPU
+
+- **BM25** es búsqueda léxica. Ordena los fragmentos por coincidencia de términos
+  con la pregunta y pondera la frecuencia y rareza de esas palabras.
+- **Denso** es búsqueda semántica. EmbeddingGemma convierte la pregunta y cada
+  fragmento en vectores. La búsqueda ordena por cercanía vectorial y puede recuperar
+  paráfrasis con vocabulario distinto.
+- **Híbrido** combina las posiciones de la búsqueda léxica y densa mediante
+  fusión de rangos recíprocos (RRF). RAMEM elimina fragmentos casi duplicados y
+  aplica relevancia marginal máxima (MMR) para diversificar los resultados.
+
+| Conjunto y métrica | Preguntas puntuadas | BM25 | Denso | Híbrido |
+| --- | ---: | ---: | ---: | ---: |
+| LoCoMo · Recall@10 por sesión | 1.527 | 84,8 % | 89,5 % | **91,3 %** |
+| LoCoMo · Recall@10 por turno | 1.527 | 73,8 % | 81,7 % | **82,6 %** |
+| LongMemEval · Recall@10 por sesión | 470 | 89,2 % | 93,4 % | **96,0 %** |
+| LongMemEval · Recall@10 por turno | 470 | **77,6 %** | 72,7 % | 72,8 % |
+| LoCoMo · F1 de respuesta | 1.986 | 13,3 % | **14,6 %** | 14,5 % |
+
+Recall@10 mide la proporción de evidencia anotada entre los diez primeros fragmentos
+recuperados. El F1 de respuesta mide el solapamiento de tokens con la referencia.
+
 - [Protocolo y tabla de resultados](docs/memory-evaluation.md#resultados-de-locomo-y-longmemeval-en-gpu)
 - [Resultados por pregunta, métricas y registros](reports/benchmarking/locomo-longmemeval-2026-12-11/README.md)
+- [Tareas pendientes de evaluación de RAMEM V1](docs/planning/ramem-v1-evaluation-backlog.md)
+- [Notebook de entrenamiento de RAMEM V2](experiments/v2/RaMem_train_v2_functiongemma.ipynb)
 
 Ragas se adoptará únicamente como dependencia opcional de evaluación semántica. Precision y recall
 por IDs seguirán en el runner determinista de RAMEM porque las variantes ID-based de Ragas aún
