@@ -1,6 +1,6 @@
 # Benchmark de LoCoMo y LongMemEval · 11 de diciembre de 2026
 
-La corrida E06 del registro de experimentos terminó a las 19:46 (UTC−05:00) con código de salida 0. Incluye
+La corrida de RAMEM V1 terminó a las 19:46 (UTC−05:00) con código de salida 0. Incluye
 recuperación para las 1.986 preguntas de LoCoMo y las 500 de LongMemEval S
 cleaned, y generación para las 1.986 preguntas de LoCoMo en cinco condiciones.
 La generación usó `Percep3/ramem-gemma-1b` en GGUF Q4_K_M con 27 de 27 capas

@@ -1,5 +1,7 @@
 # Traspaso operativo de RAMEM
 
+> Registro histórico. Consulta el [índice de documentación](../README.md) para el estado actual.
+
 Última actualización: 2026-07-25 (America/Lima).
 
 ## Estado ejecutivo
@@ -41,8 +43,8 @@ el estado remoto puede avanzar después de este documento.
 - RaMem-Memory-ES smoke, adaptadores LongMemEval/LoCoMo y release gates.
 - Unitarias, integración y pruebas PTY; estas últimas se ejecutan en Linux.
 
-La descripción técnica canónica está en [`architecture.md`](architecture.md). Los detalles de
-persistencia y recuperación están en [`storage-format.md`](storage-format.md).
+La descripción técnica canónica está en [`architecture.md`](../architecture.md). Los detalles de
+persistencia y recuperación están en [`storage-format.md`](../storage-format.md).
 
 ## Evidencia disponible y límites
 
@@ -81,9 +83,9 @@ calidad o rendimiento.
 
 1. SQLite sigue siendo fuente de verdad y LanceDB un índice reconstruible.
 2. LanceDB y librerías especializadas se prefieren a un metaframework completo
-   ([ADR-0004](adr/0004-rag-framework-selection.md)).
+   ([ADR-0004](../adr/0004-rag-framework-selection.md)).
 3. Ragas se adopta únicamente como evaluación opcional
-   ([ADR-0005](adr/0005-ragas-evaluation.md)).
+   ([ADR-0005](../adr/0005-ragas-evaluation.md)).
 4. No reentrenar el generador hasta identificar un fallo atribuible al modelo.
 5. No ejecutar ningún holdout antes de congelar candidato, datos, prompts, hashes y umbrales.
 6. No usar métricas smoke, MLQA ni MIRACL piloto como sustituto de evaluación de memoria.
@@ -117,7 +119,7 @@ calidad o rendimiento.
 
 1. Crear un entorno opcional fijado a `ragas>=0.4.3,<0.5`.
 2. Exportar IDs y contextos con el contrato de
-   [`ragas-evaluation.md`](ragas-evaluation.md).
+   [`ragas-evaluation.md`](../ragas-evaluation.md).
 3. Confirmar precision/recall por IDs con el runner determinista RAMEM.
 4. Etiquetar 20–50 casos españoles y calibrar Faithfulness, NoiseSensitivity y
    FactualCorrectness.
@@ -129,7 +131,7 @@ calidad o rendimiento.
 2. Compararlo con BF16 usando el benchmark congelado.
 3. Medir tokens/s y primer token en CPU de referencia.
 4. Publicar pesos, tokenizer, template, manifiesto, hashes, métricas y términos.
-5. Publicar `ramem-cli` y completar [`release.md`](release.md).
+5. Publicar `ramem-cli` y completar [`release.md`](../release.md).
 
 ## Entornos reproducibles
 
@@ -147,12 +149,12 @@ extras. Al cambiar de fase, ejecutar la resolución correspondiente desde `uv.lo
 
 Lightning se usa para mantener/evaluar el generador y para benchmarks GPU grandes; no es necesario
 para el uso normal del CLI. El procedimiento está en
-[`LIGHTNING_RUNBOOK.md`](LIGHTNING_RUNBOOK.md). Sustituir cualquier referencia a rama por la rama o
+[el runbook de Lightning](../operations/lightning-training.md). Sustituir cualquier referencia a rama por la rama o
 tag congelado para el experimento y confirmar el SHA antes de consumir GPU.
 
 ## Definición de terminado
 
-RAMEM V1 puede publicarse cuando todas las casillas de [`release.md`](release.md) tengan evidencia:
+RAMEM V1 puede publicarse cuando todas las casillas de [`release.md`](../release.md) tengan evidencia:
 
 - CI completa, instalación limpia y recuperación documentada;
 - benchmark español humano y suites externas congeladas;

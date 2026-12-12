@@ -72,4 +72,4 @@ to overwrite an existing output directory. Do not use its result to tune the can
 
 Este holdout responde únicamente a la generalización del generador. La publicación de RAMEM exige,
 además, el holdout conversacional descrito en
-[`memory-evaluation.md`](memory-evaluation.md).
+[`memory-evaluation.md`](../memory-evaluation.md).

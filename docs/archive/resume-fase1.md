@@ -3,7 +3,7 @@
 Ultima actualizacion: 2026-07-23 (America/Lima).
 
 > Documento histórico de la fase del generador. Desde 2026-07-25 el RAG conversacional V1 está
-> implementado; consultar [`HANDOFF.md`](HANDOFF.md) para el estado global actual. Las cifras de este
+> implementado; consultar [el índice de documentación](../README.md) para el estado global actual. Las cifras de este
 > documento no miden memoria ni sustituyen los gates de release.
 
 ## Alcance
@@ -150,7 +150,7 @@ Faltan pruebas explicitas de:
 ## Ragas en esta fase
 
 > Esta propuesta histórica queda subordinada a
-> [`ragas-evaluation.md`](ragas-evaluation.md). En particular, la integración actual evita las
+> [`ragas-evaluation.md`](../ragas-evaluation.md). En particular, la integración actual evita las
 > métricas ID-based legacy y usa la API `collections` solo para evaluación semántica.
 
 Ragas puede ayudar como capa complementaria para validar fidelidad semantica del modelo finetuneado,

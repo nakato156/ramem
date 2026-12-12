@@ -1,6 +1,6 @@
 # Plan: evaluar RAMEM con datos reales de Hugging Face (LoCoMo y LongMemEval)
 
-> Protocolo operativo y comandos actualizados en [Evaluación de memoria](memory-evaluation.md#protocolo-locomo-y-longmemeval-s-cleaned). Las instrucciones de ejecución de este borrador son históricas.
+> Protocolo operativo y comandos actualizados en [Evaluación de memoria](../memory-evaluation.md#protocolo-locomo-y-longmemeval-s-cleaned). Las instrucciones de ejecución de este borrador son históricas.
 
 > Esto es un plan, no ejecuté nada. Lo escribí con ayuda de IA (Claude), así que conviene que alguien que conozca el tema revise las cifras, los hashes y las licencias antes de usarlo. LoCoMo (CC-BY-NC-4.0) y LongMemEval (MIT) son propiedad intelectual de terceros. Si trabajas con esos datos en sesiones de IA, no des feedback de pulgar arriba/abajo, porque ese feedback puede usarse para entrenamiento. Los dos datasets son sintéticos y no deberían tener PII real, pero si algún día se mezclan con conversaciones reales, comparte el mínimo de datos posible. Ojo también con los sesgos: los datos están solo en inglés, las personas son ficticias y tienen un contexto cultural mayoritariamente estadounidense.
 
@@ -80,7 +80,7 @@
 - Todo lo de `retrieval:` se queda **idéntico al producto** (hybrid, `final_k: 5`, MMR 0,75, 256 dimensiones).
 - Hacer commit de esta configuración antes de descargar. El hash del commit queda como "configuración congelada".
 
-**No se ajusta nada.** Si más adelante se quieren ablaciones (E03–E05 en `experiments/registry.yaml`), deben correr sobre un dev separado por conversación con IDs fijos, no aleatorios: por ejemplo `conv-26` y `conv-30` como dev y las 8 restantes como test, que siguen siendo unas 1.590 preguntas. Las cifras finales solo se reportan sobre esas 8. Mientras no haya ablaciones, no se crea este split.
+**No se ajusta nada.** Si más adelante se quieren ablaciones (véase [tareas pendientes de evaluación](../planning/ramem-v1-evaluation-backlog.md)), deben correr sobre un dev separado por conversación con IDs fijos, no aleatorios: por ejemplo `conv-26` y `conv-30` como dev y las 8 restantes como test, que siguen siendo unas 1.590 preguntas. Las cifras finales solo se reportan sobre esas 8. Mientras no haya ablaciones, no se crea este split.
 
 ### 3.2 Gobernanza de datos: `data/datasets_manifest.yaml`
 
@@ -163,7 +163,7 @@ Sigue el patrón de `soc_demo.py`, con tres subcomandos.
 
 ### 3.7 Documentación y registro
 
-- `experiments/registry.yaml`: entrada `E06`, "LoCoMo/LongMemEval retrieval + e2e, config congelada".
+- [Archivo de la corrida](../../reports/benchmarking/locomo-longmemeval-2026-12-11/README.md) con la configuración y los resultados.
 - `docs/memory-evaluation.md`: protocolo de esta evaluación, tabla de resultados y limitaciones.
 - `reports/results/`: carpeta nueva **versionada** (no está ignorada), con JSON de resumen pequeños (agregados, IC, hashes y commit). Las predicciones por pregunta se quedan en `reports/metrics/` (ignorado), porque contienen texto derivado de datos CC-BY-NC. Solo se versiona su sha256.
 

@@ -3,9 +3,8 @@
 RAMEM separa tres niveles: recuperación, respuesta y gates de sistema. No reemplaza con métricas
 propias los evaluadores oficiales de benchmarks externos.
 
-Estado actual: el runner, los adaptadores y los gates están implementados. El único dataset incluido
-es una muestra smoke de 10 casos; la revisión humana, el holdout y las ejecuciones completas siguen
-pendientes.
+RaMem-Memory-ES dispone de una muestra smoke de 10 casos. El benchmark de
+LoCoMo y LongMemEval de RAMEM V1 tiene [resultados archivados](#resultados-de-locomo-y-longmemeval-en-gpu).
 
 ## RaMem-Memory-ES
 
@@ -23,46 +22,8 @@ requieren:
 4. hashes y umbrales congelados;
 5. `RAMEM_RELEASE_CANDIDATE_FROZEN=yes` para abrir el holdout.
 
-## LongMemEval y LoCoMo
-
-Se usan las distribuciones y scripts oficiales:
-
-- [LongMemEval](https://github.com/xiaowu0162/LongMemEval) para extracción, razonamiento
-  multi-sesión, actualización, temporalidad y abstención.
-- [LoCoMo](https://github.com/snap-research/locomo) como segunda prueba de conversaciones largas.
-- [memory-benchmarks](https://github.com/mem0ai/memory-benchmarks) como runner comparativo
-  mantenido para ambos datasets.
-
-Los repositorios se clonan fuera de RAMEM y se fijan a los commits de
-`data/datasets_manifest.yaml`. Sus datos no se incorporan al wheel ni al repositorio. RAMEM debe
-exportar hipótesis con el formato oficial y el evaluador oficial calcula la exactitud; para
-recuperación se conservan IDs de sesión/evidencia originales. LongMemEval está bajo MIT y LoCoMo
-bajo CC-BY-NC-4.0, por lo que LoCoMo solo se usa en evaluación no comercial.
-
-Para medir recuperación con exactamente el pipeline RAMEM, adaptar primero los archivos oficiales:
-
-```bash
-ramem-adapt-memory-benchmark longmemeval longmemeval_s_cleaned.json longmem.jsonl
-ramem-adapt-memory-benchmark locomo locomo10.json locomo.jsonl
-ramem benchmark --dataset longmem.jsonl --output longmem-retrieval.json
-```
-
-El adaptador conserva IDs oficiales de sesión/evidencia. La exactitud de respuestas sigue
-calculándose con los scripts oficiales; RAMEM no replica ni altera el judge.
-
-## Comparaciones congeladas
-
-Con el mismo dataset, prompt, semilla y generador:
-
-- solo ventana reciente;
-- historial truncado;
-- contexto oráculo;
-- memoria recuperada;
-- Transformers BF16;
-- GGUF Q4_K_M.
-
-`ramem-release-gates` consume un JSON de métricas y falla con código distinto de cero si cualquier
-umbral del plan V1 no se cumple. No se rellenan valores faltantes con estimaciones.
+Los umbrales y la evidencia requerida para publicar están en el
+[checklist de release](release.md).
 
 ## Capa opcional Ragas
 
@@ -90,7 +51,12 @@ condiciones para convertir una métrica en gate se detallan en
 
 ## Protocolo LoCoMo y LongMemEval S cleaned
 
-E06 usa un índice temporal por conversación de LoCoMo y por pregunta de
+Usa la revisión y el hash de cada dataset del [manifiesto](../data/datasets_manifest.yaml).
+La corrida de RAMEM usa recuperación en ambos conjuntos y Token F1 local para
+las respuestas de LoCoMo. La exactitud con evaluadores oficiales se registra
+por separado en el checklist de release.
+
+El protocolo usa un índice temporal por conversación de LoCoMo y por pregunta de
 LongMemEval. Las tres condiciones de recuperación comparten los chunks de cada
 corpus. El Recall y MRR omiten abstenciones y casos sin evidencia utilizable.
 La salida distingue evidencia parcial de LoCoMo y sesiones gold de LongMemEval
@@ -120,11 +86,17 @@ o configura `generation.gguf_path`. La generación usa cinco chunks como máximo
 empaquetado y carece de efectos sobre la memoria persistida.
 
 ```sh
+for condition in none bm25 dense hybrid oracle; do
+  uv run python scripts/evaluate/memory_benchmark.py answer \
+    data/interim/locomo/cases.jsonl --config configs/evaluation/memory_locomo.yaml \
+    --condition "$condition" --output "reports/metrics/locomo-answers-$condition.jsonl"
+done
+
 uv run --with nltk==3.9.1 python scripts/evaluate/memory_benchmark.py score \
   --cases data/interim/locomo/cases.jsonl \
   --retrieval reports/metrics/locomo-retrieval.jsonl \
   --answers reports/metrics/locomo-answers-*.jsonl \
-  --output reports/results/locomo.json
+  --output reports/metrics/locomo-scored.json
 ```
 
 Para comprobar la estabilidad, repite la recuperación híbrida con `--mode hybrid`

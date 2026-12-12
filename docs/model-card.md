@@ -20,8 +20,7 @@ memoria conversacional RAG. Es `google/gemma-3-1b-it` adaptado con QLoRA para re
 fragmentos recuperados etiquetados `[D1]`, `[D2]`, etc., y fusionado para inferencia.
 
 **Estado: versión preliminar.** Estos pesos se publican para que `ramem model pull` funcione; no
-constituyen la release V1 de RAMEM. Las métricas de memoria end-to-end, la comparación GGUF/BF16 y
-las mediciones de rendimiento siguen pendientes (ver más abajo).
+constituyen la release V1 de RAMEM. La comparación GGUF/BF16 y las mediciones de rendimiento en CPU siguen pendientes.
 
 ## Archivos
 
@@ -71,8 +70,11 @@ safetensors BF16:
 | Token F1 | 0,184 | 0,717 |
 | Cita `[D1]` presente | 0,813 | 1,000 |
 
-Pendiente: RaMem-Memory-ES (development y holdout), LongMemEval y LoCoMo con revisión fijada,
+Pendiente: RaMem-Memory-ES (development y holdout), evaluación con los jueces oficiales,
 comparación BF16 frente a Q4_K_M, tasa de citas válidas, tokens/s y tiempo al primer token en CPU.
+
+El [benchmark de memoria en GPU](memory-evaluation.md#resultados-de-locomo-y-longmemeval-en-gpu)
+usó este generador para LoCoMo. En LongMemEval solo midió recuperación.
 
 ## Limitaciones
 

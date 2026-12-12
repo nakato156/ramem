@@ -96,14 +96,14 @@ uv run ramem-prepare
 La salida queda en `data/processed/grounded-qa-es-v1`. Se deriva un 5% de validación mediante hash
 estable del ID; no se usa el split público de validación.
 
-Para los experimentos de retrieval E02–E05, descargar después y por separado:
+Para una futura evaluación de recuperación documental con MIRACL, descargar por separado:
 
 ```bash
 uv run ramem-download --dataset miracl-es
 uv run ramem-download --dataset miracl-corpus-es
 ```
 
-El corpus es mucho mayor; no descargarlo antes de necesitar E02.
+El corpus es mucho mayor; descargarlo al preparar la evaluación documental.
 
 ## 3. Smoke test en T4
 
@@ -188,28 +188,8 @@ para inferencia. El adaptador original se conserva y nunca es reemplazado por la
 
 ## 5.2. Evaluación externa de desarrollo
 
-MLQA `mlqa.es.es` validation es el conjunto externo de desarrollo. No se descarga su split test.
-Al volver a encender una T4, ejecutar una única sesión persistente:
-
-```bash
-cd /teamspace/studios/this_studio/ramem
-git fetch origin
-git checkout --detach <SHA_CONGELADO>
-git status --short
-git rev-parse HEAD
-tmux new-session -d -s ramem-external-eval \
-  'bash scripts/evaluate/lightning_t4_external_dev.sh'
-tail -f artifacts/evaluation/t4-external-dev.log
-```
-
-El script descarga las 500 filas de validation desde Parquet fijado a una revisión inmutable,
-comprueba que no haya contextos ni pares contexto-pregunta idénticos a SQuAD-es train, evalúa base y adaptador en
-el mismo orden y calcula intervalos de confianza mediante bootstrap pareado. La decisión y los 25
-peores casos quedan en `artifacts/evaluation/mlqa-es-external-dev-seed42/`.
-
-No ejecutar todavía `lightning_t4_final_holdout.sh`. XQuAD-es queda bloqueado hasta congelar código,
-pesos, prompt y umbrales; requiere además `RAMEM_RELEASE_CANDIDATE_FROZEN=yes` y no permite repetir
-ni sobrescribir el resultado.
+Consulta el [protocolo de evaluación externa del generador](external-generation-evaluation.md)
+para ejecutar MLQA external-dev, interpretar sus umbrales y comprobar las condiciones de XQuAD.
 
 ## 6. Reanudar un Studio
 
