@@ -1,0 +1,22 @@
+{
+  "split": "development",
+  "seed": 42,
+  "cases": 120,
+  "precision": "float32",
+  "inference_batch": 8,
+  "do_sample": false,
+  "max_new_tokens": 128,
+  "memory_token_budget": 2048,
+  "max_messages": 5,
+  "semantic_threshold": 0.55,
+  "embedding_dimension": 256,
+  "bootstrap_resamples": 10000,
+  "bootstrap_unit": "family",
+  "confidence": 0.95,
+  "reference": "hybrid",
+  "preliminary_excluded": [
+    {"file": "smol-generic-fp16.jsonl", "reason": "generic tool declaration and chat transcript, batch 1, float16"},
+    {"model": "FunctionGemma", "reason": "nonfinite logits in float16, aborted"},
+    {"reason": "preliminary float32 parser rejected the native start_function_response token; explicit role prefixes elicited transcript continuations"}
+  ]
+}

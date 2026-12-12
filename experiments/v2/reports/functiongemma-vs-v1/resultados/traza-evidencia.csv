@@ -1,0 +1,199 @@
+id,category,message,session,day,author,excerpt,stage,excluded_by,in_v1,in_v2
+piloto2-0-4-0,posición,0,1,2026-09-09,user,"En teatro escolar, para vestuario dejo telón en depósito 19.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-0-4-1,posición,12,1,2026-09-09,assistant,Marqué el cierre de la sesión de teatro escolar con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-0-4-2,posición,14,2,2026-09-10,assistant,Para vestuario registro otra indicación: telón debe ir en cajón 80.,fuera_de_la_salida,[],False,False
+piloto2-0-4-3,posición,26,3,2026-09-11,user,"En teatro escolar, para vestuario dejo telón en armario 19.",visible_reciente,"[""sesión"", ""autor""]",True,True
+piloto2-0-4-4,posición,0,1,2026-09-09,user,"En teatro escolar, para vestuario dejo telón en depósito 19.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-0-5-0,posición,0,1,2026-09-10,user,"En panadería cooperativa, para fermento dejo amasadora en gabinete 55.",excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-0-5-1,posición,15,1,2026-09-10,assistant,Marqué el cierre de la sesión de panadería cooperativa con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",True,False
+piloto2-0-5-2,posición,17,2,2026-09-11,assistant,Para fermento registro otra indicación: amasadora debe ir en estante 71.,fuera_de_la_salida,[],False,False
+piloto2-0-5-3,posición,31,3,2026-09-12,user,"En panadería cooperativa, para fermento dejo amasadora en cajón 81.",visible_reciente,"[""sesión"", ""autor""]",True,True
+piloto2-0-5-4,posición,0,1,2026-09-10,user,"En panadería cooperativa, para fermento dejo amasadora en gabinete 55.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-0-6-0,posición,0,1,2026-09-11,user,"En equipo de remo, para bote dejo chaleco en armario 80.",excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-0-6-1,posición,12,1,2026-09-11,assistant,Marqué el cierre de la sesión de equipo de remo con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-0-6-2,posición,14,2,2026-09-12,assistant,Para bote registro otra indicación: chaleco debe ir en casillero 38.,visible_en_memoria,[],True,True
+piloto2-0-6-3,posición,24,3,2026-09-13,user,"En equipo de remo, para bote dejo chaleco en estante 64.",visible_reciente,"[""autor""]",True,True
+piloto2-0-6-4,posición,0,1,2026-09-11,user,"En equipo de remo, para bote dejo chaleco en armario 80.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-0-7-0,posición,0,1,2026-09-12,user,"En encuadernación artesanal, para lomo dejo prensa en cajón 18.",excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-0-7-1,posición,14,1,2026-09-12,assistant,Marqué el cierre de la sesión de encuadernación artesanal con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",True,False
+piloto2-0-7-2,posición,16,2,2026-09-13,assistant,Para lomo registro otra indicación: prensa debe ir en depósito 90.,fuera_de_la_salida,[],False,False
+piloto2-0-7-3,posición,27,3,2026-09-14,user,"En encuadernación artesanal, para lomo dejo prensa en casillero 64.",visible_reciente,"[""autor""]",True,True
+piloto2-0-7-4,posición,0,1,2026-09-12,user,"En encuadernación artesanal, para lomo dejo prensa en cajón 18.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-0-8-0,posición,0,1,2026-09-13,user,"En observatorio escolar, para telescopio dejo trípode en estante 73.",excluido_por_filtros,"[""autor"", ""inicio""]",True,False
+piloto2-0-8-1,posición,13,1,2026-09-13,assistant,Marqué el cierre de la sesión de observatorio escolar con la firma de turno.,plan_invalido,[],False,False
+piloto2-0-8-2,posición,15,2,2026-09-14,assistant,Para telescopio registro otra indicación: trípode debe ir en gabinete 50.,plan_invalido,[],True,False
+piloto2-0-8-3,posición,25,3,2026-09-15,user,"En observatorio escolar, para telescopio dejo trípode en depósito 92.",visible_reciente,[],True,True
+piloto2-0-8-4,posición,0,1,2026-09-13,user,"En observatorio escolar, para telescopio dejo trípode en estante 73.",plan_invalido,[],True,False
+piloto2-0-9-0,posición,0,1,2026-09-14,user,"En mantenimiento de bicicletas, para cadena dejo piñón en casillero 41.",excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-0-9-1,posición,16,1,2026-09-14,assistant,Marqué el cierre de la sesión de mantenimiento de bicicletas con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-0-9-2,posición,18,2,2026-09-15,assistant,Para cadena registro otra indicación: piñón debe ir en armario 59.,excluido_por_filtros,"[""inicio""]",False,False
+piloto2-0-9-3,posición,28,3,2026-09-16,user,"En mantenimiento de bicicletas, para cadena dejo piñón en gabinete 32.",visible_reciente,"[""autor""]",True,True
+piloto2-0-9-4,posición,0,1,2026-09-14,user,"En mantenimiento de bicicletas, para cadena dejo piñón en casillero 41.",excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-4-0,tiempo,27,2,2026-09-17,user,Quedó pendiente revisar utilería antes de usar telón.,plan_invalido,[],False,False
+piloto2-1-4-0,tiempo,15,2,2026-09-17,assistant,La revisión de utilería se hará con luz natural en teatro escolar.,plan_invalido,[],True,False
+piloto2-1-4-1,tiempo,1,1,2026-09-16,user,En teatro escolar alguien dejó una nota sobre apuntador junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-1-4-2,tiempo,33,3,2026-09-18,assistant,Para vestuario registro otra indicación: telón debe ir en estante 35.,visible_reciente,[],True,True
+piloto2-1-4-3,tiempo,28,2,2026-09-17,user,En teatro escolar alguien dejó una nota sobre apuntador junto a la puerta.,plan_invalido,[],False,False
+piloto2-1-4-4,tiempo,18,2,2026-09-17,assistant,El registro de vestuario incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-1-5-0,tiempo,21,2,2026-09-18,user,Quedó pendiente revisar harina antes de usar amasadora.,excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-1-5-0,tiempo,16,2,2026-09-18,assistant,La revisión de harina se hará con luz natural en panadería cooperativa.,excluido_por_filtros,"[""inicio""]",False,False
+piloto2-1-5-1,tiempo,11,1,2026-09-17,user,En panadería cooperativa alguien dejó una nota sobre bandeja junto a la puerta.,excluido_por_filtros,"[""sesión""]",True,False
+piloto2-1-5-2,tiempo,29,3,2026-09-19,assistant,Para fermento registro otra indicación: amasadora debe ir en casillero 69.,visible_reciente,"[""sesión""]",True,True
+piloto2-1-5-3,tiempo,27,2,2026-09-18,user,En panadería cooperativa alguien dejó una nota sobre bandeja junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-5-4,tiempo,26,2,2026-09-18,assistant,El registro de fermento incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-1-6-0,tiempo,23,2,2026-09-19,user,Quedó pendiente revisar timón antes de usar chaleco.,plan_invalido,[],False,False
+piloto2-1-6-0,tiempo,20,2,2026-09-19,assistant,La revisión de timón se hará con luz natural en equipo de remo.,plan_invalido,[],False,False
+piloto2-1-6-1,tiempo,6,1,2026-09-18,user,En equipo de remo alguien dejó una nota sobre embarcadero junto a la puerta.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-1-6-2,tiempo,26,3,2026-09-20,assistant,Para bote registro otra indicación: chaleco debe ir en depósito 68.,visible_reciente,"[""sesión""]",True,True
+piloto2-1-6-3,tiempo,22,2,2026-09-19,user,En equipo de remo alguien dejó una nota sobre embarcadero junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-6-4,tiempo,19,2,2026-09-19,assistant,El registro de bote incluye una foto del equipo seco.,visible_en_memoria,[],True,True
+piloto2-1-7-0,tiempo,27,2,2026-09-20,user,Quedó pendiente revisar cartón antes de usar prensa.,plan_invalido,[],True,False
+piloto2-1-7-0,tiempo,16,2,2026-09-20,assistant,La revisión de cartón se hará con luz natural en encuadernación artesanal.,plan_invalido,[],False,False
+piloto2-1-7-1,tiempo,14,1,2026-09-19,user,En encuadernación artesanal alguien dejó una nota sobre plegadera junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-1-7-2,tiempo,30,3,2026-09-21,assistant,Para lomo registro otra indicación: prensa debe ir en gabinete 94.,visible_reciente,"[""sesión""]",True,True
+piloto2-1-7-3,tiempo,20,2,2026-09-20,user,En encuadernación artesanal alguien dejó una nota sobre plegadera junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-7-4,tiempo,23,2,2026-09-20,assistant,El registro de lomo incluye una foto del equipo seco.,visible_en_memoria,[],True,True
+piloto2-1-8-0,tiempo,26,2,2026-09-21,user,Quedó pendiente revisar ocular antes de usar trípode.,excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-1-8-0,tiempo,24,2,2026-09-21,assistant,La revisión de ocular se hará con luz natural en observatorio escolar.,excluido_por_filtros,"[""inicio""]",True,False
+piloto2-1-8-1,tiempo,10,1,2026-09-20,user,En observatorio escolar alguien dejó una nota sobre bitácora junto a la puerta.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-1-8-2,tiempo,28,3,2026-09-22,assistant,Para telescopio registro otra indicación: trípode debe ir en armario 67.,visible_reciente,"[""sesión""]",True,True
+piloto2-1-8-3,tiempo,20,2,2026-09-21,user,En observatorio escolar alguien dejó una nota sobre bitácora junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-8-4,tiempo,17,2,2026-09-21,assistant,El registro de telescopio incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-1-9-0,tiempo,20,2,2026-09-22,user,Quedó pendiente revisar freno antes de usar piñón.,plan_invalido,[],True,False
+piloto2-1-9-0,tiempo,19,2,2026-09-22,assistant,La revisión de freno se hará con luz natural en mantenimiento de bicicletas.,plan_invalido,[],True,False
+piloto2-1-9-1,tiempo,0,1,2026-09-21,user,En mantenimiento de bicicletas alguien dejó una nota sobre lubricante junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",False,False
+piloto2-1-9-2,tiempo,25,3,2026-09-23,assistant,Para cadena registro otra indicación: piñón debe ir en cajón 48.,visible_reciente,"[""sesión""]",True,True
+piloto2-1-9-3,tiempo,21,2,2026-09-22,user,En mantenimiento de bicicletas alguien dejó una nota sobre lubricante junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-1-9-4,tiempo,22,2,2026-09-22,assistant,El registro de cadena incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-2-4-0,autor,8,1,2026-09-23,user,"En teatro escolar, para vestuario dejo telón en depósito 26.",excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",True,False
+piloto2-2-4-1,autor,23,2,2026-09-24,assistant,Para vestuario registro otra indicación: telón debe ir en cajón 81.,excluido_por_filtros,"[""inicio""]",False,False
+piloto2-2-4-2,autor,8,1,2026-09-23,user,"En teatro escolar, para vestuario dejo telón en depósito 26.",excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",True,False
+piloto2-2-4-2,autor,6,1,2026-09-23,assistant,Para vestuario registro otra indicación: telón debe ir en armario 20.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-2-4-3,autor,2,1,2026-09-23,assistant,El material vinculado a apuntador se contará al cerrar el inventario.,excluido_por_filtros,"[""sesión"", ""inicio""]",True,False
+piloto2-2-4-4,autor,17,2,2026-09-24,user,"En teatro escolar, para vestuario dejo telón en gabinete 20.",excluido_por_filtros,"[""autor"", ""inicio""]",True,False
+piloto2-2-4-4,autor,23,2,2026-09-24,assistant,Para vestuario registro otra indicación: telón debe ir en cajón 81.,excluido_por_filtros,"[""inicio""]",False,False
+piloto2-2-5-0,autor,10,1,2026-09-24,user,"En panadería cooperativa, para fermento dejo amasadora en gabinete 45.",plan_invalido,[],True,False
+piloto2-2-5-1,autor,21,2,2026-09-25,assistant,Para fermento registro otra indicación: amasadora debe ir en estante 64.,plan_invalido,[],True,False
+piloto2-2-5-2,autor,10,1,2026-09-24,user,"En panadería cooperativa, para fermento dejo amasadora en gabinete 45.",plan_invalido,[],True,False
+piloto2-2-5-2,autor,9,1,2026-09-24,assistant,Para fermento registro otra indicación: amasadora debe ir en cajón 39.,plan_invalido,[],True,False
+piloto2-2-5-3,autor,13,1,2026-09-24,assistant,El material vinculado a bandeja se contará al cerrar el inventario.,plan_invalido,[],False,False
+piloto2-2-5-4,autor,23,2,2026-09-25,user,"En panadería cooperativa, para fermento dejo amasadora en armario 45.",plan_invalido,[],True,False
+piloto2-2-5-4,autor,21,2,2026-09-25,assistant,Para fermento registro otra indicación: amasadora debe ir en estante 64.,plan_invalido,[],True,False
+piloto2-2-6-0,autor,1,1,2026-09-25,user,"En equipo de remo, para bote dejo chaleco en armario 59.",excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",False,False
+piloto2-2-6-1,autor,18,2,2026-09-26,assistant,Para bote registro otra indicación: chaleco debe ir en casillero 29.,excluido_por_filtros,"[""inicio""]",True,False
+piloto2-2-6-2,autor,1,1,2026-09-25,user,"En equipo de remo, para bote dejo chaleco en armario 59.",excluido_por_filtros,"[""autor"", ""inicio""]",False,False
+piloto2-2-6-2,autor,7,1,2026-09-25,assistant,Para bote registro otra indicación: chaleco debe ir en estante 86.,excluido_por_filtros,"[""inicio""]",True,False
+piloto2-2-6-3,autor,10,1,2026-09-25,assistant,El material vinculado a embarcadero se contará al cerrar el inventario.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-2-6-4,autor,24,2,2026-09-26,user,"En equipo de remo, para bote dejo chaleco en cajón 20.",plan_invalido,[],True,False
+piloto2-2-6-4,autor,18,2,2026-09-26,assistant,Para bote registro otra indicación: chaleco debe ir en casillero 29.,plan_invalido,[],True,False
+piloto2-2-7-0,autor,2,1,2026-09-26,user,"En encuadernación artesanal, para lomo dejo prensa en cajón 37.",excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",True,False
+piloto2-2-7-1,autor,23,2,2026-09-27,assistant,Para lomo registro otra indicación: prensa debe ir en depósito 54.,excluido_por_filtros,"[""inicio""]",False,False
+piloto2-2-7-2,autor,2,1,2026-09-26,user,"En encuadernación artesanal, para lomo dejo prensa en cajón 37.",excluido_por_filtros,"[""sesión"", ""autor"", ""inicio""]",False,False
+piloto2-2-7-2,autor,6,1,2026-09-26,assistant,Para lomo registro otra indicación: prensa debe ir en casillero 50.,excluido_por_filtros,"[""sesión"", ""inicio""]",True,False
+piloto2-2-7-3,autor,15,1,2026-09-26,assistant,El material vinculado a plegadera se contará al cerrar el inventario.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-2-7-4,autor,28,2,2026-09-27,user,"En encuadernación artesanal, para lomo dejo prensa en estante 38.",plan_invalido,[],True,False
+piloto2-2-7-4,autor,23,2,2026-09-27,assistant,Para lomo registro otra indicación: prensa debe ir en depósito 54.,plan_invalido,[],False,False
+piloto2-2-8-0,autor,2,1,2026-09-27,user,"En observatorio escolar, para telescopio dejo trípode en estante 71.",plan_invalido,[],True,False
+piloto2-2-8-1,autor,20,2,2026-09-28,assistant,Para telescopio registro otra indicación: trípode debe ir en gabinete 34.,plan_invalido,[],True,False
+piloto2-2-8-2,autor,2,1,2026-09-27,user,"En observatorio escolar, para telescopio dejo trípode en estante 71.",plan_invalido,[],True,False
+piloto2-2-8-2,autor,6,1,2026-09-27,assistant,Para telescopio registro otra indicación: trípode debe ir en depósito 84.,plan_invalido,[],True,False
+piloto2-2-8-3,autor,12,1,2026-09-27,assistant,El material vinculado a bitácora se contará al cerrar el inventario.,plan_invalido,[],False,False
+piloto2-2-8-4,autor,19,2,2026-09-28,user,"En observatorio escolar, para telescopio dejo trípode en casillero 54.",plan_invalido,[],True,False
+piloto2-2-8-4,autor,20,2,2026-09-28,assistant,Para telescopio registro otra indicación: trípode debe ir en gabinete 34.,plan_invalido,[],True,False
+piloto2-2-9-0,autor,14,1,2026-09-28,user,"En mantenimiento de bicicletas, para cadena dejo piñón en casillero 13.",excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-2-9-1,autor,17,2,2026-09-29,assistant,Para cadena registro otra indicación: piñón debe ir en armario 60.,fuera_de_la_salida,[],False,False
+piloto2-2-9-2,autor,14,1,2026-09-28,user,"En mantenimiento de bicicletas, para cadena dejo piñón en casillero 13.",excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-2-9-2,autor,10,1,2026-09-28,assistant,Para cadena registro otra indicación: piñón debe ir en gabinete 93.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-2-9-3,autor,12,1,2026-09-28,assistant,El material vinculado a lubricante se contará al cerrar el inventario.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-2-9-4,autor,22,2,2026-09-29,user,"En mantenimiento de bicicletas, para cadena dejo piñón en depósito 53.",plan_invalido,[],True,False
+piloto2-2-9-4,autor,17,2,2026-09-29,assistant,Para cadena registro otra indicación: piñón debe ir en armario 60.,plan_invalido,[],False,False
+piloto2-3-4-0,paráfrasis,17,2,2026-10-01,assistant,La lista de vestuario quedó doblada debajo de la carpeta.,visible_en_memoria,[],False,True
+piloto2-3-4-1,paráfrasis,3,1,2026-09-30,user,En teatro escolar alguien dejó una nota sobre apuntador junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-3-4-2,paráfrasis,10,1,2026-09-30,assistant,Marqué el cierre de la sesión de teatro escolar con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-3-4-3,paráfrasis,20,2,2026-10-01,assistant,La revisión de utilería se hará con luz natural en teatro escolar.,visible_en_memoria,[],True,True
+piloto2-3-4-4,paráfrasis,25,2,2026-10-01,assistant,El registro de vestuario incluye una foto del equipo seco.,visible_en_memoria,[],True,True
+piloto2-3-5-0,paráfrasis,17,2,2026-10-02,assistant,La lista de fermento quedó doblada debajo de la carpeta.,fuera_de_la_salida,[],True,False
+piloto2-3-5-1,paráfrasis,1,1,2026-10-01,user,En panadería cooperativa alguien dejó una nota sobre bandeja junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",True,False
+piloto2-3-5-2,paráfrasis,8,1,2026-10-01,assistant,Marqué el cierre de la sesión de panadería cooperativa con la firma de turno.,excluido_por_filtros,"[""sesión"", ""inicio""]",False,False
+piloto2-3-5-3,paráfrasis,19,2,2026-10-02,assistant,La revisión de harina se hará con luz natural en panadería cooperativa.,visible_en_memoria,[],False,True
+piloto2-3-5-4,paráfrasis,20,2,2026-10-02,assistant,El registro de fermento incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-3-6-0,paráfrasis,26,2,2026-10-03,assistant,La lista de bote quedó doblada debajo de la carpeta.,visible_en_memoria,[],False,True
+piloto2-3-6-1,paráfrasis,2,1,2026-10-02,user,En equipo de remo alguien dejó una nota sobre embarcadero junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",True,False
+piloto2-3-6-2,paráfrasis,9,1,2026-10-02,assistant,Marqué el cierre de la sesión de equipo de remo con la firma de turno.,plan_invalido,[],True,False
+piloto2-3-6-3,paráfrasis,17,2,2026-10-03,assistant,La revisión de timón se hará con luz natural en equipo de remo.,fuera_de_la_salida,[],True,False
+piloto2-3-6-4,paráfrasis,24,2,2026-10-03,assistant,El registro de bote incluye una foto del equipo seco.,plan_invalido,[],False,False
+piloto2-3-7-0,paráfrasis,25,2,2026-10-04,assistant,La lista de lomo quedó doblada debajo de la carpeta.,visible_en_memoria,[],True,True
+piloto2-3-7-1,paráfrasis,7,1,2026-10-03,user,En encuadernación artesanal alguien dejó una nota sobre plegadera junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",True,False
+piloto2-3-7-2,paráfrasis,12,1,2026-10-03,assistant,Marqué el cierre de la sesión de encuadernación artesanal con la firma de turno.,excluido_por_filtros,"[""sesión""]",True,False
+piloto2-3-7-3,paráfrasis,21,2,2026-10-04,assistant,La revisión de cartón se hará con luz natural en encuadernación artesanal.,visible_en_memoria,[],False,True
+piloto2-3-7-4,paráfrasis,27,2,2026-10-04,assistant,El registro de lomo incluye una foto del equipo seco.,visible_en_memoria,[],False,True
+piloto2-3-8-0,paráfrasis,14,2,2026-10-05,assistant,La lista de telescopio quedó doblada debajo de la carpeta.,fuera_de_la_salida,[],False,False
+piloto2-3-8-1,paráfrasis,4,1,2026-10-04,user,En observatorio escolar alguien dejó una nota sobre bitácora junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",True,False
+piloto2-3-8-2,paráfrasis,1,1,2026-10-04,assistant,Marqué el cierre de la sesión de observatorio escolar con la firma de turno.,excluido_por_filtros,"[""sesión""]",True,False
+piloto2-3-8-3,paráfrasis,22,2,2026-10-05,assistant,La revisión de ocular se hará con luz natural en observatorio escolar.,visible_en_memoria,[],False,True
+piloto2-3-8-4,paráfrasis,20,2,2026-10-05,assistant,El registro de telescopio incluye una foto del equipo seco.,visible_en_memoria,[],True,True
+piloto2-3-9-0,paráfrasis,15,2,2026-10-06,assistant,La lista de cadena quedó doblada debajo de la carpeta.,fuera_de_la_salida,[],True,False
+piloto2-3-9-1,paráfrasis,10,1,2026-10-05,user,En mantenimiento de bicicletas alguien dejó una nota sobre lubricante junto a la puerta.,excluido_por_filtros,"[""sesión"", ""autor""]",True,False
+piloto2-3-9-2,paráfrasis,4,1,2026-10-05,assistant,Marqué el cierre de la sesión de mantenimiento de bicicletas con la firma de turno.,plan_invalido,[],True,False
+piloto2-3-9-3,paráfrasis,28,2,2026-10-06,assistant,La revisión de freno se hará con luz natural en mantenimiento de bicicletas.,visible_en_memoria,[],True,True
+piloto2-3-9-4,paráfrasis,22,2,2026-10-06,assistant,El registro de cadena incluye una foto del equipo seco.,visible_en_memoria,[],True,True
+piloto2-4-4-0,mixta,6,1,2026-10-07,user,"En teatro escolar, para vestuario dejo telón en depósito 54.",plan_invalido,[],True,False
+piloto2-4-4-0,mixta,13,1,2026-10-07,assistant,Para vestuario registro otra indicación: telón debe ir en armario 85.,plan_invalido,[],False,False
+piloto2-4-4-1,mixta,25,2,2026-10-08,user,En teatro escolar alguien dejó una nota sobre apuntador junto a la puerta.,plan_invalido,[],False,False
+piloto2-4-4-1,mixta,22,2,2026-10-08,assistant,El material vinculado a apuntador se contará al cerrar el inventario.,plan_invalido,[],True,False
+piloto2-4-4-2,mixta,19,2,2026-10-08,user,Hay que cotejar la ficha de vestuario con el inventario de teatro escolar.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-4-2,mixta,24,2,2026-10-08,assistant,La lista de vestuario quedó doblada debajo de la carpeta.,visible_en_memoria,[],True,True
+piloto2-4-4-3,mixta,7,1,2026-10-07,user,Para vestuario reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-4-3,mixta,15,1,2026-10-07,assistant,El registro de vestuario incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-4-4-4,mixta,26,2,2026-10-08,user,Quedó pendiente revisar utilería antes de usar telón.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-4-4,mixta,28,2,2026-10-08,assistant,La revisión de utilería se hará con luz natural en teatro escolar.,visible_en_memoria,[],True,True
+piloto2-4-5-0,mixta,2,1,2026-10-08,user,"En panadería cooperativa, para fermento dejo amasadora en gabinete 81.",plan_invalido,[],True,False
+piloto2-4-5-0,mixta,10,1,2026-10-08,assistant,Para fermento registro otra indicación: amasadora debe ir en cajón 59.,plan_invalido,[],True,False
+piloto2-4-5-1,mixta,20,2,2026-10-09,user,En panadería cooperativa alguien dejó una nota sobre bandeja junto a la puerta.,plan_invalido,[],True,False
+piloto2-4-5-1,mixta,14,2,2026-10-09,assistant,El material vinculado a bandeja se contará al cerrar el inventario.,plan_invalido,[],False,False
+piloto2-4-5-2,mixta,24,2,2026-10-09,user,Hay que cotejar la ficha de fermento con el inventario de panadería cooperativa.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-5-2,mixta,21,2,2026-10-09,assistant,La lista de fermento quedó doblada debajo de la carpeta.,visible_en_memoria,[],True,True
+piloto2-4-5-3,mixta,1,1,2026-10-08,user,Para fermento reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-5-3,mixta,4,1,2026-10-08,assistant,El registro de fermento incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",True,False
+piloto2-4-5-4,mixta,16,2,2026-10-09,user,Quedó pendiente revisar harina antes de usar amasadora.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-4-5-4,mixta,22,2,2026-10-09,assistant,La revisión de harina se hará con luz natural en panadería cooperativa.,visible_en_memoria,[],False,True
+piloto2-4-6-0,mixta,11,1,2026-10-09,user,"En equipo de remo, para bote dejo chaleco en armario 55.",plan_invalido,[],False,False
+piloto2-4-6-0,mixta,4,1,2026-10-09,assistant,Para bote registro otra indicación: chaleco debe ir en estante 34.,plan_invalido,[],True,False
+piloto2-4-6-1,mixta,19,2,2026-10-10,user,En equipo de remo alguien dejó una nota sobre embarcadero junto a la puerta.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-4-6-1,mixta,21,2,2026-10-10,assistant,El material vinculado a embarcadero se contará al cerrar el inventario.,visible_en_memoria,[],False,True
+piloto2-4-6-2,mixta,26,2,2026-10-10,user,Hay que cotejar la ficha de bote con el inventario de equipo de remo.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-4-6-2,mixta,20,2,2026-10-10,assistant,La lista de bote quedó doblada debajo de la carpeta.,visible_en_memoria,[],False,True
+piloto2-4-6-3,mixta,13,1,2026-10-09,user,Para bote reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-6-3,mixta,12,1,2026-10-09,assistant,El registro de bote incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-4-6-4,mixta,25,2,2026-10-10,user,Quedó pendiente revisar timón antes de usar chaleco.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-4-6-4,mixta,24,2,2026-10-10,assistant,La revisión de timón se hará con luz natural en equipo de remo.,visible_en_memoria,[],True,True
+piloto2-4-7-0,mixta,4,1,2026-10-10,user,"En encuadernación artesanal, para lomo dejo prensa en cajón 51.",plan_invalido,[],True,False
+piloto2-4-7-0,mixta,0,1,2026-10-10,assistant,Para lomo registro otra indicación: prensa debe ir en casillero 72.,plan_invalido,[],False,False
+piloto2-4-7-1,mixta,23,2,2026-10-11,user,En encuadernación artesanal alguien dejó una nota sobre plegadera junto a la puerta.,plan_invalido,[],False,False
+piloto2-4-7-1,mixta,16,2,2026-10-11,assistant,El material vinculado a plegadera se contará al cerrar el inventario.,plan_invalido,[],True,False
+piloto2-4-7-2,mixta,20,2,2026-10-11,user,Hay que cotejar la ficha de lomo con el inventario de encuadernación artesanal.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-7-2,mixta,26,2,2026-10-11,assistant,La lista de lomo quedó doblada debajo de la carpeta.,visible_en_memoria,[],False,True
+piloto2-4-7-3,mixta,1,1,2026-10-10,user,Para lomo reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-7-3,mixta,9,1,2026-10-10,assistant,El registro de lomo incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-4-7-4,mixta,14,2,2026-10-11,user,Quedó pendiente revisar cartón antes de usar prensa.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-7-4,mixta,27,2,2026-10-11,assistant,La revisión de cartón se hará con luz natural en encuadernación artesanal.,visible_en_memoria,[],True,True
+piloto2-4-8-0,mixta,16,1,2026-10-11,user,"En observatorio escolar, para telescopio dejo trípode en estante 10.",plan_invalido,[],False,False
+piloto2-4-8-0,mixta,12,1,2026-10-11,assistant,Para telescopio registro otra indicación: trípode debe ir en depósito 66.,plan_invalido,[],False,False
+piloto2-4-8-1,mixta,21,2,2026-10-12,user,En observatorio escolar alguien dejó una nota sobre bitácora junto a la puerta.,plan_invalido,[],False,False
+piloto2-4-8-1,mixta,20,2,2026-10-12,assistant,El material vinculado a bitácora se contará al cerrar el inventario.,plan_invalido,[],False,False
+piloto2-4-8-2,mixta,28,2,2026-10-12,user,Hay que cotejar la ficha de telescopio con el inventario de observatorio escolar.,plan_invalido,[],False,False
+piloto2-4-8-2,mixta,19,2,2026-10-12,assistant,La lista de telescopio quedó doblada debajo de la carpeta.,plan_invalido,[],True,False
+piloto2-4-8-3,mixta,0,1,2026-10-11,user,Para telescopio reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-8-3,mixta,14,1,2026-10-11,assistant,El registro de telescopio incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-4-8-4,mixta,24,2,2026-10-12,user,Quedó pendiente revisar ocular antes de usar trípode.,plan_invalido,[],False,False
+piloto2-4-8-4,mixta,23,2,2026-10-12,assistant,La revisión de ocular se hará con luz natural en observatorio escolar.,plan_invalido,[],False,False
+piloto2-4-9-0,mixta,13,1,2026-10-12,user,"En mantenimiento de bicicletas, para cadena dejo piñón en casillero 66.",plan_invalido,[],True,False
+piloto2-4-9-0,mixta,2,1,2026-10-12,assistant,Para cadena registro otra indicación: piñón debe ir en gabinete 40.,plan_invalido,[],False,False
+piloto2-4-9-1,mixta,17,2,2026-10-13,user,En mantenimiento de bicicletas alguien dejó una nota sobre lubricante junto a la puerta.,plan_invalido,[],True,False
+piloto2-4-9-1,mixta,25,2,2026-10-13,assistant,El material vinculado a lubricante se contará al cerrar el inventario.,plan_invalido,[],False,False
+piloto2-4-9-2,mixta,18,2,2026-10-13,user,Hay que cotejar la ficha de cadena con el inventario de mantenimiento de bicicletas.,excluido_por_filtros,"[""autor""]",True,False
+piloto2-4-9-2,mixta,24,2,2026-10-13,assistant,La lista de cadena quedó doblada debajo de la carpeta.,visible_en_memoria,[],False,True
+piloto2-4-9-3,mixta,7,1,2026-10-12,user,Para cadena reservé la mesa de trabajo durante la mañana.,excluido_por_filtros,"[""sesión"", ""autor""]",False,False
+piloto2-4-9-3,mixta,1,1,2026-10-12,assistant,El registro de cadena incluye una foto del equipo seco.,excluido_por_filtros,"[""sesión""]",False,False
+piloto2-4-9-4,mixta,27,2,2026-10-13,user,Quedó pendiente revisar freno antes de usar piñón.,excluido_por_filtros,"[""autor""]",False,False
+piloto2-4-9-4,mixta,23,2,2026-10-13,assistant,La revisión de freno se hará con luz natural en mantenimiento de bicicletas.,visible_en_memoria,[],False,True

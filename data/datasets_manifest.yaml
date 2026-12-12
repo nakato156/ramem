@@ -121,3 +121,53 @@ datasets:
     function: demo_only
     blocked: false
     notes: Synthetic multi-session chats (Qwen3-235B-A22B-Instruct-2507, July 2025; Spanish translation by gemma-3n-E4B-it). Used only by scripts/demo/soc_demo.py, which checks it shares no message or 13-gram with SQuAD-es train. Never use for training.
+  - name: ESQL-sqlite
+    version: a90a625eb6f38ad00be0690addc8cf05aa38eeed
+    url: https://huggingface.co/datasets/gpancardo/ESQL
+    license: CC-BY-4.0
+    license_status: pending
+    authorized_splits: [train]
+    sha256: null
+    function: train
+    blocked: true
+    notes: Solo la categoría sqlite. Verificar archivo, licencia y solapamiento antes de incorporar.
+  - name: Spider-es
+    version: a7727d4aabe6ec9926da703f922c0e55546b5838
+    url: https://huggingface.co/datasets/Marchanjo/spider-es
+    license: CC-BY-SA-4.0
+    license_status: pending
+    authorized_splits: [train]
+    sha256: null
+    function: train
+    blocked: true
+    notes: Conservar el origen de las traducciones. Comparar con SParC y CoSQL.
+  - name: SParC
+    version: unpinned
+    url: https://yale-lily.github.io/sparc
+    license: pending
+    license_status: pending
+    authorized_splits: [train]
+    sha256: null
+    function: train
+    blocked: true
+    notes: Secuencias conversacionales completas. Revisar licencia y procedencia de Spider.
+  - name: CoSQL
+    version: unpinned
+    url: https://yale-lily.github.io/cosql
+    license: pending
+    license_status: pending
+    authorized_splits: [train]
+    sha256: null
+    function: train
+    blocked: true
+    notes: Revisar licencia y procedencia de Spider. Conservar los diálogos completos.
+  - name: Gretel-synthetic-text-to-sql
+    version: 740ab236e64503fba51be1101df7a1be83bf455d
+    url: https://huggingface.co/datasets/gretelai/synthetic_text_to_sql
+    license: Apache-2.0
+    license_status: pending
+    authorized_splits: [train]
+    sha256: null
+    function: train
+    blocked: true
+    notes: Opcional para errores de sintaxis. Excluir toda operación de escritura.

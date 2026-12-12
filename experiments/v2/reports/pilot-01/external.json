@@ -1,0 +1,182 @@
+{
+  "train -> development": {
+    "count": 600,
+    "exact": 0,
+    "semantic": 71,
+    "shared_fragments": 0
+  },
+  "train -> test": {
+    "count": 600,
+    "exact": 0,
+    "semantic": 44,
+    "shared_fragments": 0
+  },
+  "train -> V1": {
+    "count": 600,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "train -> LoCoMo": {
+    "count": 600,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "train -> LongMemEval": {
+    "count": 600,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "development -> train": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 35,
+    "shared_fragments": 0
+  },
+  "development -> test": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 7,
+    "shared_fragments": 0
+  },
+  "development -> V1": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "development -> LoCoMo": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "development -> LongMemEval": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "test -> train": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 19,
+    "shared_fragments": 0
+  },
+  "test -> development": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 5,
+    "shared_fragments": 0
+  },
+  "test -> V1": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "test -> LoCoMo": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "test -> LongMemEval": {
+    "count": 120,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "V1 -> train": {
+    "count": 10,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "V1 -> development": {
+    "count": 10,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "V1 -> test": {
+    "count": 10,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "V1 -> LoCoMo": {
+    "count": 10,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "V1 -> LongMemEval": {
+    "count": 10,
+    "exact": 0,
+    "semantic": 1,
+    "shared_fragments": 0
+  },
+  "LoCoMo -> train": {
+    "count": 1986,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LoCoMo -> development": {
+    "count": 1986,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LoCoMo -> test": {
+    "count": 1986,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LoCoMo -> V1": {
+    "count": 1986,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LoCoMo -> LongMemEval": {
+    "count": 1986,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LongMemEval -> train": {
+    "count": 500,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LongMemEval -> development": {
+    "count": 500,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LongMemEval -> test": {
+    "count": 500,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  },
+  "LongMemEval -> V1": {
+    "count": 500,
+    "exact": 0,
+    "semantic": 1,
+    "shared_fragments": 0
+  },
+  "LongMemEval -> LoCoMo": {
+    "count": 500,
+    "exact": 0,
+    "semantic": 0,
+    "shared_fragments": 0
+  }
+}

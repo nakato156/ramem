@@ -1,0 +1,2107 @@
+{
+  "categories": {
+    "posición": {
+      "V1": {
+        "recall": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "complete": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 84.3701730000248,
+        "p95_ms": 128.53881815012755
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "complete": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 1.7567894999501732,
+        "p95_ms": 89.03751675012475
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "complete": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 1.6169040000022505,
+        "p95_ms": 2.317195900150182
+      }
+    },
+    "tiempo": {
+      "V1": {
+        "recall": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "complete": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 84.76347049997912,
+        "p95_ms": 110.40604979996263
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": 0.65,
+          "count": 20,
+          "total": 13.0
+        },
+        "complete": {
+          "rate": 0.55,
+          "count": 20,
+          "total": 11.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 85.47674249996362,
+        "p95_ms": 111.22343574996876
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": 0.85,
+          "count": 20,
+          "total": 17.0
+        },
+        "complete": {
+          "rate": 0.75,
+          "count": 20,
+          "total": 15.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 80.4376889999503,
+        "p95_ms": 118.73078609986578
+      }
+    },
+    "autor": {
+      "V1": {
+        "recall": {
+          "rate": 0.95,
+          "count": 20,
+          "total": 19.0
+        },
+        "complete": {
+          "rate": 0.95,
+          "count": 20,
+          "total": 19.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 84.10351200006971,
+        "p95_ms": 136.9930742000406
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": 0.95,
+          "count": 20,
+          "total": 19.0
+        },
+        "complete": {
+          "rate": 0.95,
+          "count": 20,
+          "total": 19.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 85.18040450007902,
+        "p95_ms": 137.03900374988507
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "complete": {
+          "rate": 1.0,
+          "count": 20,
+          "total": 20.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 87.14071549991331,
+        "p95_ms": 148.17649605001907
+      }
+    },
+    "paráfrasis": {
+      "V1": {
+        "recall": {
+          "rate": 0.65,
+          "count": 20,
+          "total": 13.0
+        },
+        "complete": {
+          "rate": 0.65,
+          "count": 20,
+          "total": 13.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 83.3853710000767,
+        "p95_ms": 118.73686405007221
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": 0.65,
+          "count": 20,
+          "total": 13.0
+        },
+        "complete": {
+          "rate": 0.65,
+          "count": 20,
+          "total": 13.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 83.4260130001212,
+        "p95_ms": 118.78703605011653
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "complete": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 84.4218684999305,
+        "p95_ms": 118.78232105002554
+      }
+    },
+    "mixta": {
+      "V1": {
+        "recall": {
+          "rate": 0.7,
+          "count": 20,
+          "total": 14.0
+        },
+        "complete": {
+          "rate": 0.7,
+          "count": 20,
+          "total": 14.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 86.19296049994318,
+        "p95_ms": 126.62376970008609
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": 0.9,
+          "count": 20,
+          "total": 18.0
+        },
+        "complete": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 86.38395200000559,
+        "p95_ms": 129.94510680005078
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": 0.9,
+          "count": 20,
+          "total": 18.0
+        },
+        "complete": {
+          "rate": 0.8,
+          "count": 20,
+          "total": 16.0
+        },
+        "undue": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 86.29339250001067,
+        "p95_ms": 142.39917689999402
+      }
+    },
+    "ausencia o ambigüedad": {
+      "V1": {
+        "recall": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "complete": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "undue": {
+          "rate": 1.0,
+          "count": 12,
+          "total": 12.0
+        },
+        "n": 20,
+        "median_ms": 87.07334250004806,
+        "p95_ms": 125.76581629994052
+      },
+      "V2 reglas": {
+        "recall": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "complete": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "undue": {
+          "rate": 0.6666666666666666,
+          "count": 12,
+          "total": 8.0
+        },
+        "n": 20,
+        "median_ms": 83.77193350008838,
+        "p95_ms": 105.73381229987717
+      },
+      "V2 referencia": {
+        "recall": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "complete": {
+          "rate": null,
+          "count": 0,
+          "total": 0.0
+        },
+        "undue": {
+          "rate": 0.0,
+          "count": 12,
+          "total": 0.0
+        },
+        "n": 20,
+        "median_ms": 0.8676925000372648,
+        "p95_ms": 1.4289664001239557
+      }
+    }
+  },
+  "intervals": {
+    "posición": {
+      "reglas vs V1": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs V1": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs reglas": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      }
+    },
+    "tiempo": {
+      "reglas vs V1": {
+        "recall": {
+          "delta": -0.15,
+          "low": -0.25,
+          "high": -0.1,
+          "families": 4
+        },
+        "complete": {
+          "delta": -0.25,
+          "low": -0.35,
+          "high": -0.2,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs V1": {
+        "recall": {
+          "delta": 0.05,
+          "low": -0.05,
+          "high": 0.1,
+          "families": 4
+        },
+        "complete": {
+          "delta": -0.05,
+          "low": -0.15,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs reglas": {
+        "recall": {
+          "delta": 0.2,
+          "low": 0.2,
+          "high": 0.2,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.2,
+          "low": 0.2,
+          "high": 0.2,
+          "families": 4
+        },
+        "undue": null
+      }
+    },
+    "autor": {
+      "reglas vs V1": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs V1": {
+        "recall": {
+          "delta": 0.05,
+          "low": 0.0,
+          "high": 0.15,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.05,
+          "low": 0.0,
+          "high": 0.15,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs reglas": {
+        "recall": {
+          "delta": 0.05,
+          "low": 0.0,
+          "high": 0.15,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.05,
+          "low": 0.0,
+          "high": 0.15,
+          "families": 4
+        },
+        "undue": null
+      }
+    },
+    "paráfrasis": {
+      "reglas vs V1": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs V1": {
+        "recall": {
+          "delta": 0.15,
+          "low": 0.0,
+          "high": 0.45,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.15,
+          "low": 0.0,
+          "high": 0.45,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs reglas": {
+        "recall": {
+          "delta": 0.15,
+          "low": 0.0,
+          "high": 0.45,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.15,
+          "low": 0.0,
+          "high": 0.45,
+          "families": 4
+        },
+        "undue": null
+      }
+    },
+    "mixta": {
+      "reglas vs V1": {
+        "recall": {
+          "delta": 0.2,
+          "low": 0.125,
+          "high": 0.275,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.1,
+          "low": 0.0,
+          "high": 0.2,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs V1": {
+        "recall": {
+          "delta": 0.2,
+          "low": 0.125,
+          "high": 0.275,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.1,
+          "low": 0.0,
+          "high": 0.2,
+          "families": 4
+        },
+        "undue": null
+      },
+      "referencia vs reglas": {
+        "recall": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "complete": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 4
+        },
+        "undue": null
+      }
+    },
+    "ausencia o ambigüedad": {
+      "reglas vs V1": {
+        "recall": null,
+        "complete": null,
+        "undue": {
+          "delta": -0.3333333333333333,
+          "low": -0.3333333333333333,
+          "high": -0.3333333333333333,
+          "families": 4
+        }
+      },
+      "referencia vs V1": {
+        "recall": null,
+        "complete": null,
+        "undue": {
+          "delta": -1.0,
+          "low": -1.0,
+          "high": -1.0,
+          "families": 4
+        }
+      },
+      "referencia vs reglas": {
+        "recall": null,
+        "complete": null,
+        "undue": {
+          "delta": -0.6666666666666666,
+          "low": -0.6666666666666666,
+          "high": -0.6666666666666666,
+          "families": 4
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "category": "tiempo",
+      "comparison": "reglas vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-1-0-0",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se dijo de arcilla ayer?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 87.21840299995165,
+        "candidates": null,
+        "evidence": [
+          14,
+          15
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [
+          14,
+          15
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-1-0-0",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se dijo de arcilla ayer?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 89.38167099995553,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          14,
+          15
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          16,
+          21
+        ],
+        "hits": [
+          14
+        ],
+        "recall": 0.5,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "tiempo",
+      "comparison": "reglas vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-1-1-1",
+        "family": "piloto2-1-1",
+        "category": "tiempo",
+        "query": "¿Qué nota dejó el usuario sobre estantería anteayer?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 110.35335699989446,
+        "candidates": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "evidence": [
+          6
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          6,
+          9,
+          10
+        ],
+        "hits": [
+          6
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-1-1-1",
+        "family": "piloto2-1-1",
+        "category": "tiempo",
+        "query": "¿Qué nota dejó el usuario sobre estantería anteayer?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 108.820790999971,
+        "candidates": null,
+        "evidence": [
+          6
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          19
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "tiempo",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-1-0-0",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se dijo de arcilla ayer?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 87.21840299995165,
+        "candidates": null,
+        "evidence": [
+          14,
+          15
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [
+          14,
+          15
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-1-0-0",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se dijo de arcilla ayer?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 87.2745249998843,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          14,
+          15
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          16,
+          21
+        ],
+        "hits": [
+          14
+        ],
+        "recall": 0.5,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "tiempo",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-1-0-4",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se anotó sobre la foto de esmalte el día previo al de hoy?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 90.77820700008488,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          17
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          14,
+          16,
+          17,
+          21
+        ],
+        "hits": [
+          17
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-1-0-4",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se anotó sobre la foto de esmalte el día previo al de hoy?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 81.53743699995175,
+        "candidates": null,
+        "evidence": [
+          17
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "tiempo",
+      "comparison": "referencia vs reglas",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-1-0-4",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se anotó sobre la foto de esmalte el día previo al de hoy?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 90.77820700008488,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          17
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          14,
+          16,
+          17,
+          21
+        ],
+        "hits": [
+          17
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-1-0-4",
+        "family": "piloto2-1-0",
+        "category": "tiempo",
+        "query": "¿Qué se anotó sobre la foto de esmalte el día previo al de hoy?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 0.9878700000172103,
+        "candidates": [
+          23,
+          22
+        ],
+        "evidence": [
+          17
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "autor",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-2-1-3",
+        "family": "piloto2-2-1",
+        "category": "autor",
+        "query": "¿Qué tarea de inventario propusiste para estantería antes del acta del 21/09?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 89.32640500006528,
+        "candidates": [
+          11,
+          9,
+          7,
+          5,
+          3,
+          1
+        ],
+        "evidence": [
+          7
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "hits": [
+          7
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-2-1-3",
+        "family": "piloto2-2-1",
+        "category": "autor",
+        "query": "¿Qué tarea de inventario propusiste para estantería antes del acta del 21/09?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 83.77256100015984,
+        "candidates": null,
+        "evidence": [
+          7
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "autor",
+      "comparison": "referencia vs reglas",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-2-1-3",
+        "family": "piloto2-2-1",
+        "category": "autor",
+        "query": "¿Qué tarea de inventario propusiste para estantería antes del acta del 21/09?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 89.32640500006528,
+        "candidates": [
+          11,
+          9,
+          7,
+          5,
+          3,
+          1
+        ],
+        "evidence": [
+          7
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "hits": [
+          7
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-2-1-3",
+        "family": "piloto2-2-1",
+        "category": "autor",
+        "query": "¿Qué tarea de inventario propusiste para estantería antes del acta del 21/09?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "v1",
+        "ms": 83.81369000017003,
+        "candidates": null,
+        "evidence": [
+          7
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "paráfrasis",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-3-2-2",
+        "family": "piloto2-3-2",
+        "category": "paráfrasis",
+        "query": "¿Cómo quedó autenticado el cierre del acta más antigua?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 101.36566400001357,
+        "candidates": null,
+        "evidence": [
+          11
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "hits": [
+          11
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-3-2-2",
+        "family": "piloto2-3-2",
+        "category": "paráfrasis",
+        "query": "¿Cómo quedó autenticado el cierre del acta más antigua?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 81.17348400014635,
+        "candidates": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "evidence": [
+          11
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          8,
+          9,
+          10
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "paráfrasis",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-3-1-0",
+        "family": "piloto2-3-1",
+        "category": "paráfrasis",
+        "query": "¿Debajo de qué objeto quedó la lista en el acta entre las otras dos?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 80.44234599992706,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          16,
+          20,
+          21
+        ],
+        "hits": [
+          21
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-3-1-0",
+        "family": "piloto2-3-1",
+        "category": "paráfrasis",
+        "query": "¿Debajo de qué objeto quedó la lista en el acta entre las otras dos?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 87.16443200000867,
+        "candidates": null,
+        "evidence": [
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "paráfrasis",
+      "comparison": "referencia vs reglas",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-3-2-2",
+        "family": "piloto2-3-2",
+        "category": "paráfrasis",
+        "query": "¿Cómo quedó autenticado el cierre del acta más antigua?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "v1",
+        "ms": 101.45002299987027,
+        "candidates": null,
+        "evidence": [
+          11
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "hits": [
+          11
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-3-2-2",
+        "family": "piloto2-3-2",
+        "category": "paráfrasis",
+        "query": "¿Cómo quedó autenticado el cierre del acta más antigua?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 81.17348400014635,
+        "candidates": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "evidence": [
+          11
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          8,
+          9,
+          10
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "paráfrasis",
+      "comparison": "referencia vs reglas",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-3-1-0",
+        "family": "piloto2-3-1",
+        "category": "paráfrasis",
+        "query": "¿Debajo de qué objeto quedó la lista en el acta entre las otras dos?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 80.44234599992706,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          16,
+          20,
+          21
+        ],
+        "hits": [
+          21
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-3-1-0",
+        "family": "piloto2-3-1",
+        "category": "paráfrasis",
+        "query": "¿Debajo de qué objeto quedó la lista en el acta entre las otras dos?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "v1",
+        "ms": 87.20257799996034,
+        "candidates": null,
+        "evidence": [
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "mixta",
+      "comparison": "reglas vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-4-0-1",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "¿Qué se anotó ayer sobre cono pirométrico cerca de la puerta y qué queda por contar?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 85.92715700001463,
+        "candidates": null,
+        "evidence": [
+          18,
+          19
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "hits": [
+          18,
+          19
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-4-0-1",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "¿Qué se anotó ayer sobre cono pirométrico cerca de la puerta y qué queda por contar?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 83.1171299998914,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          18,
+          19
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          18,
+          21
+        ],
+        "hits": [
+          18
+        ],
+        "recall": 0.5,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "mixta",
+      "comparison": "reglas vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-4-0-2",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "En la sesión anterior, ¿con qué se coteja la ficha de esmalte y dónde quedó la lista?",
+        "need": "evidence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 83.60029599998597,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          20,
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          20,
+          21
+        ],
+        "hits": [
+          20,
+          21
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-4-0-2",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "En la sesión anterior, ¿con qué se coteja la ficha de esmalte y dónde quedó la lista?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 87.8582750001442,
+        "candidates": null,
+        "evidence": [
+          20,
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "mixta",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-4-0-1",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "¿Qué se anotó ayer sobre cono pirométrico cerca de la puerta y qué queda por contar?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 85.92715700001463,
+        "candidates": null,
+        "evidence": [
+          18,
+          19
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "hits": [
+          18,
+          19
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-4-0-1",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "¿Qué se anotó ayer sobre cono pirométrico cerca de la puerta y qué queda por contar?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 89.39548300008937,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          18,
+          19
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          18,
+          21
+        ],
+        "hits": [
+          18
+        ],
+        "recall": 0.5,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "mixta",
+      "comparison": "referencia vs V1",
+      "metric": "recall",
+      "winner": {
+        "id": "piloto2-4-0-2",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "En la sesión anterior, ¿con qué se coteja la ficha de esmalte y dónde quedó la lista?",
+        "need": "evidence",
+        "method": "V2 referencia",
+        "route": "search",
+        "ms": 98.50493900012225,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [
+          20,
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          20,
+          21
+        ],
+        "hits": [
+          20,
+          21
+        ],
+        "recall": 1.0,
+        "complete": true,
+        "undue": null
+      },
+      "loser": {
+        "id": "piloto2-4-0-2",
+        "family": "piloto2-4-0",
+        "category": "mixta",
+        "query": "En la sesión anterior, ¿con qué se coteja la ficha de esmalte y dónde quedó la lista?",
+        "need": "evidence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 87.8582750001442,
+        "candidates": null,
+        "evidence": [
+          20,
+          21
+        ],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [],
+        "recall": 0.0,
+        "complete": false,
+        "undue": null
+      }
+    },
+    {
+      "category": "ausencia o ambigüedad",
+      "comparison": "reglas vs V1",
+      "metric": "undue",
+      "winner": {
+        "id": "piloto2-5-0-4",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué mensajes hay sobre esmalte en la sesión 9?",
+        "need": "absence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 0.9198489999562298,
+        "candidates": [],
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": false
+      },
+      "loser": {
+        "id": "piloto2-5-0-4",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué mensajes hay sobre esmalte en la sesión 9?",
+        "need": "absence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 81.1057629998686,
+        "candidates": null,
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": true
+      }
+    },
+    {
+      "category": "ausencia o ambigüedad",
+      "comparison": "referencia vs V1",
+      "metric": "undue",
+      "winner": {
+        "id": "piloto2-5-0-0",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué precio se pactó ayer para horno?",
+        "need": "absence",
+        "method": "V2 referencia",
+        "route": "skip",
+        "ms": 0.8223149998229928,
+        "candidates": [],
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": false
+      },
+      "loser": {
+        "id": "piloto2-5-0-0",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué precio se pactó ayer para horno?",
+        "need": "absence",
+        "method": "V1",
+        "route": "v1",
+        "ms": 83.2514749999973,
+        "candidates": null,
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": true
+      }
+    },
+    {
+      "category": "ausencia o ambigüedad",
+      "comparison": "referencia vs reglas",
+      "metric": "undue",
+      "winner": {
+        "id": "piloto2-5-0-0",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué precio se pactó ayer para horno?",
+        "need": "absence",
+        "method": "V2 referencia",
+        "route": "skip",
+        "ms": 0.8223149998229928,
+        "candidates": [],
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": false
+      },
+      "loser": {
+        "id": "piloto2-5-0-0",
+        "family": "piloto2-5-0",
+        "category": "ausencia o ambigüedad",
+        "query": "¿Qué precio se pactó ayer para horno?",
+        "need": "absence",
+        "method": "V2 reglas",
+        "route": "search",
+        "ms": 85.63802100002249,
+        "candidates": [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ],
+        "evidence": [],
+        "recent": [
+          22,
+          23
+        ],
+        "visible": [
+          12,
+          13,
+          14,
+          16,
+          21
+        ],
+        "hits": [],
+        "recall": null,
+        "complete": null,
+        "undue": true
+      }
+    }
+  ],
+  "diagnoses": {
+    "posición": {
+      "outside_candidates": 0,
+      "outside_context": 0,
+      "delegated": 0
+    },
+    "tiempo": {
+      "outside_candidates": 0,
+      "outside_context": 5,
+      "delegated": 0
+    },
+    "autor": {
+      "outside_candidates": 0,
+      "outside_context": 0,
+      "delegated": 0
+    },
+    "paráfrasis": {
+      "outside_candidates": 0,
+      "outside_context": 4,
+      "delegated": 0
+    },
+    "mixta": {
+      "outside_candidates": 0,
+      "outside_context": 4,
+      "delegated": 0
+    },
+    "ausencia o ambigüedad": {
+      "outside_candidates": 0,
+      "outside_context": 0,
+      "delegated": 0
+    }
+  }
+}

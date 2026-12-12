@@ -1,0 +1,106 @@
+{
+  "count": {
+    "train": 600,
+    "development": 120,
+    "test": 120
+  },
+  "semantic": true,
+  "flags": [
+    [
+      "train",
+      "viaje-268981957930",
+      "development",
+      "viaje-828363733258",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-740633436777",
+      "test",
+      "viaje-961575036636",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-616017224649",
+      "test",
+      "viaje-562945045779",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-420650658919",
+      "test",
+      "viaje-961575036636",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-447390899554",
+      "test",
+      "viaje-5240793782",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-354999257514",
+      "test",
+      "viaje-961575036636",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-949770597256",
+      "test",
+      "viaje-396114023998",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-88735863186",
+      "test",
+      "viaje-812678183898",
+      [
+        "semantic"
+      ]
+    ],
+    [
+      "train",
+      "viaje-512037258811",
+      "test",
+      "viaje-837418150636",
+      [
+        "semantic"
+      ]
+    ]
+  ],
+  "coverage": {
+    "train": {
+      "development": 0.0016666666666666668,
+      "test": 0.013333333333333334
+    },
+    "development": {
+      "train": 0.008333333333333333,
+      "test": 0.0
+    },
+    "test": {
+      "train": 0.05,
+      "development": 0.0
+    }
+  },
+  "manifest": "6879dfaff61fa3efe45b5fa1eb2a8f0bc6e8930f57364acc5454fd4cff558e70"
+}

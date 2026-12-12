@@ -1,0 +1,45 @@
+{
+  "count": {
+    "anterior/train": 600,
+    "anterior/development": 120,
+    "anterior/test": 120,
+    "development": 120,
+    "test": 180
+  },
+  "semantic": true,
+  "flags": [],
+  "coverage": {
+    "anterior/train": {
+      "anterior/development": 0.0,
+      "anterior/test": 0.0,
+      "development": 0.0,
+      "test": 0.0
+    },
+    "anterior/development": {
+      "anterior/train": 0.0,
+      "anterior/test": 0.0,
+      "development": 0.0,
+      "test": 0.0
+    },
+    "anterior/test": {
+      "anterior/train": 0.0,
+      "anterior/development": 0.0,
+      "development": 0.0,
+      "test": 0.0
+    },
+    "development": {
+      "anterior/train": 0.0,
+      "anterior/development": 0.0,
+      "anterior/test": 0.0,
+      "test": 0.0
+    },
+    "test": {
+      "anterior/train": 0.0,
+      "anterior/development": 0.0,
+      "anterior/test": 0.0,
+      "development": 0.0
+    }
+  },
+  "manifest": "f6d9efe30b80752af59349c8b39e2217e6858b83b3fa1e20d9a853b263cc3c91",
+  "blocking": []
+}

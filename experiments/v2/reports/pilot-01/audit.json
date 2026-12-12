@@ -1,0 +1,24 @@
+{
+  "count": {
+    "train": 600,
+    "development": 120,
+    "test": 120
+  },
+  "semantic": true,
+  "flags": [],
+  "coverage": {
+    "train": {
+      "development": 0.0,
+      "test": 0.0
+    },
+    "development": {
+      "train": 0.0,
+      "test": 0.0
+    },
+    "test": {
+      "train": 0.0,
+      "development": 0.0
+    }
+  },
+  "manifest": "4c9dfaacf028bfa4ba3cecde077773beb06acb5bce0b2f3245d70c3175a1e295"
+}

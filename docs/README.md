@@ -14,6 +14,7 @@ en el [checklist de release](release.md).
 ## Evaluación y planificación
 
 - [Evaluación de memoria y resultados](memory-evaluation.md)
+- [Segunda versión de RaMem](ramem-v2.md) y [piloto de recuperación](../experiments/v2/README.md)
 - [Protocolo experimental](experiment_protocol.md) y [evaluación opcional con Ragas](ragas-evaluation.md)
 - [Tareas pendientes de RAMEM V1](planning/ramem-v1-evaluation-backlog.md)
 - [Ficha del generador](model-card.md)
