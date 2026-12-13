@@ -1,6 +1,17 @@
 # RaMem, segunda versión (V2) · Recuperación de conversaciones mediante consultas
 
-**Estado** — Propuesta de investigación. Las decisiones y los umbrales están pendientes de validación.
+**Estado** — Existe una implementación experimental de la segunda versión (V2) con FunctionGemma. La primera versión (V1) sigue activa por defecto. El [informe de la comparación emparejada](../experiments/v2/reports/arquitectura-v2/README.md) distingue lo implementado de las alternativas de investigación descritas abajo.
+
+Para probarla en una conversación, configura la ruta del archivo de configuración en `RAMEM_CONFIG` y añade estas claves a la sección de recuperación.
+
+```yaml
+retrieval:
+  architecture: v2
+  planner_device: cuda
+  timezone: America/Lima
+```
+
+El ejemplo usa una tarjeta gráfica compatible con CUDA, la plataforma de cómputo de NVIDIA. Por defecto, el planificador usa el procesador central (`cpu`) y la hora universal coordinada (`UTC`). Requiere PyTorch, Transformers y acceso a la revisión fijada de `google/functiongemma-270m-it`. El primer turno carga los pesos. Ante un error de carga del modelo o una llamada inválida, el constructor puede volver a V1. La opción se aplica al contexto de la conversación. La búsqueda manual y las respuestas con recuerdos elegidos por el usuario conservan su comportamiento.
 
 Véase el [registro de hallazgos y decisiones de arquitectura](ramem-v2-hallazgos.md) para conocer los resultados y los límites de la propuesta.
 

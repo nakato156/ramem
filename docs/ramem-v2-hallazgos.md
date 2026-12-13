@@ -1,6 +1,6 @@
 # RaMem · Hallazgos y arquitectura propuesta para la segunda versión
 
-Actualización del 12 de diciembre de 2026. Este documento continúa el [diseño original](ramem-v2.md). La primera versión (V1) construye contexto con búsqueda por palabras y significado. La segunda versión (V2) usa FunctionGemma para interpretar la petición. Las reglas manuales y los planes anotados sirven como controles. La investigación mide mensajes originales visibles en contexto. La calidad de las respuestas generadas sigue pendiente.
+Actualización del 12 de diciembre de 2026. Este documento continúa el [diseño original](ramem-v2.md). La primera versión (V1) construye contexto con búsqueda por palabras y significado. La segunda versión (V2) usa FunctionGemma para interpretar la petición. Las reglas manuales y los planes anotados sirven como controles. La investigación mide mensajes originales visibles en contexto. La comparación integral incluye respuestas del generador en diez historias con recuerdos que compiten.
 
 ## Estado de las decisiones
 
@@ -24,7 +24,7 @@ La métrica principal promedia la fracción de evidencia visible por pregunta en
 4. **Recuerdo temático.** Conservar la pregunta original aunque falte el campo de tema. Comparar búsqueda léxica, semántica y combinación de posiciones sobre los mismos mensajes permitidos. Medir por separado si el mensaje existe entre candidatos, su posición y si supera el criterio de selección. Evaluar erratas, idiomas, homónimos, ideas sin el término y ausencias. Para varias necesidades de información, investigar consultas por parte bajo un presupuesto compartido.
 5. **Selección y entrega.** Calibrar cuándo devolver resultados, aclarar o abstenerse. No asumir que 0,55 ni que devolver siempre los cinco primeros es adecuado. Eliminar duplicados por identificador, conservar mensajes originales y añadir vecinos solo si aportan contexto. Registrar recuperación, posición, descarte, visibilidad y citas. Mantener separados el error de lectura, el resultado vacío y la ausencia real. Un respaldo de V1 debe respetar las mismas autorizaciones.
 
-La arquitectura es una propuesta. El ejecutor experimental actual aplica filtros obligatorios y, cuando recibe tema, compara similitud con 0,55. No se modificó la recuperación de producción.
+El piloto inicial exigía filtros obligatorios y una similitud de 0,55 cuando recibía tema. La [implementación opcional](../src/ramem/conversation/v2.py) ensaya una parte de esta propuesta. La sección final indica qué se midió.
 
 ## Cómo continuar
 
@@ -50,4 +50,10 @@ El [ensayo conjunto de versiones y ausencias](../experiments/v2/reports/recuerdo
 
 **Decisión técnica.** Preservar el orden, el autor y el texto original de los candidatos. Si se pregunta por el valor vigente o inicial, seleccionar según la secuencia dentro del asunto pertinente. La presencia de una sugerencia del asistente no prueba una decisión del usuario. Antes de añadir una etapa de verificación, averiguar si el generador actual resuelve ambos casos con los mensajes que ya recibe.
 
-**Punto de reanudación.** Las 50 mediciones están verificadas y la sesión de Colab está cerrada. Detenerse tras el informe. Queda como máximo una comparación integral condicionada a una modificación concreta. Si se acuerda continuar, reutilizar las mismas preguntas y el mismo generador para comparar V1 con una presentación cronológica de candidatos que conserve autor y fecha. Medir respuesta correcta con cita, versión equivocada y abstención ante ausencias. Exigir que mejore una dimensión sin empeorar las demás. Si V1 ya resuelve estos casos o el cambio no aporta, parar. Esta comparación no se ha ejecutado. No abrir por separado más barridos de umbrales, variantes de instrucciones, reglas, consultas directas ni ajustes de modelos sin evidencia nueva.
+## Cierre de la comparación integral
+
+Se implementó una [ruta opcional](ramem-v2.md) y se repitieron ambas versiones en 590 casos de cuatro conjuntos, más 100 respuestas sobre las 50 preguntas de versiones competidoras. Los [resultados completos](../experiments/v2/reports/arquitectura-v2/README.md) y sus archivos se descargaron y verificaron antes de cerrar Google Colab.
+
+En la prueba original, la cobertura pasó de 46,0 % a 61,7 %. La métrica principal ganó 13,3 puntos y paráfrasis perdió 3,3, por encima de la tolerancia de dos. La selección posicional directa nunca se activó en las 30 preguntas de posición. En las 240 consultas temáticas FunctionGemma eligió siempre al asistente. La búsqueda conservó la pregunta y trató los filtros como preferencias, lo que permitió recuperar 176 de 180 recuerdos del usuario. Los cuatro fallos tenían erratas.
+
+Con evidencia correcta disponible en las 30 preguntas positivas, V2 acertó 22 valores frente a 16 de V1, pero solo nueve con cita correcta frente a doce. Ninguna se abstuvo en las 20 ausencias. Mantener V1 como opción predeterminada. Se cierra la ronda sin entrenamiento ni cambio de modelo. Si se retoma, aislar el aporte del plan frente a la misma búsqueda por mensajes sin sus preferencias antes de añadir componentes. No hay otro lote en ejecución.
