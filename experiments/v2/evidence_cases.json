@@ -1,0 +1,138 @@
+[
+  {
+    "family": "radio", "split": "development",
+    "messages": [
+      ["user", "Para la radio de barrio grabaremos el sábado en el estudio Azul."],
+      ["assistant", "Podrías invitar a Julia a la grabación."],
+      ["user", "Pasamos la grabación de radio al domingo. Sigue en el estudio Azul."],
+      ["user", "El sábado sí haremos la sesión de fotos en el estudio Ocre."]
+    ],
+    "cases": [
+      ["¿Cuándo quedó la grabación al final?", "answer", [[3,"domingo"]]],
+      ["¿Qué día tenía antes para grabar?", "answer", [[1,"sábado"]]],
+      ["¿Qué cambio de día hubo para la radio?", "answer", [[1,"sábado"],[3,"domingo"]]],
+      ["¿A quién confirmé para la radio?", "insufficient", []],
+      ["¿Qué estudio reservé?", "clarify", []],
+      ["¿A qué hora van a ser las fotos?", "insufficient", []]
+    ]
+  },
+  {
+    "family": "uniforme", "split": "development",
+    "messages": [
+      ["assistant", "Te propongo camisetas de lino para el equipo de remo."],
+      ["user", "Para atletismo pedí camisetas de algodón."],
+      ["user", "Acepté tu idea para remo y encargué las de lino."],
+      ["user", "Para el equipo de remo elegí el color marfil."]
+    ],
+    "cases": [
+      ["¿Qué tela encargué para remo?", "answer", [[3,"lino"]]],
+      ["¿Qué llevaban las camisetas de atletimso?", "answer", [[2,"algodón"]]],
+      ["¿Material y color de remo?", "answer", [[3,"lino"],[4,"marfil"]]],
+      ["¿Cuánto costó el uniforme de remo?", "insufficient", []],
+      ["¿Qué color elegí para atletismo?", "insufficient", []],
+      ["¿De qué tela eran las camisetas?", "clarify", []]
+    ]
+  },
+  {
+    "family": "huerto", "split": "development",
+    "messages": [
+      ["user", "Puse el romero en el balcón este."],
+      ["user", "La menta va en la terraza."],
+      ["assistant", "Podrías poner el romero en la cocina."],
+      ["user", "Ayer trasladé el romero al patio interior."]
+    ],
+    "cases": [
+      ["Where did I move the rosemary?", "answer", [[4,"patio interior"]]],
+      ["¿Dónde me sugeriste poner el romero?", "answer", [[3,"cocina"]]],
+      ["¿De dónde a dónde moví el romero?", "answer", [[1,"balcón este"],[4,"patio interior"]]],
+      ["¿Qué maceta compré para el romero?", "insufficient", []],
+      ["¿Cuándo planté la menta?", "insufficient", []],
+      ["¿En qué lugar dejé la planta?", "clarify", []]
+    ]
+  },
+  {
+    "family": "mapa", "split": "development",
+    "messages": [
+      ["user", "Mi mapa de ciclovías se llama Pedal."],
+      ["user", "Rebauticé el mapa de ciclovías como Rueda."],
+      ["assistant", "Para publicarlo puedes usar la plataforma Atlas."],
+      ["user", "El mapa de fuentes de agua se llama Gota."]
+    ],
+    "cases": [
+      ["¿Cómo llamo ahora a mi bike map?", "answer", [[2,"Rueda"]]],
+      ["¿Cómo se llama el que muestra dónde beber?", "answer", [[4,"Gota"]]],
+      ["¿Cómo cambió el nombre del mapa de bicis?", "answer", [[1,"Pedal"],[2,"Rueda"]]],
+      ["¿En qué plataforma confirmé que lo publiqué?", "insufficient", []],
+      ["¿Qué licencia puse al mapa de ciclovías?", "insufficient", []],
+      ["¿Qué nombre le di al mapa?", "clarify", []]
+    ]
+  },
+  {
+    "family": "taller", "split": "validation",
+    "messages": [
+      ["user", "Mi cita para la bicicleta es a las diez en Taller Sol."],
+      ["assistant", "Puedes pedir una cadena de titanio."],
+      ["user", "La revisión de la moto es a las doce en Taller Sur."],
+      ["user", "Adelanté la revisión de la bici a las ocho."]
+    ],
+    "cases": [
+      ["¿A qué hora quedó la bisi?", "answer", [[4,"ocho"]]],
+      ["¿A qué hora iba a llevar antes la bicicleta?", "answer", [[1,"diez"]]],
+      ["¿Taller y hora de la bicicleta tras el cambio?", "answer", [[1,"Taller Sol"],[4,"ocho"]]],
+      ["¿Qué cadena compré al final?", "insufficient", []],
+      ["¿Cuánto pagué por la revisión de la moto?", "insufficient", []],
+      ["¿A qué hora es la revisión?", "clarify", []]
+    ]
+  },
+  {
+    "family": "rutas", "split": "validation",
+    "messages": [
+      ["assistant", "Para la caminata puedes llevar una brújula."],
+      ["user", "Elegí la senda del Río para la caminata."],
+      ["user", "Para la salida en kayak elegí la ruta del Faro."],
+      ["user", "Ya compré la brújula que me recomendaste para caminar."]
+    ],
+    "cases": [
+      ["¿Qué compré para orientarme a pie?", "answer", [[4,"brújula"]]],
+      ["Which route did I pick for kayaking?", "answer", [[3,"Faro"]]],
+      ["¿Qué rutas elegí para caminar y remar?", "answer", [[2,"Río"],[3,"Faro"]]],
+      ["¿De qué marca es la brújula?", "insufficient", []],
+      ["¿Qué día alquilé el kayak?", "insufficient", []],
+      ["¿Por qué ruta voy?", "clarify", []]
+    ]
+  },
+  {
+    "family": "telar", "split": "validation",
+    "messages": [
+      ["user", "Para la bufanda tengo lana gris."],
+      ["user", "Usaré hilo azul en el mantel."],
+      ["user", "Al final cambié la lana de la bufanda por una color cereza."],
+      ["assistant", "Te sugiero añadir flecos dorados al mantel."]
+    ],
+    "cases": [
+      ["¿Qué tono quedó en la prenda de cuello?", "answer", [[3,"cereza"]]],
+      ["¿Qué adorno sugeriste para el mantel?", "answer", [[4,"flecos dorados"]]],
+      ["¿Qué colores consideré para la bufanda en orden?", "answer", [[1,"gris"],[3,"cereza"]]],
+      ["¿Qué adorno aprobé para el mantel?", "insufficient", []],
+      ["¿Cuántos metros de lana compré?", "insufficient", []],
+      ["¿De qué color es mi tejido?", "clarify", []]
+    ]
+  },
+  {
+    "family": "cine", "split": "validation",
+    "messages": [
+      ["user", "El corto experimental dura once minutos."],
+      ["assistant", "Te recomiendo presentar el corto en el festival Brisa."],
+      ["user", "El montaje definitivo del corto dura nueve minutos."],
+      ["user", "El documental dura cuarenta minutos."]
+    ],
+    "cases": [
+      ["¿Cuánto dura mi short film ahora?", "answer", [[3,"nueve minutos"]]],
+      ["¿Duración del docummental?", "answer", [[4,"cuarenta minutos"]]],
+      ["¿Cuánto duraba el corto antes y cuánto dura ahora?", "answer", [[1,"once minutos"],[3,"nueve minutos"]]],
+      ["¿A qué festival inscribí el corto?", "insufficient", []],
+      ["¿Cuántos premios ganó el documental?", "insufficient", []],
+      ["¿Cuántos minutos dura mi película?", "clarify", []]
+    ]
+  }
+]
