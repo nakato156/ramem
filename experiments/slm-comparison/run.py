@@ -60,6 +60,54 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def quantized(name, spec, rows, smoke):
+    """Perfil de despliegue, con el mismo motor de la aplicación."""
+    import llama_cpp
+    from huggingface_hub import hf_hub_download
+
+    from ramem.config import GenerationConfig
+    from ramem.generation.backends import LlamaCppBackend
+
+    path = Path(hf_hub_download(spec["repo"], spec["file"], revision=spec["revision"]))
+    if sha(path) != spec["sha256"]:
+        raise ValueError("Archivo cuantizado incompatible")
+    config = GenerationConfig(
+        model_id=spec["repo"],
+        model_revision=spec["revision"],
+        gguf_path=path,
+        gguf_filename=spec["file"],
+        gpu_layers=-1,
+        max_new_tokens=128,
+    )
+    engine = LlamaCppBackend(path, config)
+    out = Path("smoke" if smoke else "result") / "quantized"
+    out.mkdir(exist_ok=True, parents=True)
+    cases = [
+        r
+        for r in rows
+        if r["method"] == "V2" and r["suite"] == ("development" if smoke else "competition")
+    ][: 2 if smoke else 50]
+    assert len(cases) == (2 if smoke else 50)
+    with (out / f"{name}.jsonl").open("w") as stream:
+        for row in cases:
+            times = []
+            start = monotonic()
+            text = engine.generate(
+                row["prompt"], on_token=lambda _, events=times: events.append(monotonic())
+            )
+            record = dict(
+                id=row["id"],
+                answer=text,
+                seconds=monotonic() - start,
+                first_text=times[0] - start if times else None,
+                tokens=engine.count_tokens(text),
+                llama_cpp=llama_cpp.__version__,
+                sha256=spec["sha256"],
+            )
+            print(json.dumps(record, ensure_ascii=False), file=stream, flush=True)
+    print(name, len(cases), flush=True)
+
+
 def main():
     import torch
 
@@ -67,7 +115,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=settings["models"])
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--quantized", action="store_true")
     args = parser.parse_args()
+    if args.quantized:
+        rows = list(map(json.loads, CONTEXTS.read_text().splitlines()))
+        return quantized(args.model, settings["quantized"][args.model], rows, args.smoke)
     root = Path(os.environ["RAMEM_WEIGHTS"]) / args.model
     spec = settings["models"][args.model]
     if sha(root / "model.safetensors") != spec["sha256"]:
