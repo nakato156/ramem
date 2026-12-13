@@ -20,11 +20,13 @@ def _has_blocking_overlap(*, contexts: int, pairs: int) -> bool:
 
 
 def _training_hashes(training_source: Path) -> tuple[set[str], set[str], set[str]]:
+    if not training_source.exists():
+        raise FileNotFoundError(f"Cannot audit overlap without training data: {training_source}")
     from datasets import load_from_disk  # type: ignore[import-not-found]
 
-    if not training_source.exists():
-        return set(), set(), set()
     rows = load_from_disk(str(training_source))["train"]
+    if not len(rows):
+        raise ValueError("Cannot audit against an empty training split")
     contexts = {_normalized_hash(str(row["context"])) for row in rows}
     questions = {_normalized_hash(str(row["question"])) for row in rows}
     pairs = {_normalized_hash(f"{row['context']}\n{row['question']}") for row in rows}
@@ -102,9 +104,12 @@ def prepare_external_qa(
         "rows": len(rows),
         "purpose": purpose,
         "training_source": str(training_source) if training_source else None,
-        "exact_context_overlap": context_overlap,
-        "exact_question_overlap": question_overlap,
-        "exact_context_question_pair_overlap": pair_overlap,
+        "overlap_checked": training_source is not None,
+        "exact_context_overlap": context_overlap if training_source is not None else None,
+        "exact_question_overlap": question_overlap if training_source is not None else None,
+        "exact_context_question_pair_overlap": pair_overlap
+        if training_source is not None
+        else None,
         "download_record": _download_record(source),
         "transformation": "extractive QA -> grounded prompt/completion with [D1] citation",
     }

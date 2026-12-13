@@ -1,0 +1,222 @@
+{
+  "source": "2094faf781d956d9ae44b9d056bdbd6057789f6ea790909e0f41ad64aaeda89f",
+  "numpy": "2.5.1",
+  "no_answers": 0,
+  "blank": 0,
+  "invalid_first_span": [
+    "572a85df111d821400f38baf"
+  ],
+  "mlqa_tree": "e78670648b73fbf32efaa4efa15d48bfaa979f6b717548b6a5790aac8c7a586d",
+  "mlqa_vs_full": {
+    "train": 87595,
+    "validation": 500,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "exact_context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "question": {
+        "shared": 1,
+        "train_matching": 3,
+        "validation_matching": 1
+      }
+    },
+    "hashes": {
+      "train": "cecc41bffebe598ab5f53ccb1987fdcfe4bde31c4d1d1e916f02633e52318c3f",
+      "validation": "a16228ff60ae7ed5d3bba80a80afbfbc9c46b3f9ece49930b6d4ad749e5e47ae"
+    }
+  },
+  "mlqa_vs_proposed": {
+    "train": 83864,
+    "validation": 500,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "exact_context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "question": {
+        "shared": 1,
+        "train_matching": 3,
+        "validation_matching": 1
+      }
+    },
+    "hashes": {
+      "train": "50d4d2e1e5f8f717aae41ded8b0267561fb5966f131290f639626142368b4475",
+      "validation": "a16228ff60ae7ed5d3bba80a80afbfbc9c46b3f9ece49930b6d4ad749e5e47ae"
+    }
+  },
+  "duplicate_ids": 0,
+  "by_question_id": {
+    "train": 83238,
+    "validation": 4357,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 438,
+        "train_matching": 83138,
+        "validation_matching": 4357
+      },
+      "exact_context": {
+        "shared": 3932,
+        "train_matching": 16032,
+        "validation_matching": 4341
+      },
+      "context": {
+        "shared": 3932,
+        "train_matching": 16032,
+        "validation_matching": 4341
+      },
+      "question": {
+        "shared": 42,
+        "train_matching": 46,
+        "validation_matching": 43
+      }
+    },
+    "hashes": {
+      "train": "e448d523ef1c0bb93198e41c2b1180b5e34e0b79bbefcb6e5a05d13a8014d5f3",
+      "validation": "108efabb19db0e9b8fb04e2a2d0c58b3852ff27d18b982bfaddafb27b98a4038"
+    }
+  },
+  "sample_simulation": {
+    "train": 30000,
+    "validation": 256,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 185,
+        "train_matching": 14986,
+        "validation_matching": 256
+      },
+      "exact_context": {
+        "shared": 196,
+        "train_matching": 370,
+        "validation_matching": 197
+      },
+      "context": {
+        "shared": 196,
+        "train_matching": 370,
+        "validation_matching": 197
+      },
+      "question": {
+        "shared": 2,
+        "train_matching": 4,
+        "validation_matching": 2
+      }
+    },
+    "hashes": {
+      "train": "4da97145e2049bf005d13040f130e39bf2ac863b7ea6f1c10676c211b0bea7b9",
+      "validation": "8e24107d471757fdcc52600791bf638c4848e3ce31188d43e0ddfdd442e96a93"
+    }
+  },
+  "by_title": {
+    "train": 83870,
+    "validation": 3725,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "exact_context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "question": {
+        "shared": 5,
+        "train_matching": 5,
+        "validation_matching": 5
+      }
+    },
+    "hashes": {
+      "train": "cdd08ed0136d57abd1cf1564cac4567db4f0110d3dfaf44fdcfa387d0cfba86b",
+      "validation": "75b67ddfa363afef3b3a2c6942f613b9a30eb3ce171a9393de6e034d9d8b9a7a"
+    }
+  },
+  "removed": 6,
+  "proposed": {
+    "train": 83864,
+    "validation": 3725,
+    "overlap": {
+      "id": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "title": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "exact_context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "context": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      },
+      "question": {
+        "shared": 0,
+        "train_matching": 0,
+        "validation_matching": 0
+      }
+    },
+    "hashes": {
+      "train": "50d4d2e1e5f8f717aae41ded8b0267561fb5966f131290f639626142368b4475",
+      "validation": "75b67ddfa363afef3b3a2c6942f613b9a30eb3ce171a9393de6e034d9d8b9a7a"
+    }
+  }
+}
