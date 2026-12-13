@@ -32,15 +32,15 @@ datasets:
     blocked: true
     notes: Optional retrieval training source only if MIRACL is insufficient.
   - name: SQuAD-es
-    version: v1.1.0_resolved_and_recorded_at_download
+    version: 34064cfd5fee6b9ca77aceb4fe6a99ae10e50b78
     url: https://huggingface.co/datasets/ccasimiro/squad_es
     license: CC-BY-4.0
     license_status: verified
     authorized_splits: [train]
-    sha256: null
+    sha256: 2094faf781d956d9ae44b9d056bdbd6057789f6ea790909e0f41ad64aaeda89f
     function: train
     blocked: false
-    notes: Only train is downloaded; a deterministic development slice is derived from train.
+    notes: The hash identifies v1.1.0/train/0000.parquet. Development is derived from train by title.
   - name: MLQA-es
     version: refs/convert/parquet_resolved_and_recorded_at_download
     url: https://huggingface.co/datasets/facebook/mlqa

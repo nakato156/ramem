@@ -6,8 +6,8 @@ stages:
     deps:
     - path: data/datasets_manifest.yaml
       hash: md5
-      md5: 0f523868048bfb9298ebcac5b8df4898
-      size: 6790
+      md5: 908717c6c7789b54ce8b26084ef28d20
+      size: 6858
     - path: data/interim/external-eval-smoke
       hash: md5
       md5: 5d6f66a04df5e1ad8747a159fd281133.dir
@@ -20,8 +20,8 @@ stages:
       nfiles: 1
     - path: experiments/slm-comparison/prepare.py
       hash: md5
-      md5: 7287ee0b39326dc7e43bbac15d2b80ca
-      size: 33394
+      md5: 71ab4615151ffcce8693246d4c7e16ba
+      size: 39746
     - path: experiments/v2/audit_squad.py
       hash: md5
       md5: d1632e404e2833e9a4e4680bbfd576b8
@@ -76,8 +76,8 @@ stages:
     outs:
     - path: data/processed/slm-v1
       hash: md5
-      md5: 9736de6dda32715eb53bf3af8d1ad8fb.dir
-      size: 18426690
+      md5: e513c80a69699be30af02fcc931d8f66.dir
+      size: 19812199
       nfiles: 6
   contexts:
     cmd: PYTHONPATH=src:experiments/v2 python 

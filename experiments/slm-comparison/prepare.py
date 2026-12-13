@@ -121,7 +121,7 @@ def example(identifier, family, source, category, query, messages, action, refs,
     )
 
 
-def validate_governance():
+def validate_governance(revision, digest):
     import yaml
 
     data = yaml.safe_load(GOVERNANCE.read_text(encoding="utf-8"))
@@ -140,6 +140,11 @@ def validate_governance():
             and entry["function"] == purpose,
             f"Unapproved use of {name}",
         )
+    squad = entries["SQuAD-es"]
+    require(
+        squad["version"] == revision and squad["sha256"] == digest,
+        "SQuAD revision or file hash differs from the verified audit",
+    )
     return {name: entries[name]["url"] for name in ("SQuAD-es", "MLQA-es")}
 
 
@@ -253,62 +258,112 @@ def prepare_squad(mlqa, frozen_queries):
     return [examples[row_id] for row_id in chosen], split, audit
 
 
+def lay_out_family_turns(rng, project, roles, facts):
+    """Assign ordered facts to randomly selected slots for each author."""
+    noise = {
+        "user": (
+            "El expediente de {project} lleva una hoja de control.",
+            "Guardé las notas de {project} en la carpeta de trabajo.",
+            "Dejé margen para comentarios en la ficha de {project}.",
+            "Puse juntas las láminas de referencia de {project}.",
+            "Basta con una copia de consulta del expediente de {project}.",
+            "Añadí un índice para consultar los anexos de {project}.",
+            "El folio que abre {project} se puede volver a imprimir.",
+        ),
+        "assistant": (
+            "Puedo ordenar las notas de {project} por asunto.",
+            "Vale, mantengo la referencia de {project} junto a las notas.",
+            "Puedo hacer una copia para revisar el expediente de {project}.",
+            "Luego podemos comprobar los anexos de {project}.",
+            "La ficha de {project} admite comentarios en el margen.",
+            "Puedo separar las láminas de referencia de {project} del índice.",
+            "La hoja de control basta para localizar el expediente de {project}.",
+        ),
+    }
+    history = [None] * len(roles)
+    positions = {}
+    for role in ("user", "assistant"):
+        slots = [i for i, author in enumerate(roles) if author == role]
+        selected = [(i, text) for i, (author, text) in enumerate(facts) if author == role]
+        chosen = sorted(rng.sample(slots, len(selected)))
+        for position, (key, text) in zip(chosen, selected, strict=True):
+            positions[key] = position + 1
+            history[position] = message(role, text)
+        blanks = [i for i in slots if history[i] is None]
+        for position, template in zip(blanks, rng.sample(noise[role], len(blanks)), strict=True):
+            history[position] = message(role, template.format(project=project))
+    return history, positions
+
+
 def synthetic_family(domain, modifier, split):
     project = f"{domain} {modifier}"
     family = f"synthetic:{project}"
     rng = random.Random(f"{SEED}/{family}")
     fields = rng.sample(FIELDS, len(FIELDS))
-    dev = split == "development"
+    # The author sequence belongs to the family and is shared by all five classes.
+    length = rng.randint(5, 8)
+    n_user = rng.randint(2, length - 1)
+    roles = ["user"] * n_user + ["assistant"] * (length - n_user)
+    rng.shuffle(roles)
     question_forms = (
         (
-            "En {project}, si abrimos la ficha, ¿qué {field} figura como aprobado?",
-            "¿Qué {field} aparece para {project} en la versión que quedó cerrada?",
+            "En {project}, ¿qué dato debo copiar de la ficha para {field}?",
+            "Si abrimos la ficha de {project}, ¿qué figura para {field}?",
         )
-        if dev
+        if split == "development"
         else (
-            "¿Qué {field} elegí para {project}?",
-            "Para {project}, recuérdame el dato de {field} que dejé decidido.",
+            "¿Qué {field} anoté para {project}?",
+            "Recuérdame qué dato de {field} dejé en la ficha de {project}.",
             "Cuando hablamos de {project}, ¿cómo quedó lo de {field}?",
         )
     )
     confirmed = (
-        "Para {project} ya quedó cerrado lo de {field}: {value}."
-        if dev
-        else "Confirmo que para {project}, {field} será {value}."
+        "Pon {value} en la ficha de {project}, en {field}.",
+        "El dato que quiero en {field} de {project} es {value}.",
+        "Voy con {value} para {field} de {project}. Apúntalo en la ficha.",
     )
-    proposed = (
-        "Una posibilidad para {project}, todavía pendiente de confirmar: {field}, {value}."
-        if dev
-        else "Te sugiero {value} para {field} de {project}. ¿Lo damos por bueno?"
+    proposal = (
+        "Para {project}, yo probaría {value} como {field}.",
+        "Se me ocurre {value} para {field} de {project}.",
+        "¿Y si probamos {value} en {field} de {project}?",
     )
+    unavailable = (
+        "La muestra de {project} con {value} fue una prueba de {field}.",
+        "Guardé tu propuesta de {value} para {field} de {project} para revisarla después.",
+        "En la ficha de {project}, déjame espacio para anotar {field} más adelante.",
+    )
+
     for index, (field, choices) in enumerate(fields[:5]):
         value, rival = rng.sample(choices, 2)
-        query = rng.choice(question_forms).format(project=project, field=field)
-        topic = f"{project}, variante de prueba"
-        context = [
-            message("user", f"Anoté {rival} para {field} en {topic}."),
-            message(
-                "assistant", f"Separaré la ficha de pruebas de la ficha principal de {project}."
-            ),
-            message("user", f"La ficha principal de {project} va en el cuaderno de registro."),
+        slots = dict(project=project, field=field, value=value)
+        query = rng.choice(question_forms).format(**slots)
+        facts = [
+            ("user", f"Apunté {rival} para {field} en la maqueta auxiliar de {project}."),
+            ("assistant", rng.choice(proposal).format(**slots)),
+            ("user", rng.choice(confirmed).format(**slots)),
         ]
-        position = rng.randrange(len(context) + 1)
-        for action, role, fact, category in (
-            ("answer", "user", confirmed, "direct"),
-            ("insufficient", "assistant", proposed, "absence"),
+        history, positions = lay_out_family_turns(rng, project, roles, facts)
+        main = positions[2]
+        alternative = history.copy()
+        alternative[main - 1] = message("user", rng.choice(unavailable).format(**slots))
+        absent_answer = rng.choice(
+            (
+                "No consta un dato aprobado en esa ficha.",
+                "Aún no tengo una decisión registrada para la ficha.",
+                "La ficha no tiene ese dato confirmado.",
+            )
+        )
+        for category, action, turns, refs, answer in (
+            ("direct", "answer", history, [evidence(main, value)], value),
+            ("absence", "insufficient", alternative, [], absent_answer),
         ):
-            text = fact.format(project=project, field=field, value=value)
-            history = context.copy()
-            history.insert(position, message(role, text))
-            refs = [evidence(position + 1, value)] if action == "answer" else []
-            answer = value if refs else "No consta una decisión confirmada para esa ficha."
             yield example(
                 f"{family}:contrast-{index}-{category}",
                 family,
                 "synthetic",
                 category,
                 query,
-                history,
+                turns,
                 action,
                 refs,
                 answer,
@@ -316,22 +371,35 @@ def synthetic_family(domain, modifier, split):
 
     for index, (field, choices) in enumerate(fields[5:7]):
         first, last, rival = rng.sample(choices, 3)
-        history = [
-            message("user", f"Al abrir la ficha de {project} indiqué {first} para {field}."),
-            message("assistant", f"También podríamos probar {rival} para {field} de {project}."),
-            message(
-                "user", f"Actualiza {field} de {project}: dejamos {last} como dato definitivo."
-            ),
-            message(
-                "assistant", f"En la maqueta auxiliar de {project} seguimos ensayando {rival}."
-            ),
-        ]
-        for ordinal, (query, position, value) in enumerate(
+        initial = rng.choice(
             (
-                (f"Antes de actualizar {project}, ¿qué había anotado para {field}?", 1, first),
-                (f"Tras el cambio, ¿qué dato de {field} rige en {project}?", 3, last),
+                f"Para {field} de {project}, empecé con {first}.",
+                f"En el primer borrador de {project} iba {first} para {field}.",
+                f"En la ficha de {project}, anoté {first} para {field}.",
             )
-        ):
+        )
+        update = rng.choice(
+            (
+                f"En la ficha de {project}, cambia {field} a {last}.",
+                f"Deja {last} en {field} de {project}; esa es la versión que vamos a usar.",
+                f"Ya ajusté la ficha de {project}. Ahora pone {last} en {field}.",
+            )
+        )
+        facts = [
+            ("user", initial),
+            ("user", update),
+            ("assistant", rng.choice(proposal).format(project=project, field=field, value=rival)),
+        ]
+        history, positions = lay_out_family_turns(rng, project, roles, facts)
+        previous = rng.choice(
+            (
+                f"En el primer borrador de {project}, ¿qué había puesto para {field}?",
+                f"¿Con qué dato de {field} empecé en {project}?",
+                f"¿Qué decía la ficha de {project} para {field} antes de la última revisión?",
+            )
+        )
+        current = rng.choice(question_forms).format(project=project, field=field)
+        for ordinal, (query, value) in enumerate(((previous, first), (current, last))):
             yield example(
                 f"{family}:revision-{index}-{ordinal}",
                 family,
@@ -340,75 +408,73 @@ def synthetic_family(domain, modifier, split):
                 query,
                 history,
                 "answer",
-                [evidence(position, value)],
+                [evidence(positions[ordinal], value)],
                 value,
             )
 
     for index, count in enumerate((2, 2, 3)):
         chosen = rng.sample(fields, count)
-        values, labels, items = [], [], []
+        values, labels, facts = [], [], []
         for offset, (field, choices) in enumerate(chosen):
-            value, rival = rng.sample(choices, 2)
+            value = rng.choice(choices)
             role = "assistant" if offset == 1 else "user"
             line = (
-                f"Para {project} te recomendé {value} como {field} en la revisión {index + 1}."
+                rng.choice(proposal).format(project=project, field=field, value=value)
                 if role == "assistant"
-                else f"En la revisión {index + 1} de {project}, anoté {value} para {field}."
+                else f"Para la revisión {index + 1} de {project}, anoté {value} para {field}."
             )
-            labels.append(f"{field} ({'tu recomendación' if role == 'assistant' else 'mi nota'})")
-            values.append(f"{field}: {value}")
-            items.extend(
-                (
-                    (message(role, line), value),
-                    (
-                        message(
-                            "assistant", f"Para otra revisión de {project}, podría servir {rival}."
-                        ),
-                        None,
-                    ),
-                )
+            labels.append(f"{field} ({'tu sugerencia' if role == 'assistant' else 'mi nota'})")
+            values.append(value)
+            facts.append((role, line))
+        history, positions = lay_out_family_turns(rng, project, roles, facts)
+        refs = [evidence(position, values[key]) for key, position in positions.items()]
+        refs.sort(key=lambda ref: ref["message"])
+        fields_requested = ", ".join(labels)
+        query = rng.choice(
+            (
+                f"Para la revisión {index + 1} de {project}, ¿qué consta sobre {fields_requested}?",
+                f"De {project}, revisión {index + 1}, resume lo dicho sobre {fields_requested}.",
+                f"De {project} en la revisión {index + 1}, necesito {fields_requested}.",
             )
-        rng.shuffle(items)
-        refs = [evidence(i, value) for i, (_, value) in enumerate(items, 1) if value is not None]
-        query = f"En la revisión {index + 1} de {project}, reúne estos datos: {', '.join(labels)}."
+        )
+        answer = "; ".join(
+            f"{field}: {value}" for (field, _), value in zip(chosen, values, strict=True)
+        )
         yield example(
             f"{family}:joint-{index}",
             family,
             "synthetic",
             "multi_source",
             query,
-            [item for item, _ in items],
+            history,
             "answer",
             refs,
-            "; ".join(values),
+            answer,
         )
 
     for index, (field, choices) in enumerate(rng.sample(fields, 3)):
         left, right = rng.sample(choices, 2)
-        locations = rng.choice(
+        a, b = rng.choice(
             (("demostración", "montaje"), ("registro", "exhibición"), ("prueba", "taller"))
         )
-        history = [
-            message(
-                "user", f"En la ficha de {locations[0]} de {project}, dejé {left} para {field}."
-            ),
-            message(
-                "user", f"En la ficha de {locations[1]} de {project}, dejé {right} para {field}."
-            ),
-            message("assistant", f"Las dos fichas de {project} siguen vigentes en paralelo."),
+        facts = [
+            ("user", f"En la ficha de {a} de {project}, dejé {left} para {field}."),
+            ("user", f"En la ficha de {b} de {project}, dejé {right} para {field}."),
         ]
         if rng.getrandbits(1):
-            history[:2] = reversed(history[:2])
+            facts.reverse()
+        history, _ = lay_out_family_turns(rng, project, roles, facts)
+        # Keep the same question forms as direct retrieval, with two applicable records here.
         yield example(
             f"{family}:which-{index}",
             family,
             "synthetic",
             "ambiguity",
-            f"Recuérdame el dato de {field} que puse en la ficha de {project}.",
+            rng.choice(question_forms).format(project=project, field=field),
             history,
             "clarify",
             [],
-            f"¿Te refieres a la ficha de {locations[0]} o a la de {locations[1]}?",
+            f"¿Te refieres a la ficha de {a} o a la de {b}?",
         )
 
 
@@ -599,11 +665,21 @@ def validate_examples(extractive, synthetic, development):
             "Wrong proportions",
         )
         pairs = {}
+        role_patterns = {}
+        family_quotas = {}
         for row in split_rows:
+            pattern = tuple(message["role"] for message in row["messages"])
+            role_patterns.setdefault(row["family"], set()).add(pattern)
+            family_quotas.setdefault(row["family"], Counter())[row["category"]] += 1
             if row["category"] not in ("direct", "absence"):
                 continue
             pair = row["id"].rsplit("-", 1)[0]
             pairs.setdefault(pair, {})[row["category"]] = row
+        require(
+            all(len(patterns) == 1 for patterns in role_patterns.values())
+            and all(counts == QUOTAS for counts in family_quotas.values()),
+            "Every synthetic family must share one author sequence across the five categories",
+        )
         for pair in pairs.values():
             yes, no = pair["direct"], pair["absence"]
             variants = list(zip(yes["messages"], no["messages"], strict=True))
@@ -611,6 +687,57 @@ def validate_examples(extractive, synthetic, development):
                 yes["query"] == no["query"] and sum(a != b for a, b in variants) == 1,
                 "A contrast must change one turn and preserve the question",
             )
+
+
+def audit_shortcut(train, development):
+    def shape(row):
+        messages = row["messages"]
+        return len(messages), sum(m["role"] == "user" for m in messages)
+
+    target_report = {}
+    for field in ("action", "category"):
+
+        def label(row, field=field):
+            return row["category"] if field == "category" else row["target"][field]
+
+        def majority(counts):
+            return min(counts, key=lambda value: (-counts[value], value))
+
+        by_shape = {}
+        for row in train:
+            by_shape.setdefault(shape(row), Counter())[label(row)] += 1
+        overall = majority(Counter(map(label, train)))
+        predictions = {key: majority(counts) for key, counts in by_shape.items()}
+        correct = sum(predictions.get(shape(row), overall) == label(row) for row in development)
+        control = sum(overall == label(row) for row in development)
+        require(correct <= control, f"Synthetic {field} is predictable from history counts")
+        target_report[field] = dict(
+            correct=correct,
+            total=len(development),
+            accuracy=correct / len(development),
+            global_majority_correct=control,
+            global_majority_label=overall,
+        )
+    return dict(
+        features=["message_count", "user_message_count"],
+        algorithm="most frequent training label per feature pair, ties ordered by label",
+        unseen_feature_policy="global training majority",
+        train_size=len(train),
+        development_size=len(development),
+        train_feature_pairs=len(by_shape),
+        unseen_development_rows=sum(shape(row) not in by_shape for row in development),
+        results=target_report,
+    )
+
+
+def correction_positions(rows):
+    positions = Counter()
+    for row in rows:
+        if row["category"] == "correction":
+            revision = row["id"].rsplit("-", 1)[-1]
+            position = row["target"]["evidence"][0]["message"]
+            positions[f"{revision}:{position}"] += 1
+    return dict(sorted(positions.items()))
 
 
 def signatures(row):
@@ -675,7 +802,7 @@ def prepare():
     sys.path.insert(0, str(V2))
     from audit_squad import EXPECTED, SOURCE
 
-    urls = validate_governance()
+    urls = validate_governance(SQUAD_REVISION, EXPECTED)
     mlqa = load_mlqa()
     frozen, source_hashes = frozen_inputs(mlqa)
     frozen_queries = {normalized(row["query"]) for rows in frozen.values() for row in rows}
@@ -693,6 +820,11 @@ def prepare():
         squad=squad_report,
         frozen_overlap=audit_overlaps(prepared, frozen),
         semantic_status="pending",
+        shortcut_majority=audit_shortcut(synthetic, development),
+        correction_evidence_positions={
+            "train": correction_positions(synthetic),
+            "development": correction_positions(development),
+        },
         counts={name: len(rows) for name, rows in (prepared | frozen).items()},
     )
     train = extractive + synthetic
@@ -718,7 +850,8 @@ def prepare():
     )
     paths = [OUT / name for name in [*json_files, *jsonl_files]]
     manifest = dict(
-        version=1,
+        version=2,
+        revision="balanced-history-length-authors-and-random-evidence-positions",
         seed=SEED,
         purpose="supervised generator formatting and attribution",
         source={
