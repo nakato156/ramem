@@ -37,7 +37,8 @@ def generate(rows, model_path, output):
     model_path = Path(model_path).resolve(strict=True)
     keys = [(row["id"], row["method"]) for row in rows]
     if len(keys) != len(set(keys)) or any(
-        method not in {"V1", "V2", "neutral", "ideal"} for _, method in keys
+        method not in {"V1", "V2", "neutral", "ideal", "rotated", "empty", "plain", "no_recent"}
+        for _, method in keys
     ):
         raise ValueError("Se requiere un identificador único por método.")
 
@@ -97,13 +98,16 @@ def generate(rows, model_path, output):
     with model.register_forward_hook(check_logits), torch.inference_mode():
         for start in range(len(answers), len(rows), BATCH_SIZE):
             batch = rows[start : start + BATCH_SIZE]
-            inputs = tokenizer.apply_chat_template(
-                [row["prompt"] for row in batch],
-                add_generation_prompt=True,
-                tokenize=True,
-                padding=True,
-                return_dict=True,
-                return_tensors="pt",
+            texts = [
+                tokenizer.bos_token + row["prompt"]
+                if isinstance(row["prompt"], str)
+                else tokenizer.apply_chat_template(
+                    row["prompt"], add_generation_prompt=True, tokenize=False
+                )
+                for row in batch
+            ]
+            inputs = tokenizer(
+                texts, add_special_tokens=False, padding=True, return_tensors="pt"
             ).to(model.device)
             finite_checks.clear()
             tokens = model.generate(
