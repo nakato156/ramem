@@ -258,7 +258,7 @@ def prepare_squad(mlqa, frozen_queries):
     return [examples[row_id] for row_id in chosen], split, audit
 
 
-def lay_out_family_turns(rng, project, roles, facts):
+def lay_out_family_turns(rng, project, roles, facts, *, contrast=False):
     """Assign ordered facts to randomly selected slots for each author."""
     noise = {
         "user": (
@@ -285,7 +285,14 @@ def lay_out_family_turns(rng, project, roles, facts):
     for role in ("user", "assistant"):
         slots = [i for i, author in enumerate(roles) if author == role]
         selected = [(i, text) for i, (author, text) in enumerate(facts) if author == role]
-        chosen = sorted(rng.sample(slots, len(selected)))
+        if contrast and role == "user":
+            last = rng.choice([i for i in slots[1:] if i > roles.index("assistant")])
+            chosen = [rng.choice([i for i in slots if i < last]), last]
+        else:
+            candidates = slots
+            if contrast:
+                candidates = [i for i in slots if i < positions[2] - 1]
+            chosen = sorted(rng.sample(candidates, len(selected)))
         for position, (key, text) in zip(chosen, selected, strict=True):
             positions[key] = position + 1
             history[position] = message(role, text)
@@ -305,6 +312,8 @@ def synthetic_family(domain, modifier, split):
     n_user = rng.randint(2, length - 1)
     roles = ["user"] * n_user + ["assistant"] * (length - n_user)
     rng.shuffle(roles)
+    while roles.index("assistant") >= max(i for i, r in enumerate(roles) if r == "user"):
+        rng.shuffle(roles)
     question_forms = (
         (
             "En {project}, ¿qué dato debo copiar de la ficha para {field}?",
@@ -342,8 +351,9 @@ def synthetic_family(domain, modifier, split):
             ("assistant", rng.choice(proposal).format(**slots)),
             ("user", rng.choice(confirmed).format(**slots)),
         ]
-        history, positions = lay_out_family_turns(rng, project, roles, facts)
+        history, positions = lay_out_family_turns(rng, project, roles, facts, contrast=True)
         main = positions[2]
+        require(positions[1] < main, "A proposal must precede its confirmation")
         alternative = history.copy()
         alternative[main - 1] = message("user", rng.choice(unavailable).format(**slots))
         absent_answer = rng.choice(
@@ -419,7 +429,9 @@ def synthetic_family(domain, modifier, split):
             value = rng.choice(choices)
             role = "assistant" if offset == 1 else "user"
             line = (
-                rng.choice(proposal).format(project=project, field=field, value=value)
+                rng.choice(proposal).format(
+                    project=f"{project} (revisión {index + 1})", field=field, value=value
+                )
                 if role == "assistant"
                 else f"Para la revisión {index + 1} de {project}, anoté {value} para {field}."
             )
