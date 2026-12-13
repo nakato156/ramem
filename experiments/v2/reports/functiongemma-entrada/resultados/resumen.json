@@ -1,0 +1,316 @@
+{
+  "V1": {
+    "coverage": 0.57,
+    "complete": 49,
+    "principal": 0.65,
+    "categories": {
+      "autor": 0.725,
+      "mixta": 0.4,
+      "paráfrasis": 0.5,
+      "posición": 0.8,
+      "tiempo": 0.425
+    },
+    "median_ms": 80.25949649993436,
+    "undue": 12,
+    "clarify": 0,
+    "original": {
+      "delta": 0.43333333333333335,
+      "low": 0.24166666666666667,
+      "high": 0.6083333333333333,
+      "families": 12,
+      "wins": 32,
+      "losses": 4
+    },
+    "v1": {
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "families": 12,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "original": {
+    "coverage": 0.155,
+    "complete": 13,
+    "principal": 0.21666666666666667,
+    "categories": {
+      "autor": 0.05,
+      "mixta": 0.075,
+      "paráfrasis": 0.05,
+      "posición": 0.2,
+      "tiempo": 0.4
+    },
+    "median_ms": 692.988339999971,
+    "undue": 3,
+    "clarify": 0,
+    "original": {
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "families": 12,
+      "wins": 0,
+      "losses": 0
+    },
+    "v1": {
+      "delta": -0.43333333333333335,
+      "low": -0.6083333333333333,
+      "high": -0.24166666666666667,
+      "families": 12,
+      "wins": 4,
+      "losses": 32
+    },
+    "valid": 78,
+    "repeats": 35,
+    "errors": {
+      "ValidationError": 3,
+      "JSONDecodeError": 24,
+      "ValueError": 15
+    },
+    "actions": {
+      "search": 78,
+      "invalid": 42
+    },
+    "thematic": 0,
+    "exact": {
+      "role": 18,
+      "scope": 19,
+      "order": 3,
+      "start_date": 22,
+      "end_date": 3
+    },
+    "stages": {
+      "excluido_por_filtros": 62,
+      "fuera_de_la_salida": 5,
+      "visible_reciente": 8,
+      "plan_invalido": 47,
+      "visible_en_memoria": 10
+    }
+  },
+  "sin_contexto": {
+    "coverage": 0.185,
+    "complete": 12,
+    "principal": 0.19166666666666668,
+    "categories": {
+      "autor": 0.05,
+      "mixta": 0.25,
+      "paráfrasis": 0.1,
+      "posición": 0.2,
+      "tiempo": 0.325
+    },
+    "median_ms": 398.1720961250801,
+    "undue": 7,
+    "clarify": 0,
+    "original": {
+      "delta": -0.025,
+      "low": -0.10854166666666648,
+      "high": 0.06666666666666667,
+      "families": 12,
+      "wins": 3,
+      "losses": 4
+    },
+    "v1": {
+      "delta": -0.4583333333333333,
+      "low": -0.6083333333333333,
+      "high": -0.3,
+      "families": 12,
+      "wins": 3,
+      "losses": 32
+    },
+    "valid": 106,
+    "repeats": 0,
+    "errors": {
+      "ValidationError": 6,
+      "ValueError": 8
+    },
+    "actions": {
+      "search": 106,
+      "invalid": 14
+    },
+    "thematic": 1,
+    "exact": {
+      "role": 18,
+      "scope": 34,
+      "order": 6,
+      "start_date": 28,
+      "end_date": 10
+    },
+    "stages": {
+      "excluido_por_filtros": 91,
+      "plan_invalido": 13,
+      "visible_reciente": 8,
+      "fuera_de_la_salida": 3,
+      "visible_en_memoria": 17
+    }
+  },
+  "separado": {
+    "coverage": 0.22,
+    "complete": 18,
+    "principal": 0.25833333333333336,
+    "categories": {
+      "autor": 0.1,
+      "mixta": 0.125,
+      "paráfrasis": 0.2,
+      "posición": 0.2,
+      "tiempo": 0.475
+    },
+    "median_ms": 682.9334577499822,
+    "undue": 3,
+    "clarify": 0,
+    "original": {
+      "delta": 0.041666666666666664,
+      "low": 0.0,
+      "high": 0.1,
+      "families": 12,
+      "wins": 3,
+      "losses": 0
+    },
+    "v1": {
+      "delta": -0.39166666666666666,
+      "low": -0.575,
+      "high": -0.2,
+      "families": 12,
+      "wins": 5,
+      "losses": 30
+    },
+    "valid": 96,
+    "repeats": 17,
+    "errors": {
+      "JSONDecodeError": 12,
+      "ValueError": 12
+    },
+    "actions": {
+      "search": 96,
+      "invalid": 24
+    },
+    "thematic": 0,
+    "exact": {
+      "role": 19,
+      "scope": 23,
+      "order": 4,
+      "start_date": 18,
+      "end_date": 4
+    },
+    "stages": {
+      "excluido_por_filtros": 76,
+      "fuera_de_la_salida": 8,
+      "visible_reciente": 8,
+      "plan_invalido": 22,
+      "visible_en_memoria": 18
+    }
+  },
+  "restricciones": {
+    "coverage": 0.235,
+    "complete": 19,
+    "principal": 0.25833333333333336,
+    "categories": {
+      "autor": 0.1,
+      "mixta": 0.15,
+      "paráfrasis": 0.25,
+      "posición": 0.2,
+      "tiempo": 0.475
+    },
+    "median_ms": 435.9038032499427,
+    "undue": 5,
+    "clarify": 0,
+    "original": {
+      "delta": 0.041666666666666664,
+      "low": 0.0,
+      "high": 0.1,
+      "families": 12,
+      "wins": 3,
+      "losses": 0
+    },
+    "v1": {
+      "delta": -0.39166666666666666,
+      "low": -0.575,
+      "high": -0.2,
+      "families": 12,
+      "wins": 5,
+      "losses": 30
+    },
+    "valid": 102,
+    "repeats": 12,
+    "errors": {
+      "ValidationError": 1,
+      "JSONDecodeError": 8,
+      "ValueError": 9
+    },
+    "actions": {
+      "search": 102,
+      "invalid": 18
+    },
+    "thematic": 0,
+    "exact": {
+      "role": 19,
+      "scope": 25,
+      "order": 4,
+      "start_date": 12,
+      "end_date": 4
+    },
+    "stages": {
+      "excluido_por_filtros": 79,
+      "fuera_de_la_salida": 9,
+      "visible_reciente": 8,
+      "visible_en_memoria": 20,
+      "plan_invalido": 16
+    }
+  },
+  "unica": {
+    "coverage": 0.15,
+    "complete": 13,
+    "principal": 0.20833333333333334,
+    "categories": {
+      "autor": 0.05,
+      "mixta": 0.075,
+      "paráfrasis": 0.05,
+      "posición": 0.2,
+      "tiempo": 0.375
+    },
+    "median_ms": 697.7777566250438,
+    "undue": 5,
+    "clarify": 0,
+    "original": {
+      "delta": -0.008333333333333333,
+      "low": -0.025,
+      "high": 0.0,
+      "families": 12,
+      "wins": 0,
+      "losses": 1
+    },
+    "v1": {
+      "delta": -0.44166666666666665,
+      "low": -0.6083333333333333,
+      "high": -0.25833333333333336,
+      "families": 12,
+      "wins": 3,
+      "losses": 32
+    },
+    "valid": 76,
+    "repeats": 39,
+    "errors": {
+      "ValidationError": 3,
+      "JSONDecodeError": 6,
+      "ValueError": 35
+    },
+    "actions": {
+      "search": 76,
+      "invalid": 44
+    },
+    "thematic": 0,
+    "exact": {
+      "role": 18,
+      "scope": 20,
+      "order": 3,
+      "start_date": 17,
+      "end_date": 3
+    },
+    "stages": {
+      "excluido_por_filtros": 56,
+      "fuera_de_la_salida": 6,
+      "visible_reciente": 8,
+      "plan_invalido": 53,
+      "visible_en_memoria": 9
+    }
+  }
+}

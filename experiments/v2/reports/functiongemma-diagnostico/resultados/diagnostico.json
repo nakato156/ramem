@@ -1,0 +1,37 @@
+{
+  "stages": {
+    "excluido_por_filtros": 62,
+    "fuera_de_la_salida": 5,
+    "visible_reciente": 8,
+    "plan_invalido": 47,
+    "visible_en_memoria": 10
+  },
+  "causes": {
+    "aceptada": 78,
+    "fecha_inexistente": 3,
+    "dos_completas": 24,
+    "segunda_truncada": 10,
+    "texto_libre": 4,
+    "segunda_truncada_y_fecha_invalida": 1
+  },
+  "principal": {
+    "effect": {
+      "delta": -0.43333333333333335,
+      "low": -0.6083333333333333,
+      "high": -0.24166666666666667,
+      "families": 12
+    },
+    "first_upper": 0.25,
+    "fallback": 0.25833333333333336
+  },
+  "general": {
+    "effect": {
+      "delta": -0.415,
+      "low": -0.53,
+      "high": -0.3,
+      "families": 20
+    },
+    "first_upper": 0.225,
+    "fallback": 0.285
+  }
+}

@@ -1,0 +1,3395 @@
+{
+  "split": "development",
+  "overall": {
+    "cases": 120,
+    "representable": 116,
+    "unrepresentable_without_candidates": 4,
+    "reference_selector": {
+      "same_ids": 116,
+      "same_order": 116
+    },
+    "reference_selector_pool": {
+      "same_ids": 116,
+      "same_order": 116
+    },
+    "functiongemma_selector": {
+      "same_ids": 116,
+      "same_order": 116
+    },
+    "functiongemma_selector_pool": {
+      "same_ids": 116,
+      "same_order": 116
+    }
+  },
+  "by_category": {
+    "posición": {
+      "cases": 20,
+      "representable": 20,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "reference_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      }
+    },
+    "tiempo": {
+      "cases": 20,
+      "representable": 20,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "reference_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      }
+    },
+    "autor": {
+      "cases": 20,
+      "representable": 20,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "reference_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      }
+    },
+    "paráfrasis": {
+      "cases": 20,
+      "representable": 20,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "reference_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      }
+    },
+    "mixta": {
+      "cases": 20,
+      "representable": 20,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "reference_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector": {
+        "same_ids": 20,
+        "same_order": 20
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 20,
+        "same_order": 20
+      }
+    },
+    "ausencia o ambigüedad": {
+      "cases": 20,
+      "representable": 16,
+      "unrepresentable_without_candidates": 4,
+      "reference_selector": {
+        "same_ids": 16,
+        "same_order": 16
+      },
+      "reference_selector_pool": {
+        "same_ids": 16,
+        "same_order": 16
+      },
+      "functiongemma_selector": {
+        "same_ids": 16,
+        "same_order": 16
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 16,
+        "same_order": 16
+      }
+    }
+  },
+  "by_action": {
+    "clarify": {
+      "cases": 8,
+      "representable": 8,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "reference_selector_pool": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "functiongemma_selector": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 8,
+        "same_order": 8
+      }
+    },
+    "search": {
+      "cases": 104,
+      "representable": 100,
+      "unrepresentable_without_candidates": 4,
+      "reference_selector": {
+        "same_ids": 100,
+        "same_order": 100
+      },
+      "reference_selector_pool": {
+        "same_ids": 100,
+        "same_order": 100
+      },
+      "functiongemma_selector": {
+        "same_ids": 100,
+        "same_order": 100
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 100,
+        "same_order": 100
+      }
+    },
+    "skip": {
+      "cases": 8,
+      "representable": 8,
+      "unrepresentable_without_candidates": 0,
+      "reference_selector": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "reference_selector_pool": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "functiongemma_selector": {
+        "same_ids": 8,
+        "same_order": 8
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": 8,
+        "same_order": 8
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "piloto2-0-0-0",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-0-1",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-0-2",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-0-3",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "current",
+      "representable": true,
+      "reference_candidates": 4,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-0-4",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-1-0",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-1-1",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-1-2",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-1-3",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "current",
+      "representable": true,
+      "reference_candidates": 4,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-1-4",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-2-0",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-2-1",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-2-2",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-2-3",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "current",
+      "representable": true,
+      "reference_candidates": 3,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-2-4",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-3-0",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-3-1",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-3-2",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-3-3",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "current",
+      "representable": true,
+      "reference_candidates": 4,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-0-3-4",
+      "category": "posición",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-0-0",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-0-1",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-0-2",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 2,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-0-3",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-0-4",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-1-0",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-1-1",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 9,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-1-2",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 3,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-1-3",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-1-4",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-2-0",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-2-1",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 7,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-2-2",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 3,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-2-3",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-2-4",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-3-0",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-3-1",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 7,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-3-2",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 2,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-3-3",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-1-3-4",
+      "category": "tiempo",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-0-0",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 7,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-0-1",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-0-2",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-0-3",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-0-4",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-1-0",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-1-1",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 5,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-1-2",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 16,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-1-3",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-1-4",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-2-0",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-2-1",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 6,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-2-2",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 16,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-2-3",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-2-4",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-3-0",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 9,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-3-1",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 5,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-3-2",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-3-3",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 8,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-2-3-4",
+      "category": "autor",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-0-0",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-0-1",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-0-2",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-0-3",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-0-4",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-1-0",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-1-1",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-1-2",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-1-3",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-1-4",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-2-0",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-2-1",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-2-2",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-2-3",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-2-4",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-3-0",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-3-1",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-3-2",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-3-3",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-3-3-4",
+      "category": "paráfrasis",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 1,
+      "annotated_session_in_history": true,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-0-0",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-0-1",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-0-2",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-0-3",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 14,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-0-4",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-1-0",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-1-1",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-1-2",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-1-3",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-1-4",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 11,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-2-0",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-2-1",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-2-2",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-2-3",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 17,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-2-4",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 12,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-3-0",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-3-1",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-3-2",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "previous",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-3-3",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 0,
+      "annotated_session_in_history": true,
+      "translated_scope": "first",
+      "representable": true,
+      "reference_candidates": 13,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-4-3-4",
+      "category": "mixta",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 15,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-0-0",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-0-1",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-0-2",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-0-3",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-0-4",
+      "category": "ausencia o ambigüedad",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 8,
+      "annotated_session_in_history": false,
+      "translated_scope": null,
+      "representable": false,
+      "reference_candidates": 0
+    },
+    {
+      "id": "piloto2-5-1-0",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-1-1",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-1-2",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-1-3",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-1-4",
+      "category": "ausencia o ambigüedad",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 8,
+      "annotated_session_in_history": false,
+      "translated_scope": null,
+      "representable": false,
+      "reference_candidates": 0
+    },
+    {
+      "id": "piloto2-5-2-0",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-2-1",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-2-2",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-2-3",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-2-4",
+      "category": "ausencia o ambigüedad",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 8,
+      "annotated_session_in_history": false,
+      "translated_scope": null,
+      "representable": false,
+      "reference_candidates": 0
+    },
+    {
+      "id": "piloto2-5-3-0",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-3-1",
+      "category": "ausencia o ambigüedad",
+      "action": "skip",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-3-2",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-3-3",
+      "category": "ausencia o ambigüedad",
+      "action": "clarify",
+      "active_session": 2,
+      "annotated_session": null,
+      "annotated_session_in_history": null,
+      "translated_scope": "all",
+      "representable": true,
+      "reference_candidates": 0,
+      "reference_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "reference_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector": {
+        "same_ids": true,
+        "same_order": true
+      },
+      "functiongemma_selector_pool": {
+        "same_ids": true,
+        "same_order": true
+      }
+    },
+    {
+      "id": "piloto2-5-3-4",
+      "category": "ausencia o ambigüedad",
+      "action": "search",
+      "active_session": 2,
+      "annotated_session": 8,
+      "annotated_session_in_history": false,
+      "translated_scope": null,
+      "representable": false,
+      "reference_candidates": 0
+    }
+  ]
+}

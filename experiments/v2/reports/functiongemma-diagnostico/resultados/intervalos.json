@@ -1,0 +1,107 @@
+{
+  "Total": {
+    "recall": {
+      "delta": -0.415,
+      "low": -0.53,
+      "high": -0.3,
+      "families": 20
+    },
+    "complete": {
+      "delta": -0.36,
+      "low": -0.48,
+      "high": -0.25,
+      "families": 20
+    },
+    "undue": {
+      "delta": -0.75,
+      "low": -0.9166666666666666,
+      "high": -0.6666666666666666,
+      "families": 4
+    }
+  },
+  "posición": {
+    "recall": {
+      "delta": -0.6,
+      "low": -0.75,
+      "high": -0.45,
+      "families": 4
+    },
+    "complete": {
+      "delta": -0.6,
+      "low": -0.75,
+      "high": -0.45,
+      "families": 4
+    },
+    "undue": null
+  },
+  "tiempo": {
+    "recall": {
+      "delta": -0.025,
+      "low": -0.2,
+      "high": 0.1,
+      "families": 4
+    },
+    "complete": {
+      "delta": -0.05,
+      "low": -0.15,
+      "high": 0.0,
+      "families": 4
+    },
+    "undue": null
+  },
+  "autor": {
+    "recall": {
+      "delta": -0.675,
+      "low": -0.8,
+      "high": -0.5,
+      "families": 4
+    },
+    "complete": {
+      "delta": -0.55,
+      "low": -0.75,
+      "high": -0.3,
+      "families": 4
+    },
+    "undue": null
+  },
+  "paráfrasis": {
+    "recall": {
+      "delta": -0.45,
+      "low": -0.55,
+      "high": -0.4,
+      "families": 4
+    },
+    "complete": {
+      "delta": -0.45,
+      "low": -0.55,
+      "high": -0.4,
+      "families": 4
+    },
+    "undue": null
+  },
+  "mixta": {
+    "recall": {
+      "delta": -0.325,
+      "low": -0.375,
+      "high": -0.3,
+      "families": 4
+    },
+    "complete": {
+      "delta": -0.15,
+      "low": -0.2,
+      "high": -0.05,
+      "families": 4
+    },
+    "undue": null
+  },
+  "ausencia o ambigüedad": {
+    "recall": null,
+    "complete": null,
+    "undue": {
+      "delta": -0.75,
+      "low": -0.9166666666666666,
+      "high": -0.6666666666666666,
+      "families": 4
+    }
+  }
+}

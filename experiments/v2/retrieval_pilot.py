@@ -230,8 +230,8 @@ def compare(case, history, db, root, embedder, functiongemma):
         score(case, METHODS[0], original, messages, source, recent, original_ms, "v1", originals)
     ]
 
-    if functiongemma is not None:
-        ranked_ids, elapsed, plan, error = functiongemma(case, history, embedder)
+    def score_plan(method, planner):
+        ranked_ids, elapsed, plan, error = planner(case, history, embedder)
         start = perf_counter()
         ranked = tuple(RetrievedMemory(chunk=single[key]) for key in ranked_ids)
         context = builder.build_from_memories(query, ranked).model_copy(
@@ -243,7 +243,7 @@ def compare(case, history, db, root, embedder, functiongemma):
         latency = elapsed + (perf_counter() - start) * 1000
         result = score(
             case,
-            "V2 FunctionGemma",
+            method,
             context,
             messages,
             source,
@@ -254,7 +254,16 @@ def compare(case, history, db, root, embedder, functiongemma):
             ranked_ids,
         )
         result.update(plan=plan.model_dump(mode="json") if plan else None, error=error)
-        return [*results, result]
+        return result
+
+    if functiongemma is not None:
+        planners = (
+            functiongemma
+            if isinstance(functiongemma, dict)
+            else {"V2 FunctionGemma": functiongemma}
+        )
+        results.extend(score_plan(name, planner) for name, planner in planners.items())
+        return results
 
     index = CandidateIndex(root / "individual", embedder)
     index.upsert(list(single.values()))

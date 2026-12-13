@@ -11,11 +11,12 @@ from zoneinfo import ZoneInfo
 import numpy as np
 from corpus import SEED, digest
 from evaluate import execute
-from pilot import MODELS, messages, parse, tool, weights
+from pilot import MODELS, messages, tool, weights
 from pilot2_corpus import load
 from pilot2_run import METRICS, paired, provenance, write
 from plans import database
 from retrieval_pilot import before_query, evaluate_case, instant
+from trace_functiongemma import inspect_call
 
 METHODS = ("V1", "V2 FunctionGemma")
 BATCH_SIZE = 8
@@ -49,14 +50,14 @@ class Planner:
         today = instant(case["at"]).astimezone(ZoneInfo(case["zone"])).date().isoformat()
         return dict(query=case["query"], today=today, history=recent)
 
-    def predict(self, cases):
+    def predict(self, cases, build_messages=messages):
         torch = self.torch
         with torch.inference_mode():
             torch.cuda.synchronize()
             start = perf_counter()
             prompts = [
                 self.tokenizer.apply_chat_template(
-                    messages("FunctionGemma", self.input_turn(case, before_query(case))),
+                    build_messages("FunctionGemma", self.input_turn(case, before_query(case))),
                     tools=self.tools,
                     add_generation_prompt=True,
                     tokenize=False,
@@ -82,23 +83,28 @@ class Planner:
             )
             if not torch.stack(checks).all().item():
                 raise FloatingPointError(f"Generación inestable: {cases[0]['id']}")
-            batch = []
-            for tokens in generated[:, inputs.input_ids.shape[1] :].tolist():
-                while tokens and tokens[-1] == pad:
-                    tokens.pop()
-                output = self.tokenizer.decode(tokens)
-                try:
-                    batch.append((parse("FunctionGemma", output.removesuffix("<eos>")), None))
-                except (ValueError, KeyError, TypeError) as exc:
-                    batch.append((None, type(exc).__name__))
+            self.torch.cuda.synchronize()
+            generation_ms = (perf_counter() - start) * 1000
+            eos = self.model.generation_config.eos_token_id
+            outputs = generated[:, inputs.input_ids.shape[1] :].tolist()
+            batch = [inspect_call(tokens, self.tokenizer, eos, pad) for tokens in outputs]
             elapsed = (perf_counter() - start) * 1000 / len(cases)
-        self.predictions.update(
-            (case["id"], (plan, error, elapsed))
-            for case, (plan, error) in zip(cases, batch, strict=True)
-        )
+        self.traces = {}
+        for case, prompt, (plan, error, trace) in zip(cases, prompts, batch, strict=True):
+            trace.update(
+                prompt=prompt,
+                eos=eos,
+                pad=pad,
+                batch_size=len(cases),
+                batch_generation_ms=generation_ms,
+                inference_ms=elapsed,
+            )
+            self.traces[case["id"]] = trace
+            self.predictions[case["id"]] = (plan, error, elapsed)
 
     def __call__(self, case, history, embedder):
         plan, error, inference_ms = self.predictions.pop(case["id"])
+        self.traces[case["id"]]["execution_ms"] = 0.0
         if plan is None:
             return [], inference_ms, plan, error
         # El ejecutor del piloto usa índices contiguos para direccionar los vectores.
@@ -115,6 +121,7 @@ class Planner:
             ids = execute(db, execution_case, plan, True, embedder, vectors)
             self.torch.cuda.synchronize()
             elapsed = (perf_counter() - start) * 1000
+        self.traces[case["id"]]["execution_ms"] = elapsed
         return [history[key]["id"] for key in ids], inference_ms + elapsed, plan, error
 
 
@@ -211,7 +218,14 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
-    record = provenance(args.corpus, "test")
+    if args.limit is not None and args.limit <= 0:
+        parser.error("--limit debe ser positivo")
+    split = "development" if args.limit else "test"
+    record = provenance(args.corpus, split)
+    record["source"]["experiments/v2/trace_functiongemma.py"] = digest(
+        Path(__file__).with_name("trace_functiongemma.py").read_bytes()
+    )
+    record["settings"].update(max_new_tokens=128, do_sample=False, precision="float32")
     record["source"]["experiments/v2/compare_functiongemma.py"] = digest(
         Path(__file__).read_bytes()
     )
@@ -223,7 +237,7 @@ def main():
     audit = json.loads(args.audit.read_text())
     if not audit["semantic"] or audit["blocking"] or audit["manifest"] != record["manifest"]:
         raise ValueError("La auditoría semántica no corresponde al corpus")
-    cases = load(args.corpus, "development" if args.limit else "test")
+    cases = load(args.corpus, split)
     cases = cases[: args.limit] if args.limit else cases
     record["settings"]["inference_batch_size"] = BATCH_SIZE
     record["ids"] = [row["id"] for row in cases]
@@ -235,27 +249,30 @@ def main():
     embedder = EmbeddingGemmaEmbedder(weights("embedding"), 256, device="cuda")
     plan = Planner()
     rows = []
-    for i, case in enumerate(cases):
-        path = args.output / f"case-{i:03}.json"
-        if path.exists():
-            pair = json.loads(path.read_text())
-        else:
-            if case["id"] not in plan.predictions:
-                batch = [
-                    item
-                    for j, item in enumerate(cases[i : i + BATCH_SIZE], i)
-                    if not (args.output / f"case-{j:03}.json").exists()
-                ]
-                plan.predict(batch)
-            pair = evaluate_case(case, embedder, plan)
-            tmp = path.with_suffix(".tmp")
-            write(tmp, pair)
-            os.replace(tmp, path)
-        if [(row["id"], row["method"]) for row in pair] != [(case["id"], m) for m in METHODS]:
-            raise ValueError(f"Resultados inválidos en {path}")
-        rows.extend(pair)
-        if i % 10 == 0:
-            print(f"{i + 1}/{len(cases)}", flush=True)
+    for start in range(0, len(cases), BATCH_SIZE):
+        batch = cases[start : start + BATCH_SIZE]
+        paths = [args.output / f"case-{start + i:03}.json" for i in range(len(batch))]
+        # Repetir el lote incompleto con idéntico relleno y coste amortizado.
+        replay = not all(path.exists() for path in paths)
+        if replay:
+            plan.predict(batch)
+        for case, path in zip(batch, paths, strict=True):
+            if replay:
+                pair = evaluate_case(case, embedder, plan)
+                pair[1]["trace"] = plan.traces[case["id"]]
+                tmp = path.with_suffix(".tmp")
+                write(tmp, pair)
+                os.replace(tmp, path)
+            else:
+                pair = json.loads(path.read_text())
+            expected = [(case["id"], method) for method in METHODS]
+            if [(row["id"], row["method"]) for row in pair] != expected or "trace" not in pair[1]:
+                raise ValueError(f"Resultados inválidos en {path}")
+            rows.extend(pair)
+        print(f"{len(rows) // 2}/{len(cases)}", flush=True)
+    with (args.output / "scores.jsonl").open("w") as scores:
+        for row in rows:
+            print(json.dumps(row, ensure_ascii=False, allow_nan=False), file=scores)
     summarize(rows, args.output, not args.limit)
 
 

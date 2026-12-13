@@ -1,0 +1,601 @@
+id,method,category,error,calls,stop,recall,topic,excluded,stages,scope,role,order,start_date,end_date
+piloto2-0-0-0,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-0-1,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-0-2,original,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-0-3,original,posición,ValidationError,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-0-4,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-1-0,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-1-1,original,posición,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-1-2,original,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-1-3,original,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-1-4,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-2-0,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-2-1,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-2-2,original,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-2-3,original,posición,ValidationError,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-2-4,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-3-0,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-3-1,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-3-2,original,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-3-3,original,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-3-4,original,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-1-0-0,original,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-0-1,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-0-2,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-0-3,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-0-4,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-0,original,tiempo,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-1-1-1,original,tiempo,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-1-2,original,tiempo,JSONDecodeError,2,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,,False,False
+piloto2-1-1-3,original,tiempo,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-1-4,original,tiempo,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-2-0,original,tiempo,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-2-1,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-2-2,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-2-3,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-2-4,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-0,original,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-1,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-3-2,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-3-3,original,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-3-4,original,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-2-0-0,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-1,original,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-0-2,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-3,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-0-4,original,autor,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-1-0,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-1,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-2,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-1-3,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-4,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-0,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-1,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-2,original,autor,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-2-3,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-4,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-0,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-1,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-2,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-3,original,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-4,original,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-0,original,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-0-1,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-2,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-3,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-4,original,paráfrasis,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-0,original,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-1,original,paráfrasis,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-2,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-3,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-4,original,paráfrasis,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-0,original,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-1,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-2,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-3,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-4,original,paráfrasis,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-0,original,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-1,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-2,original,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-3,original,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-4,original,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-4-0-0,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-0-1,original,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-0-2,original,mixta,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",True,False,,False,False
+piloto2-4-0-3,original,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-4,original,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-4-1-0,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-1,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-2,original,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-3,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-4,original,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-0,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-1,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-2,original,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-3,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-4,original,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-0,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-1,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-2,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-3,original,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-4,original,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-5-0-0,original,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-0-1,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-2,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-3,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-4,original,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-1-0,original,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-1-1,original,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-2,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-3,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-4,original,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-2-0,original,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-2-1,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-2,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-3,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-4,original,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-3-0,original,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-1,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-2,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-3,original,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-4,original,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-0-0-0,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-0-1,sin_contexto,posición,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-0-2,sin_contexto,posición,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-0-3,sin_contexto,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,True,True,False
+piloto2-0-0-4,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-1-0,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-1-1,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-1-2,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,True,False,False,False
+piloto2-0-1-3,sin_contexto,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,True,True,False
+piloto2-0-1-4,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-2-0,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-2-1,sin_contexto,posición,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-2-2,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,True,False,False,False
+piloto2-0-2-3,sin_contexto,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,True,True,False
+piloto2-0-2-4,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-3-0,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-3-1,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-3-2,sin_contexto,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-3-3,sin_contexto,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,True,True,False
+piloto2-0-3-4,sin_contexto,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-1-0-0,sin_contexto,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-0-1,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-0-2,sin_contexto,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-0-3,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-0-4,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-1-0,sin_contexto,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-1,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-1-2,sin_contexto,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-1-3,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,True
+piloto2-1-1-4,sin_contexto,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-2-0,sin_contexto,tiempo,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-2-1,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-2-2,sin_contexto,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-2-3,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-2-4,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-3-0,sin_contexto,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-1,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-3-2,sin_contexto,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-3-3,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,True
+piloto2-1-3-4,sin_contexto,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-0,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-1,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,True,,False,False
+piloto2-2-0-2,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-3,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,True,False
+piloto2-2-0-4,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-1-0,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-1,sin_contexto,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-1-2,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-3,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,True,False
+piloto2-2-1-4,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,True,False
+piloto2-2-2-0,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-1,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,True,,False,False
+piloto2-2-2-2,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-3,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-4,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-3-0,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-1,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,True,,False,False
+piloto2-2-3-2,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-3,sin_contexto,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-2-3-4,sin_contexto,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-0,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-1,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-2,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-3,sin_contexto,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-0-4,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-0,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-1,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-2,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-3,sin_contexto,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-4,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-2-0,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-2-1,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-2,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-3,sin_contexto,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-4,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-3-0,sin_contexto,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-3-1,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-2,sin_contexto,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-3,sin_contexto,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-4,sin_contexto,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-4-0-0,sin_contexto,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-1,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-0-2,sin_contexto,mixta,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",True,False,,False,False
+piloto2-4-0-3,sin_contexto,mixta,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-0-4,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,True
+piloto2-4-1-0,sin_contexto,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-1-1,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-1-2,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-1-3,sin_contexto,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,True,False
+piloto2-4-1-4,sin_contexto,mixta,,1,start_function_response,0.0,True,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",False,False,,False,True
+piloto2-4-2-0,sin_contexto,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-1,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-2-2,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-2-3,sin_contexto,mixta,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-4,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,True
+piloto2-4-3-0,sin_contexto,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-3-1,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-3-2,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-3-3,sin_contexto,mixta,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-4,sin_contexto,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,True
+piloto2-5-0-0,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-1,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-2,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-3,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-4,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-0,sin_contexto,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-1-1,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-2,sin_contexto,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-1-3,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-4,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-0,sin_contexto,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-2-1,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-2,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-3,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-4,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-0,sin_contexto,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-1,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-2,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-3,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-4,sin_contexto,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-0-0-0,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-0-1,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-0-2,separado,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-0-3,separado,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-0-4,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,True,False
+piloto2-0-1-0,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-1-1,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-1-2,separado,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-1-3,separado,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-1-4,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-2-0,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-2-1,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-2-2,separado,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,True,False
+piloto2-0-2-3,separado,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-2-4,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,True,False
+piloto2-0-3-0,separado,posición,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-3-1,separado,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-3-2,separado,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-3-3,separado,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-3-4,separado,posición,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-1-0-0,separado,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-0-1,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-0-2,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-0-3,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-0-4,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-0,separado,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-1,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-1-2,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-1-3,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-1-4,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-2-0,separado,tiempo,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-2-1,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-2-2,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-2-3,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-2-4,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-0,separado,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-1,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-3-2,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-3-3,separado,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-3-4,separado,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-2-0-0,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-1,separado,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-0-2,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-3,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-0-4,separado,autor,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-1-0,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-1,separado,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-1-2,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-3,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-4,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-2-0,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-1,separado,autor,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,,False,False
+piloto2-2-2-2,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-3,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,True,False
+piloto2-2-2-4,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-3-0,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-1,separado,autor,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,,False,False
+piloto2-2-3-2,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-3,separado,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-4,separado,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-0,separado,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-0-1,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-2,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-3,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-4,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-0,separado,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-1,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-2,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-3,separado,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-1-4,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-2-0,separado,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-2-1,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-2,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-3,separado,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-4,separado,paráfrasis,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,False,,False,False
+piloto2-3-3-0,separado,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-3-1,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-2,separado,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-3,separado,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-4,separado,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-4-0-0,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-1,separado,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-0-2,separado,mixta,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",True,False,,False,False
+piloto2-4-0-3,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-4,separado,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-4-1-0,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-1,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-2,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-3,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-4,separado,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-0,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-1,separado,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-2-2,separado,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-2-3,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-4,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-3-0,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-1,separado,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-2,separado,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-3-3,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-3-4,separado,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-5-0-0,separado,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-0-1,separado,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-0-2,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-3,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-4,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-0,separado,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-1-1,separado,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-2,separado,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-1-3,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-4,separado,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-2-0,separado,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-2-1,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-2,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-3,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-4,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-0,separado,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-1,separado,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-2,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-3,separado,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-4,separado,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-0-0-0,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-0-1,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-0-2,restricciones,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-0-3,restricciones,posición,ValidationError,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-0-4,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-1-0,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-1-1,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-1-2,restricciones,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-1-3,restricciones,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-1-4,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-2-0,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-2-1,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-2-2,restricciones,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-2-3,restricciones,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-2-4,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-3-0,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-0-3-1,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-3-2,restricciones,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-3-3,restricciones,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-3-4,restricciones,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,False,False,False
+piloto2-1-0-0,restricciones,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-1-0-1,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-0-2,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-0-3,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-0-4,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-0,restricciones,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-1,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-1-2,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-1-3,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-1-4,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-2-0,restricciones,tiempo,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-2-1,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-2-2,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-2-3,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-2-4,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-0,restricciones,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-1,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-3-2,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,False,True
+piloto2-1-3-3,restricciones,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-3-4,restricciones,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,False,False
+piloto2-2-0-0,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-1,restricciones,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-0-2,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-3,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-0-4,restricciones,autor,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-1-0,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-1,restricciones,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-1-2,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-3,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-4,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-2-0,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-1,restricciones,autor,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,,False,False
+piloto2-2-2-2,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-3,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-4,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-3-0,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-1,restricciones,autor,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,,False,False
+piloto2-2-3-2,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-3,restricciones,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-4,restricciones,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-0,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-1,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-2,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-3,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-0-4,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-0,restricciones,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-1,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-2,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-3,restricciones,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-1-4,restricciones,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-2-0,restricciones,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-2-1,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-2,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-3,restricciones,paráfrasis,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,False,,False,False
+piloto2-3-2-4,restricciones,paráfrasis,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,False,,False,False
+piloto2-3-3-0,restricciones,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-3-3-1,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-2,restricciones,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-3,restricciones,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-4,restricciones,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-4-0-0,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-1,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-0-2,restricciones,mixta,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",True,False,,False,False
+piloto2-4-0-3,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-4,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-4-1-0,restricciones,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-1,restricciones,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-2,restricciones,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-3,restricciones,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-4,restricciones,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-0,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-1,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-2-2,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-2-3,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-2-4,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-4-3-0,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-3-1,restricciones,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-2,restricciones,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",True,False,,False,False
+piloto2-4-3-3,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-3-4,restricciones,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-5-0-0,restricciones,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-0-1,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-2,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-3,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-4,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-0,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-1,restricciones,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-2,restricciones,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-5-1-3,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-4,restricciones,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-2-0,restricciones,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-2-1,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-2,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-3,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-4,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-0,restricciones,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-1,restricciones,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-3-2,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-3,restricciones,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-4,restricciones,ausencia o ambigüedad,JSONDecodeError,2,start_function_response,,False,0,[],,,,,
+piloto2-0-0-0,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-0-1,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-0-2,unica,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-0-3,unica,posición,ValidationError,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-0-4,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-1-0,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-1-1,unica,posición,ValidationError,1,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,False,False,False
+piloto2-0-1-2,unica,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-1-3,unica,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-1-4,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-2-0,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-2-1,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-2-2,unica,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-2-3,unica,posición,ValidationError,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,False,False,False,False
+piloto2-0-2-4,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-0-3-0,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,False,False
+piloto2-0-3-1,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,True,False,False
+piloto2-0-3-2,unica,posición,,1,start_function_response,0.0,False,0,"[""fuera_de_la_salida""]",True,True,False,False,False
+piloto2-0-3-3,unica,posición,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",True,False,False,False,False
+piloto2-0-3-4,unica,posición,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,False,True,False
+piloto2-1-0-0,unica,tiempo,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-1-0-1,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-0-2,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-0-3,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-0-4,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-1-0,unica,tiempo,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-1-1-1,unica,tiempo,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-1-2,unica,tiempo,ValueError,2,token_limit,1.0,False,0,"[""visible_reciente""]",False,False,,False,False
+piloto2-1-1-3,unica,tiempo,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-1-4,unica,tiempo,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-1-2-0,unica,tiempo,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-1-2-1,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-2-2,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-2-3,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-2-4,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-1-3-0,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",False,False,,True,False
+piloto2-1-3-1,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-1-3-2,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_reciente""]",False,True,,True,True
+piloto2-1-3-3,unica,tiempo,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,True,False
+piloto2-1-3-4,unica,tiempo,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",False,False,,True,False
+piloto2-2-0-0,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-0-1,unica,autor,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,True,,False,False
+piloto2-2-0-2,unica,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-0-3,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-0-4,unica,autor,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-1-0,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-1-1,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-2,unica,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",True,False,,False,False
+piloto2-2-1-3,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-1-4,unica,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-2-0,unica,autor,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-2-2-1,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-2,unica,autor,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-2-3,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-2-4,unica,autor,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-2-3-0,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-1,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-2,unica,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-2-3-3,unica,autor,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,True,,False,False
+piloto2-2-3-4,unica,autor,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-0,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-0-1,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-2,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-3,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-0-4,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-0,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-1,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-1-2,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-1-3,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",True,False,,False,False
+piloto2-3-1-4,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-0,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-1,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-2,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-2-3,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-2-4,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-0,unica,paráfrasis,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-1,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-2,unica,paráfrasis,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros""]",False,False,,False,False
+piloto2-3-3-3,unica,paráfrasis,ValueError,0,eos,0.0,False,0,"[""plan_invalido""]",False,False,,False,False
+piloto2-3-3-4,unica,paráfrasis,,1,start_function_response,1.0,False,0,"[""visible_en_memoria""]",True,False,,False,False
+piloto2-4-0-0,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-0-1,unica,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,False,False
+piloto2-4-0-2,unica,mixta,,1,start_function_response,0.0,False,1,"[""excluido_por_filtros"", ""fuera_de_la_salida""]",True,False,,False,False
+piloto2-4-0-3,unica,mixta,,1,start_function_response,0.0,False,2,"[""excluido_por_filtros"", ""excluido_por_filtros""]",False,False,,False,False
+piloto2-4-0-4,unica,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-4-1-0,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-1,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-2,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-3,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-1-4,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-0,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-1,unica,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-2,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-3,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-2-4,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-0,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-1,unica,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-2,unica,mixta,ValueError,2,token_limit,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-3,unica,mixta,JSONDecodeError,2,start_function_response,0.0,False,0,"[""plan_invalido"", ""plan_invalido""]",False,False,,False,False
+piloto2-4-3-4,unica,mixta,,1,start_function_response,0.5,False,1,"[""excluido_por_filtros"", ""visible_en_memoria""]",False,False,,True,False
+piloto2-5-0-0,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-1,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-2,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-3,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-0-4,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-0,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-1,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-1-2,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-3,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-1-4,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-2-0,unica,ausencia o ambigüedad,ValueError,0,eos,,False,0,[],,,,,
+piloto2-5-2-1,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-2,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-3,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-2-4,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
+piloto2-5-3-0,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-1,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-2,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-3,unica,ausencia o ambigüedad,,1,start_function_response,,False,0,[],,,,,
+piloto2-5-3-4,unica,ausencia o ambigüedad,ValueError,2,token_limit,,False,0,[],,,,,
