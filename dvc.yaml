@@ -6,6 +6,8 @@ stages:
       - experiments/v2/audit_squad.py
       - experiments/v2/evidence_contract.py
       - experiments/v2/reports/datos-modelos/contract.json
+      - experiments/v2/reports/datos-modelos/squad.json
+      - src/ramem/training/data.py
       - experiments/v2/reports/cierre-v2/resultados/scores.jsonl
       - experiments/v2/corpus
       - experiments/v2/pilot2_corpus
@@ -27,7 +29,9 @@ stages:
       - experiments/v2/paired_architecture.py
       - experiments/v2/retrieval_pilot.py
       - experiments/v2/evidence_contract.py
-      - experiments/v2/reports/arquitectura-v2/resultados
+      - experiments/v2/reports/arquitectura-v2/resultados/scores.jsonl
+      - experiments/v2/reports/cierre-v2/resultados/run.json
+      - experiments/v2/pilot2_corpus.py
       - experiments/v2/reports/cierre-v2/resultados/scores.jsonl
       - experiments/v2/pilot2_corpus_revised
       - experiments/v2/competing_memories.py

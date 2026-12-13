@@ -61,6 +61,10 @@ stages:
       hash: md5
       md5: ee1660f35df6d116209ab879c58fb29c
       size: 688
+    - path: experiments/v2/reports/datos-modelos/squad.json
+      hash: md5
+      md5: 6c29e1abaeff9b9b9b7a1a929f31cbec
+      size: 5405
     - path: experiments/v2/topic_retrieval.py
       hash: md5
       md5: af0d54796d904ec302f8f9ce7ff1bc7b
@@ -69,6 +73,10 @@ stages:
       hash: md5
       md5: 2cca2158b81d209c840fd526cdf94461
       size: 12772
+    - path: src/ramem/training/data.py
+      hash: md5
+      md5: 7f4681c126f6c2bf97499de1c279f8ee
+      size: 6679
     - path: src/ramem/training/prepare.py
       hash: md5
       md5: 0b18b9a8ea26a6dbcede7e2ec90ff168
@@ -103,16 +111,23 @@ stages:
       hash: md5
       md5: a65cc59964add6fc05e2ea5e18f30cbd
       size: 8777
+    - path: experiments/v2/pilot2_corpus.py
+      hash: md5
+      md5: a0f2b15a45ced1b1bbb4e078bec868dd
+      size: 20207
     - path: experiments/v2/pilot2_corpus_revised
       hash: md5
       md5: f81ef772ef2237c0d80897a452aac565.dir
       size: 1977972
       nfiles: 3
-    - path: experiments/v2/reports/arquitectura-v2/resultados
+    - path: experiments/v2/reports/arquitectura-v2/resultados/scores.jsonl
       hash: md5
-      md5: f3ddc612728705d0f2bd928f0439d47d.dir
-      size: 1180698
-      nfiles: 9
+      md5: 39aa68bfdf782441d2d28905f45c09a0
+      size: 1099670
+    - path: experiments/v2/reports/cierre-v2/resultados/run.json
+      hash: md5
+      md5: 05ab4e7d5fca45009700e1aa95eed359
+      size: 8842
     - path: experiments/v2/reports/cierre-v2/resultados/scores.jsonl
       hash: md5
       md5: 4b5ec3b8aca370c95a46bbe86acdb921
