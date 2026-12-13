@@ -183,6 +183,38 @@ def read(path):
         return [json.loads(line) for line in source]
 
 
+def review_metrics(rows, answers, path):
+    """Segunda lectura de las salidas de servicio, independiente del comparador léxico."""
+    from hashlib import sha256
+
+    reviews = json.loads(path.read_text(), object_pairs_hook=unique_object)
+    expected = {i for (i, m), r in rows.items() if r["suite"] == "competition" and m == "V2"}
+    if set(reviews) != expected:
+        raise ValueError("Revisión incompleta")
+    counts = Counter()
+    for i, item in reviews.items():
+        row = rows[i, "V2"]
+        raw = answers[i, "V2", "service"]
+        text = raw["answer"]
+        label = item["label"]
+        positive = bool(row["evidence"])
+        allowed = {"correct", "rival", "other"} if positive else {"unsupported", "abstain"}
+        if label not in allowed or sha256(text.encode()).hexdigest() != item["sha256"]:
+            raise ValueError(f"Revisión incompatible en {i}")
+        labels = set(CITATION_PATTERN.findall(text))
+        ids = {j for k in labels for j in row["citations"].get(k, [])}
+        valid = labels <= row["citations"].keys() and set(row["evidence"]) <= ids
+        counts[label] += 1
+        counts["correct_cited"] += label == "correct" and valid
+        counts["clean_correct_cited"] += (
+            label == "correct" and valid and raw["finish"] == "eos" and "Sesión:" not in text
+        )
+        if not positive:
+            counts["strict_abstain"] += label == "abstain" and not labels and raw["finish"] == "eos"
+            counts[f"abstain_{row['category']}"] += label == "abstain"
+    return dict(counts)
+
+
 def summarize(context_path, directory):
     contexts = read(context_path)
     rows = {(r["id"], r["method"]): r for r in contexts}
@@ -218,6 +250,22 @@ def summarize(context_path, directory):
                 else:
                     structured_metrics(counts, row, text, clean)
         result[name] = {"/".join(key): dict(counts) for key, counts in sorted(groups.items())}
+        review = directory / "review" / f"{name}.json"
+        if review.exists():
+            result[name]["review/competition/V2"] = review_metrics(rows, keyed, review)
+        quantized = directory / "quantized" / f"{name}.jsonl"
+        if quantized.exists():
+            records = read(quantized)
+            cases = {i for (i, m), r in rows.items() if m == "V2" and r["suite"] == "competition"}
+            if {r["id"] for r in records} != cases or len(records) != len(cases):
+                raise ValueError("Comparación cuantizada incompleta")
+            counts = Counter()
+            for r in records:
+                service_metrics(counts, rows[r["id"], "V2"], r["answer"], True, "competition")
+            # El motor solo expone texto, se desconoce la causa de terminación.
+            result[name]["quantized/competition/V2"] = {
+                k: v for k, v in counts.items() if not k.startswith("clean_")
+            }
     return result
 
 
