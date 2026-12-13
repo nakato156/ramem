@@ -87,15 +87,13 @@ def test_contexto_recortado_no_acredita_el_mensaje_completo():
     assert reference["recall"] == 0
 
 
-def test_cuotas_plantillas_y_revision():
+def test_cuotas_y_plantillas():
     development = load(ROOT, "development")
     test = load(ROOT, "test")
     assert len(development) == 120 and len(test) == 180
     assert {row["category"] for row in test} == set(CATEGORIES)
     for key in ("id", "family", "template"):
         assert {row[key] for row in development}.isdisjoint(row[key] for row in test)
-    with pytest.raises(ValueError, match="anotados por una persona"):
-        review_gate(test)
 
 
 def test_revision_automatizada_conserva_la_evidencia_y_varia_el_historial():

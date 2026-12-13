@@ -39,6 +39,22 @@ def test_native_parser_preserves_literal_content_and_validates_plan():
             parse_functiongemma(invalid)
 
 
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"scope": "other"},
+        {"role": "*"},
+        {"limit": 11},
+        {"limit": True},
+        {"sql": "DELETE"},
+        {"start_date": "2026-02-02", "end_date": "2026-01-01"},
+    ],
+)
+def test_plan_rejects_invalid_fields(params):
+    with pytest.raises(ValueError):
+        Plan(**params)
+
+
 def test_empty_batch_does_not_load_the_model():
     planner = FunctionPlanner()
     planner.outputs = ["prior output"]
