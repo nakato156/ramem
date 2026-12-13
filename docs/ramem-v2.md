@@ -2,6 +2,8 @@
 
 **Estado** — Propuesta de investigación. Las decisiones y los umbrales están pendientes de validación.
 
+Véase el [registro de hallazgos y decisiones de arquitectura](ramem-v2-hallazgos.md) para conocer los resultados y los límites de la propuesta.
+
 El [piloto reproducible](../experiments/v2/README.md) documenta las particiones, las comprobaciones de contaminación y la comparación sin ajuste fino.
 
 ## Qué queremos comprobar
