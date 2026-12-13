@@ -20,8 +20,8 @@ stages:
       nfiles: 1
     - path: experiments/slm-comparison/prepare.py
       hash: md5
-      md5: 69b4b339f54d7b909f9d15c0e4f34ebe
-      size: 40394
+      md5: c9a8744f4d3236c6d1d8556bee102d69
+      size: 42164
     - path: experiments/v2/audit_squad.py
       hash: md5
       md5: d1632e404e2833e9a4e4680bbfd576b8
@@ -84,7 +84,7 @@ stages:
     outs:
     - path: data/processed/slm-v1
       hash: md5
-      md5: 8311fc86c14ad9ba3be7d781fba964d0.dir
+      md5: a5a1c03fd876404aa006fae6f3f6d30e.dir
       size: 19825772
       nfiles: 6
   contexts:

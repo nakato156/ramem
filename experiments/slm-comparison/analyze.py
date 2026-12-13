@@ -238,6 +238,7 @@ def summarize(context_path, directory):
             keys = [(mode, row["suite"], method)]
             if mode == "service" and method == "V2":
                 keys.append(("service", "all_retrieved", method))
+                keys.append((mode, row["suite"], f"{method}/{row['category']}"))
             if row["suite"] == "contract":
                 keys.append((mode, row["suite"], f"{method}/{row['need']}"))
             for key in keys:

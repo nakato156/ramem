@@ -941,6 +941,39 @@ def semantic_direction(similarity, left, right):
     )
 
 
+def complete_histories(model, texts):
+    """Mean of all non-overlapping windows, weighted by the number of content tokens."""
+    import torch
+
+    result = []
+    tokenizer = model.tokenizer
+    specials = tokenizer.num_special_tokens_to_add(pair=False)
+    with torch.inference_mode():
+        for start in range(0, len(texts), 32):
+            batch = texts[start : start + 32]
+            tokens = tokenizer(
+                batch,
+                return_overflowing_tokens=True,
+                max_length=model.max_seq_length,
+                truncation=True,
+                padding=True,
+                return_tensors="pt",
+            )
+            owners = tokens.pop("overflow_to_sample_mapping")
+            lengths = tokens["attention_mask"].sum(1) - specials
+            whole = tokenizer(batch, add_special_tokens=False, truncation=False, verbose=False)
+            pieces = []
+            for offset in range(0, len(owners), 64):
+                inputs = {k: v[offset : offset + 64].to(model.device) for k, v in tokens.items()}
+                pieces.append(model(inputs)["sentence_embedding"].cpu())
+            vectors = torch.cat(pieces)
+            for i, ids in enumerate(whole["input_ids"]):
+                mask = owners == i
+                require(len(ids) == lengths[mask].sum().item() > 0, "Incomplete history")
+                result.append((vectors[mask] * lengths[mask, None]).sum(0))
+    return torch.nn.functional.normalize(torch.stack(result), dim=1).to(model.device)
+
+
 def semantic_audit(path, destination):
     import torch
     from sentence_transformers import SentenceTransformer
@@ -974,12 +1007,14 @@ def semantic_audit(path, destination):
         scope=(
             "Every pair spanning two different splits where at least one is newly prepared. "
             "Each direction retains its highest-cosine match per row. "
-            "Frozen groups are audit-only. Long texts are truncated by the encoder. "
+            "Frozen groups are audit-only. history is truncated. "
+            "history_full pools all windows by token count. "
             "Similarity flags require human review."
         ),
         views={},
     )
-    for view in ("query_evidence", "history"):
+    model.eval()
+    for view in ("query_evidence", "history", "history_full"):
         text_groups = {
             name: [
                 "\n".join(filter(None, (row["query"], row["evidence"])))
@@ -999,13 +1034,17 @@ def semantic_audit(path, destination):
                     texts[start : start + 64], truncation=False, verbose=False
                 )["input_ids"]
             )
-            embeddings[name] = model.encode(
-                texts,
-                batch_size=64,
-                convert_to_tensor=True,
-                normalize_embeddings=True,
-                show_progress_bar=False,
-            )
+            if view == "history_full":
+                truncated[name] = 0
+                embeddings[name] = complete_histories(model, texts)
+            else:
+                embeddings[name] = model.encode(
+                    texts,
+                    batch_size=64,
+                    convert_to_tensor=True,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                )
             require(
                 torch.isfinite(embeddings[name]).all().item(), f"Non-finite vectors: {view}/{name}"
             )
