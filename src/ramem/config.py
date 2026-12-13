@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 from typing import Literal
@@ -51,9 +52,12 @@ class ContextConfig(StrictConfig):
     total_token_budget: int = Field(default=4096, gt=0)
 
 
+DEFAULT_GENERATOR = "Percep3/ramem-gemma-1b"
+
+
 class GenerationConfig(StrictConfig):
     provider: str = "auto"
-    model_id: str = "Percep3/ramem-gemma-1b"
+    model_id: str = DEFAULT_GENERATOR
     model_revision: str = "main"
     gguf_filename: str = "ramem-gemma-1b-q4_k_m.gguf"
     gguf_path: Path | None = None
@@ -65,6 +69,13 @@ class GenerationConfig(StrictConfig):
     top_p: float = Field(default=1.0, gt=0.0, le=1.0)
     gpu_layers: int = 0
     seed: int = 42
+
+    def model_root(self, data_root: Path) -> Path:
+        """Keep the original installation and isolate alternative model snapshots."""
+        if self.model_id == DEFAULT_GENERATOR and self.model_revision == "main":
+            return data_root / "models" / "ramem-gemma-1b"
+        key = f"{self.model_id}\0{self.model_revision}".encode()
+        return data_root / "models" / hashlib.sha256(key).hexdigest()
 
 
 class StorageConfig(StrictConfig):

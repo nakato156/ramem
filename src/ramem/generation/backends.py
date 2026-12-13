@@ -70,7 +70,7 @@ class LlamaCppBackend:
         return BackendInfo(
             backend="llama_cpp",
             model=str(self.model_path),
-            quantization="GGUF Q4_K_M",
+            quantization="GGUF Q4_K_M" if "q4_k_m" in self.model_path.name.lower() else "GGUF",
             device=device,
         )
 

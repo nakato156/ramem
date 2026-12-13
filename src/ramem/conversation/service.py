@@ -42,7 +42,7 @@ class ConversationService:
         self.config = config
         sqlite_path, lance_path, traces_path = resolve_data_paths(config)
         self.data_root = sqlite_path.parent
-        self.model_root = self.data_root / "models" / "ramem-gemma-1b"
+        self.model_root = config.generation.model_root(self.data_root)
         self.store = ConversationStore(sqlite_path)
         self.embedder = embedder or build_embedder(
             config.retrieval.embedding_provider,

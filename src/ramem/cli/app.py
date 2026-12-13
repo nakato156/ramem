@@ -94,7 +94,7 @@ def _service(config: AppConfig) -> ConversationService:
 
 def _model_root(config: AppConfig) -> Path:
     sqlite_path, _, _ = resolve_data_paths(config)
-    return sqlite_path.parent / "models" / "ramem-gemma-1b"
+    return config.generation.model_root(sqlite_path.parent)
 
 
 def _total_ram_gb() -> float | None:
@@ -102,7 +102,7 @@ def _total_ram_gb() -> float | None:
         import ctypes
 
         class MemoryStatus(ctypes.Structure):
-            _fields_ = [
+            _fields_ = (
                 ("length", ctypes.c_ulong),
                 ("memory_load", ctypes.c_ulong),
                 ("total_physical", ctypes.c_ulonglong),
@@ -112,7 +112,7 @@ def _total_ram_gb() -> float | None:
                 ("total_virtual", ctypes.c_ulonglong),
                 ("available_virtual", ctypes.c_ulonglong),
                 ("available_extended_virtual", ctypes.c_ulonglong),
-            ]
+            )
 
         status = MemoryStatus()
         status.length = ctypes.sizeof(status)
@@ -193,12 +193,16 @@ def doctor(config: ConfigOption = None) -> None:
             fts5 = True
         except sqlite3.OperationalError:
             fts5 = False
-    gguf = _model_root(loaded) / loaded.generation.gguf_filename
+    gguf = loaded.generation.gguf_path or _model_root(loaded) / loaded.generation.gguf_filename
     model_verified = False
     model_error: str | None = None
     try:
-        ModelManager(_model_root(loaded), loaded.generation).verify()
-        model_verified = True
+        verification = ModelManager(_model_root(loaded), loaded.generation).verify()
+        model_verified = loaded.generation.provider == "transformers" or any(
+            Path(entry["path"]) == gguf.resolve() for entry in verification["files"]
+        )
+        if not model_verified:
+            model_error = "UnverifiedModelFile"
     except (FileNotFoundError, ValueError) as error:
         model_error = type(error).__name__
     gpu = _gpu_details()
@@ -278,7 +282,9 @@ def benchmark(
             )
             records: list[dict[str, object]] = []
             results = evaluate_memory_modes(
-                _service(isolated), cases, k=k,
+                _service(isolated),
+                cases,
+                k=k,
                 modes=("bm25", "dense", "hybrid") if all_modes else (mode,),
                 predictions=records if predictions else None,
                 checkpoint=resume,

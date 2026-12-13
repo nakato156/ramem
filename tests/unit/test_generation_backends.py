@@ -197,7 +197,8 @@ def test_auto_backend_is_always_gguf(
 
 
 def test_llama_backend_rejects_requested_gpu_without_offload(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setitem(
         sys.modules,
@@ -206,3 +207,24 @@ def test_llama_backend_rejects_requested_gpu_without_offload(
     )
     with pytest.raises(RuntimeError, match="no admite aceleración GPU"):
         LlamaCppBackend(tmp_path / "model.gguf", GenerationConfig(gpu_layers=-1))
+
+
+def test_generation_cache_isolates_models_and_revisions(tmp_path: Path) -> None:
+    default = GenerationConfig().model_root(tmp_path)
+    assert default == tmp_path / "models" / "ramem-gemma-1b"
+    other = GenerationConfig(model_id="other/model")
+    pinned = GenerationConfig(model_id="other/model", model_revision="stable")
+    assert len({default, other.model_root(tmp_path), pinned.model_root(tmp_path)}) == 3
+    assert other.model_root(tmp_path).parent == default.parent
+
+
+def test_explicit_gguf_uses_configured_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(sys.modules, "llama_cpp", types.SimpleNamespace(Llama=_FakeLlama))
+    path = tmp_path / "alternate-q8_0.gguf"
+    path.write_bytes(b"GGUF")
+    config = GenerationConfig(gguf_path=path, model_id="other/model")
+    backend = backends.build_generator_backend(config, model_root=config.model_root(tmp_path))
+    assert backend.info.model == str(path)
+    assert backend.info.quantization == "GGUF"
