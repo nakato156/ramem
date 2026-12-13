@@ -1,28 +1,8 @@
 """Contrato compartido. Ningún fragmento de SQL proviene de los modelos."""
 
 import sqlite3
-from datetime import date
-from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
-
-
-class Plan(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    action: Literal["search", "clarify", "skip"] = "search"
-    scope: Literal["current", "first", "previous", "all"] = "all"
-    role: Literal["user", "assistant", "both"] = "both"
-    order: Literal["asc", "desc"] = "desc"
-    limit: int = Field(default=5, ge=1, le=10, strict=True)
-    start_date: date | None = None
-    end_date: date | None = None
-    semantic_query: str | None = Field(default=None, min_length=1, max_length=200)
-
-    @model_validator(mode="after")
-    def interval(self):
-        if self.start_date and self.end_date and self.start_date > self.end_date:
-            raise ValueError("Intervalo invertido")
-        return self
+from ramem.memory.planner import Plan as Plan
 
 
 def compile_plan(plan, today, session_count=3):

@@ -2,17 +2,27 @@
 
 import json
 import os
-import re
 import time
 from pathlib import Path
 
 from audit import verify
 from corpus import ROOT, SEED, digest, read_split
-from plans import Plan
+
+from ramem.memory.planner import (
+    FUNCTIONGEMMA_ID,
+    FUNCTIONGEMMA_REVISION,
+    INSTRUCTION,
+    legacy_memory_messages,
+    parse_functiongemma,
+    validate_memory_arguments,
+)
+from ramem.memory.planner import (
+    memory_tool as tool,
+)
 
 OUT = Path("results")
 MODELS = {
-    "FunctionGemma": ("google/functiongemma-270m-it", "39eccb091651513a5dfb56892d3714c1b5b8276c"),
+    "FunctionGemma": (FUNCTIONGEMMA_ID, FUNCTIONGEMMA_REVISION),
     "SmolLM2": ("Chloemp/smollm2-135m-xlam-fullft", "1a84fb52e94e9929fac8d80fef3849d3960abea2"),
     "embedding": ("google/embeddinggemma-300m", "57c266a740f537b4dc058e1b0cda161fd15afa75"),
     "audit": (
@@ -61,37 +71,8 @@ def development():
     return read_split("development")
 
 
-def tool():
-    descriptions = {
-        "action": "search history, clarify ambiguity or skip memory",
-        "scope": "session to search, default all",
-        "role": "speaker, default both",
-        "order": "asc for first, desc for last (default)",
-        "limit": "number of messages, 1 to 10, default 5",
-        "start_date": "inclusive first day YYYY-MM-DD",
-        "end_date": "inclusive last day YYYY-MM-DD",
-        "semantic_query": "topic in Spanish, omit for positional lookup",
-    }
-    props = {}
-    for name, field in Plan.model_json_schema()["properties"].items():
-        props[name] = dict(type=field.get("type", "string"), description=descriptions[name])
-        if "enum" in field:
-            props[name]["enum"] = field["enum"]
-    return dict(
-        type="function",
-        function=dict(
-            name="memory",
-            description="Retrieve prior conversation messages",
-            parameters=dict(type="object", properties=props, required=["action"]),
-        ),
-    )
-
-
 def messages(name, case):
-    instruction = (
-        "You are a model that can do function calling with the following functions. "
-        "Call memory once."
-    )
+    instruction = INSTRUCTION
     if name == "SmolLM2":
         # Formato de entrenamiento publicado por Chloemp. El tokenizador ignora tools.
         definition = tool()["function"]
@@ -103,37 +84,18 @@ def messages(name, case):
             [definition]
         )
     previous, reply = case["history"][-2:]
-    recent = (
-        f"Hoy es {case['today']}. Te dije «{previous['content']}» "
-        f"y respondiste «{reply['content']}»."
+    return legacy_memory_messages(
+        case["query"], case["today"], previous["content"], reply["content"], instruction
     )
-    return [
-        dict(role="system", content=instruction),
-        dict(role="user", content=f"{recent} {case['query']}"),
-    ]
 
 
 def parse(name, text):
     if name == "FunctionGemma":
-        # El token de parada abre la respuesta de la herramienta, sin formar parte del plan.
-        text = text.rstrip().removesuffix("<start_function_response>")
-        match = re.fullmatch(
-            r"\s*<start_function_call>call:memory(\{.*\})<end_function_call>\s*(?:<end_of_turn>)?\s*",
-            text,
-            re.S,
-        )
-        if not match:
-            raise ValueError("Formato de llamada")
-        body = re.sub(r"<escape>(.*?)<escape>", lambda m: json.dumps(m[1]), match[1])
-        args = json.loads(re.sub(r"([,{]\s*)(\w+)\s*:", r'\1"\2":', body))
-    else:
-        (call,) = json.loads(text)
-        if call["name"] != "memory":
-            raise ValueError("Herramienta desconocida")
-        args = call["arguments"]
-    if not isinstance(args, dict) or "action" not in args:
-        raise ValueError("Falta la acción")
-    return Plan.model_validate(args)
+        return parse_functiongemma(text)
+    (call,) = json.loads(text)
+    if call["name"] != "memory":
+        raise ValueError("Herramienta desconocida")
+    return validate_memory_arguments(call["arguments"])
 
 
 def infer(name):

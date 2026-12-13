@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from platformdirs import user_data_path
@@ -13,6 +14,9 @@ class StrictConfig(BaseModel):
 
 
 class RetrievalConfig(StrictConfig):
+    architecture: Literal["v1", "v2"] = "v1"
+    planner_device: str = "cpu"
+    timezone: str = "UTC"
     mode: str = "hybrid"
     lexical_k: int = Field(default=20, gt=0)
     dense_k: int = Field(default=20, gt=0)

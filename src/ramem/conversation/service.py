@@ -66,6 +66,17 @@ class ConversationService:
         self.context_builder = ConversationalContextBuilder(
             self.store, self.retriever, config.context
         )
+        if config.retrieval.architecture == "v2":
+            from ramem.conversation.v2 import PlannedContextBuilder
+            from ramem.memory.planner import FunctionPlanner
+
+            self.context_builder = PlannedContextBuilder(
+                self.store,
+                self.retriever,
+                config.context,
+                FunctionPlanner(device=config.retrieval.planner_device),
+                config.retrieval.timezone,
+            )
         self.chunker = ConversationChunker(
             config.retrieval.chunk_tokens,
             config.context.chars_per_token,
@@ -158,7 +169,9 @@ class ConversationService:
             self.context_builder.use_tokenizer(counter, truncator)
 
     def answer_read_only(
-        self, query: str, memories: tuple[RetrievedMemory, ...],
+        self,
+        query: str,
+        memories: tuple[RetrievedMemory, ...],
     ) -> tuple[str, ContextBundle, tuple[str, ...], tuple[str, ...]]:
         self._configure_context_tokenizer()
         context = self.context_builder.build_from_memories(query, memories)
@@ -172,7 +185,9 @@ class ConversationService:
         cancelled: Callable[[], bool] | None = None,
     ) -> tuple[str, tuple[str, ...], tuple[str, ...]]:
         answer = self.backend.generate(
-            self._prompt(context), on_token=on_token, cancelled=cancelled,
+            self._prompt(context),
+            on_token=on_token,
+            cancelled=cancelled,
         ).strip()
         if cancelled is not None and cancelled():
             raise GenerationCancelled("generation cancelled")

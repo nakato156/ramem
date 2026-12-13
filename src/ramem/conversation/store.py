@@ -325,6 +325,17 @@ class ConversationStore:
             rows = connection.execute(sql, params).fetchall()
         return tuple(self._message_from_row(row) for row in rows)
 
+    def prior_messages(self, current: ConversationMessage) -> list[ConversationMessage]:
+        """Only earlier messages from the local workspace, excluding the active turn."""
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                """SELECT * FROM messages WHERE created_at < ?
+                   AND (session_id != ? OR sequence < ?)
+                   ORDER BY created_at, session_id, sequence""",
+                (_iso(current.created_at), str(current.session_id), current.sequence),
+            )
+            return [self._message_from_row(row) for row in rows]
+
     def message_count(self, session_id: UUID | str) -> int:
         with closing(self.connect()) as connection:
             row = connection.execute(
