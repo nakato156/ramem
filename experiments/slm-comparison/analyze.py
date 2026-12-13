@@ -221,9 +221,74 @@ def summarize(context_path, directory):
     return result
 
 
+def inspect_format(context_path, directory, data):
+    """Inspección de tokenizadores y pesos. No inicializa entrenador ni adaptadores."""
+    import os
+
+    from run import tasks
+    from safetensors import safe_open
+    from transformers import AutoTokenizer
+
+    from ramem.training.train import _target_modules
+
+    report = {}
+    jobs = [v["prompt"] for _, v in tasks(read(context_path), False)]
+    for name in MODELS:
+        root = Path(os.environ["RAMEM_WEIGHTS"]) / name
+        tok = AutoTokenizer.from_pretrained(root, local_files_only=True)
+        with safe_open(root / "model.safetensors", framework="pt", device="cpu") as f:
+            keys = f.keys()
+            modules = Counter(k.split(".")[-2] for k in keys if k.endswith(".weight"))
+        from types import SimpleNamespace
+
+        targets = _target_modules(SimpleNamespace(named_modules=modules.items))
+        lengths = [len(tok.apply_chat_template(x, add_generation_prompt=True)) for x in jobs]
+        model = report[name] = dict(
+            modules=dict(modules),
+            trainer_targets=targets,
+            max_input=max(lengths),
+            over_context=sum(n + 128 > 4096 for n in lengths),
+            eos=tok.eos_token,
+        )
+        for split in ["train", "development"]:
+            counts = model[split] = Counter()
+            for row in read(data / f"{split}.jsonl"):
+                # Sin fechas inventadas en la supervisión.
+                messages = [dict(m, at="") for m in row["messages"]]
+                fake = dict(
+                    row,
+                    suite="contract",
+                    method="fixed",
+                    recent=[],
+                    messages=messages,
+                    citations={},
+                    prompt=None,
+                )
+                prompt = next(tasks([fake], False))[1]["prompt"]
+                text = json.dumps(row["target"], ensure_ascii=False, separators=(",", ":"))
+                prefix = tok.apply_chat_template(prompt, add_generation_prompt=True)
+                whole = tok.apply_chat_template([*prompt, dict(role="assistant", content=text)])
+                suffix = whole[len(prefix) :]
+                counts["n"] += 1
+                counts["prefix_mismatch"] += whole[: len(prefix)] != prefix
+                counts["missing_eos"] += tok.eos_token_id not in suffix
+                counts["content_mismatch"] += (
+                    tok.decode(suffix, skip_special_tokens=True).strip() != text
+                )
+                counts["over_1024"] += len(whole) > 1024
+                counts["target_over_128"] += len(suffix) > 128
+                counts["max_length"] = max(len(whole), counts["max_length"])
+                counts["max_target"] = max(len(suffix), counts["max_target"])
+    (directory / "format.json").write_text(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("contexts", type=Path)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--format", type=Path, help="Inspecciona corpus y tokenizadores en Colab")
     args = parser.parse_args()
+    if args.format:
+        inspect_format(args.contexts, args.directory, args.format)
+        sys.exit(0)
     print(json.dumps(summarize(args.contexts, args.directory), ensure_ascii=False, indent=2))
