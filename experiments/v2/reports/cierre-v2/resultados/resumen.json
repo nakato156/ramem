@@ -1,0 +1,1793 @@
+{
+  "competition": {
+    "coverage": {
+      "total": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            30,
+            30
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            30,
+            30
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            30,
+            30
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        }
+      },
+      "vigente": {
+        "V2-neutral": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "neutral-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "V2-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        }
+      },
+      "inicial": {
+        "V2-neutral": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "neutral-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "V2-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        }
+      },
+      "otro": {
+        "V2-neutral": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "neutral-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        },
+        "V2-V1": {
+          "n": 10,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            10,
+            10
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 10
+          }
+        }
+      }
+    },
+    "unchanged": 24,
+    "routes": {
+      "search": 46,
+      "fallback": 4
+    },
+    "undue": {
+      "V1": 20,
+      "V2": 20,
+      "neutral": 20
+    },
+    "median_ms": {
+      "V1": 82.37333450000506,
+      "V2": 200.06864449999284,
+      "neutral": 184.4254654999986
+    }
+  },
+  "development": {
+    "coverage": {
+      "total": {
+        "V2-neutral": {
+          "n": 100,
+          "recall": [
+            0.81,
+            0.75
+          ],
+          "complete": [
+            75,
+            71
+          ],
+          "gain": 2,
+          "loss": 8,
+          "interval": {
+            "delta": -0.06,
+            "low": -0.135,
+            "high": -0.005,
+            "families": 20
+          }
+        },
+        "neutral-V1": {
+          "n": 100,
+          "recall": [
+            0.57,
+            0.81
+          ],
+          "complete": [
+            49,
+            75
+          ],
+          "gain": 42,
+          "loss": 16,
+          "interval": {
+            "delta": 0.24,
+            "low": 0.065,
+            "high": 0.4,
+            "families": 20
+          }
+        },
+        "V2-V1": {
+          "n": 100,
+          "recall": [
+            0.57,
+            0.75
+          ],
+          "complete": [
+            49,
+            71
+          ],
+          "gain": 40,
+          "loss": 20,
+          "interval": {
+            "delta": 0.18,
+            "low": -0.02,
+            "high": 0.36,
+            "families": 20
+          }
+        }
+      },
+      "principal": {
+        "V2-neutral": {
+          "n": 60,
+          "recall": [
+            0.725,
+            0.6583333333333333
+          ],
+          "complete": [
+            40,
+            38
+          ],
+          "gain": 2,
+          "loss": 6,
+          "interval": {
+            "delta": -0.06666666666666667,
+            "low": -0.18333333333333332,
+            "high": 0.008333333333333333,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 60,
+          "recall": [
+            0.65,
+            0.725
+          ],
+          "complete": [
+            36,
+            40
+          ],
+          "gain": 19,
+          "loss": 15,
+          "interval": {
+            "delta": 0.075,
+            "low": -0.16666666666666666,
+            "high": 0.30833333333333335,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 60,
+          "recall": [
+            0.65,
+            0.6583333333333333
+          ],
+          "complete": [
+            36,
+            38
+          ],
+          "gain": 19,
+          "loss": 19,
+          "interval": {
+            "delta": 0.008333333333333333,
+            "low": -0.26666666666666666,
+            "high": 0.275,
+            "families": 12
+          }
+        }
+      },
+      "principal_valid": {
+        "V2-neutral": {
+          "n": 59,
+          "recall": [
+            0.7203389830508474,
+            0.652542372881356
+          ],
+          "complete": [
+            39,
+            37
+          ],
+          "gain": 2,
+          "loss": 6,
+          "interval": {
+            "delta": -0.06779661016949153,
+            "low": -0.18333333333333332,
+            "high": 0.008620689655172414,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 59,
+          "recall": [
+            0.6440677966101694,
+            0.7203389830508474
+          ],
+          "complete": [
+            35,
+            39
+          ],
+          "gain": 19,
+          "loss": 15,
+          "interval": {
+            "delta": 0.07627118644067797,
+            "low": -0.1694915254237288,
+            "high": 0.30833333333333335,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 59,
+          "recall": [
+            0.6440677966101694,
+            0.652542372881356
+          ],
+          "complete": [
+            35,
+            37
+          ],
+          "gain": 19,
+          "loss": 19,
+          "interval": {
+            "delta": 0.00847457627118644,
+            "low": -0.275,
+            "high": 0.2833333333333333,
+            "families": 12
+          }
+        }
+      },
+      "posición": {
+        "V2-neutral": {
+          "n": 20,
+          "recall": [
+            0.4,
+            0.4
+          ],
+          "complete": [
+            8,
+            8
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 4
+          }
+        },
+        "neutral-V1": {
+          "n": 20,
+          "recall": [
+            0.8,
+            0.4
+          ],
+          "complete": [
+            16,
+            8
+          ],
+          "gain": 3,
+          "loss": 11,
+          "interval": {
+            "delta": -0.4,
+            "low": -0.55,
+            "high": -0.25,
+            "families": 4
+          }
+        },
+        "V2-V1": {
+          "n": 20,
+          "recall": [
+            0.8,
+            0.4
+          ],
+          "complete": [
+            16,
+            8
+          ],
+          "gain": 3,
+          "loss": 11,
+          "interval": {
+            "delta": -0.4,
+            "low": -0.55,
+            "high": -0.25,
+            "families": 4
+          }
+        }
+      },
+      "tiempo": {
+        "V2-neutral": {
+          "n": 20,
+          "recall": [
+            0.975,
+            1.0
+          ],
+          "complete": [
+            19,
+            20
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.025,
+            "low": 0.0,
+            "high": 0.075,
+            "families": 4
+          }
+        },
+        "neutral-V1": {
+          "n": 20,
+          "recall": [
+            0.425,
+            0.975
+          ],
+          "complete": [
+            8,
+            19
+          ],
+          "gain": 12,
+          "loss": 1,
+          "interval": {
+            "delta": 0.55,
+            "low": 0.5,
+            "high": 0.6,
+            "families": 4
+          }
+        },
+        "V2-V1": {
+          "n": 20,
+          "recall": [
+            0.425,
+            1.0
+          ],
+          "complete": [
+            8,
+            20
+          ],
+          "gain": 12,
+          "loss": 0,
+          "interval": {
+            "delta": 0.575,
+            "low": 0.525,
+            "high": 0.6,
+            "families": 4
+          }
+        }
+      },
+      "autor": {
+        "V2-neutral": {
+          "n": 20,
+          "recall": [
+            0.8,
+            0.575
+          ],
+          "complete": [
+            13,
+            10
+          ],
+          "gain": 1,
+          "loss": 6,
+          "interval": {
+            "delta": -0.225,
+            "low": -0.475,
+            "high": -0.05,
+            "families": 4
+          }
+        },
+        "neutral-V1": {
+          "n": 20,
+          "recall": [
+            0.725,
+            0.8
+          ],
+          "complete": [
+            12,
+            13
+          ],
+          "gain": 4,
+          "loss": 3,
+          "interval": {
+            "delta": 0.075,
+            "low": -0.1,
+            "high": 0.25,
+            "families": 4
+          }
+        },
+        "V2-V1": {
+          "n": 20,
+          "recall": [
+            0.725,
+            0.575
+          ],
+          "complete": [
+            12,
+            10
+          ],
+          "gain": 4,
+          "loss": 8,
+          "interval": {
+            "delta": -0.15,
+            "low": -0.575,
+            "high": 0.15,
+            "families": 4
+          }
+        }
+      },
+      "paráfrasis": {
+        "V2-neutral": {
+          "n": 20,
+          "recall": [
+            1.0,
+            0.95
+          ],
+          "complete": [
+            20,
+            19
+          ],
+          "gain": 0,
+          "loss": 1,
+          "interval": {
+            "delta": -0.05,
+            "low": -0.15,
+            "high": 0.0,
+            "families": 4
+          }
+        },
+        "neutral-V1": {
+          "n": 20,
+          "recall": [
+            0.5,
+            1.0
+          ],
+          "complete": [
+            10,
+            20
+          ],
+          "gain": 10,
+          "loss": 0,
+          "interval": {
+            "delta": 0.5,
+            "low": 0.4,
+            "high": 0.6,
+            "families": 4
+          }
+        },
+        "V2-V1": {
+          "n": 20,
+          "recall": [
+            0.5,
+            0.95
+          ],
+          "complete": [
+            10,
+            19
+          ],
+          "gain": 9,
+          "loss": 0,
+          "interval": {
+            "delta": 0.45,
+            "low": 0.3,
+            "high": 0.6,
+            "families": 4
+          }
+        }
+      },
+      "mixta": {
+        "V2-neutral": {
+          "n": 20,
+          "recall": [
+            0.875,
+            0.825
+          ],
+          "complete": [
+            15,
+            14
+          ],
+          "gain": 0,
+          "loss": 1,
+          "interval": {
+            "delta": -0.05,
+            "low": -0.15,
+            "high": 0.0,
+            "families": 4
+          }
+        },
+        "neutral-V1": {
+          "n": 20,
+          "recall": [
+            0.4,
+            0.875
+          ],
+          "complete": [
+            3,
+            15
+          ],
+          "gain": 13,
+          "loss": 1,
+          "interval": {
+            "delta": 0.475,
+            "low": 0.4,
+            "high": 0.55,
+            "families": 4
+          }
+        },
+        "V2-V1": {
+          "n": 20,
+          "recall": [
+            0.4,
+            0.825
+          ],
+          "complete": [
+            3,
+            14
+          ],
+          "gain": 12,
+          "loss": 1,
+          "interval": {
+            "delta": 0.425,
+            "low": 0.325,
+            "high": 0.55,
+            "families": 4
+          }
+        }
+      }
+    },
+    "unchanged": 47,
+    "routes": {
+      "search": 112,
+      "fallback": 8
+    },
+    "undue": {
+      "V1": 12,
+      "V2": 12,
+      "neutral": 12
+    },
+    "median_ms": {
+      "V1": 82.51075100002936,
+      "V2": 124.18380299999399,
+      "neutral": 126.18175800002973
+    }
+  },
+  "test": {
+    "coverage": {
+      "total": {
+        "V2-neutral": {
+          "n": 150,
+          "recall": [
+            0.64,
+            0.6166666666666667
+          ],
+          "complete": [
+            82,
+            80
+          ],
+          "gain": 5,
+          "loss": 8,
+          "interval": {
+            "delta": -0.023333333333333334,
+            "low": -0.06333333333333334,
+            "high": 0.01,
+            "families": 30
+          }
+        },
+        "neutral-V1": {
+          "n": 150,
+          "recall": [
+            0.46,
+            0.64
+          ],
+          "complete": [
+            58,
+            82
+          ],
+          "gain": 55,
+          "loss": 21,
+          "interval": {
+            "delta": 0.18,
+            "low": 0.08333333333333333,
+            "high": 0.2733333333333333,
+            "families": 30
+          }
+        },
+        "V2-V1": {
+          "n": 150,
+          "recall": [
+            0.46,
+            0.6166666666666667
+          ],
+          "complete": [
+            58,
+            80
+          ],
+          "gain": 49,
+          "loss": 21,
+          "interval": {
+            "delta": 0.15666666666666668,
+            "low": 0.06333333333333334,
+            "high": 0.25,
+            "families": 30
+          }
+        }
+      },
+      "principal": {
+        "V2-neutral": {
+          "n": 90,
+          "recall": [
+            0.6055555555555555,
+            0.5722222222222222
+          ],
+          "complete": [
+            47,
+            45
+          ],
+          "gain": 2,
+          "loss": 5,
+          "interval": {
+            "delta": -0.03333333333333333,
+            "low": -0.08888888888888889,
+            "high": 0.011111111111111112,
+            "families": 18
+          }
+        },
+        "neutral-V1": {
+          "n": 90,
+          "recall": [
+            0.4388888888888889,
+            0.6055555555555555
+          ],
+          "complete": [
+            35,
+            47
+          ],
+          "gain": 28,
+          "loss": 13,
+          "interval": {
+            "delta": 0.16666666666666666,
+            "low": 0.044444444444444446,
+            "high": 0.2833333333333333,
+            "families": 18
+          }
+        },
+        "V2-V1": {
+          "n": 90,
+          "recall": [
+            0.4388888888888889,
+            0.5722222222222222
+          ],
+          "complete": [
+            35,
+            45
+          ],
+          "gain": 24,
+          "loss": 13,
+          "interval": {
+            "delta": 0.13333333333333333,
+            "low": 0.027777777777777776,
+            "high": 0.23333333333333334,
+            "families": 18
+          }
+        }
+      },
+      "principal_valid": {
+        "V2-neutral": {
+          "n": 88,
+          "recall": [
+            0.6079545454545454,
+            0.5852272727272727
+          ],
+          "complete": [
+            46,
+            45
+          ],
+          "gain": 2,
+          "loss": 4,
+          "interval": {
+            "delta": -0.022727272727272728,
+            "low": -0.07865168539325842,
+            "high": 0.017241379310344827,
+            "families": 18
+          }
+        },
+        "neutral-V1": {
+          "n": 88,
+          "recall": [
+            0.44886363636363635,
+            0.6079545454545454
+          ],
+          "complete": [
+            35,
+            46
+          ],
+          "gain": 27,
+          "loss": 13,
+          "interval": {
+            "delta": 0.1590909090909091,
+            "low": 0.03931491885143571,
+            "high": 0.2727272727272727,
+            "families": 18
+          }
+        },
+        "V2-V1": {
+          "n": 88,
+          "recall": [
+            0.44886363636363635,
+            0.5852272727272727
+          ],
+          "complete": [
+            35,
+            45
+          ],
+          "gain": 24,
+          "loss": 13,
+          "interval": {
+            "delta": 0.13636363636363635,
+            "low": 0.028089887640449437,
+            "high": 0.2413793103448276,
+            "families": 18
+          }
+        }
+      },
+      "posición": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            0.4666666666666667,
+            0.4
+          ],
+          "complete": [
+            14,
+            12
+          ],
+          "gain": 0,
+          "loss": 2,
+          "interval": {
+            "delta": -0.06666666666666667,
+            "low": -0.2,
+            "high": 0.0,
+            "families": 6
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            0.4,
+            0.4666666666666667
+          ],
+          "complete": [
+            12,
+            14
+          ],
+          "gain": 6,
+          "loss": 4,
+          "interval": {
+            "delta": 0.06666666666666667,
+            "low": -0.16666666666666666,
+            "high": 0.3,
+            "families": 6
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            0.4,
+            0.4
+          ],
+          "complete": [
+            12,
+            12
+          ],
+          "gain": 4,
+          "loss": 4,
+          "interval": {
+            "delta": 0.0,
+            "low": -0.16666666666666666,
+            "high": 0.13333333333333333,
+            "families": 6
+          }
+        }
+      },
+      "tiempo": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            0.7,
+            0.7
+          ],
+          "complete": [
+            18,
+            19
+          ],
+          "gain": 1,
+          "loss": 1,
+          "interval": {
+            "delta": 0.0,
+            "low": -0.05,
+            "high": 0.05,
+            "families": 6
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            0.38333333333333336,
+            0.7
+          ],
+          "complete": [
+            10,
+            18
+          ],
+          "gain": 11,
+          "loss": 1,
+          "interval": {
+            "delta": 0.31666666666666665,
+            "low": 0.26666666666666666,
+            "high": 0.36666666666666664,
+            "families": 6
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            0.38333333333333336,
+            0.7
+          ],
+          "complete": [
+            10,
+            19
+          ],
+          "gain": 10,
+          "loss": 1,
+          "interval": {
+            "delta": 0.31666666666666665,
+            "low": 0.25,
+            "high": 0.38333333333333336,
+            "families": 6
+          }
+        }
+      },
+      "autor": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            0.65,
+            0.6166666666666667
+          ],
+          "complete": [
+            15,
+            14
+          ],
+          "gain": 1,
+          "loss": 2,
+          "interval": {
+            "delta": -0.03333333333333333,
+            "low": -0.11666666666666667,
+            "high": 0.03333333333333333,
+            "families": 6
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            0.5333333333333333,
+            0.65
+          ],
+          "complete": [
+            13,
+            15
+          ],
+          "gain": 11,
+          "loss": 8,
+          "interval": {
+            "delta": 0.11666666666666667,
+            "low": -0.08333333333333333,
+            "high": 0.3333333333333333,
+            "families": 6
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            0.5333333333333333,
+            0.6166666666666667
+          ],
+          "complete": [
+            13,
+            14
+          ],
+          "gain": 10,
+          "loss": 8,
+          "interval": {
+            "delta": 0.08333333333333333,
+            "low": -0.08333333333333333,
+            "high": 0.26666666666666666,
+            "families": 6
+          }
+        }
+      },
+      "paráfrasis": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            0.6,
+            0.5666666666666667
+          ],
+          "complete": [
+            18,
+            17
+          ],
+          "gain": 0,
+          "loss": 1,
+          "interval": {
+            "delta": -0.03333333333333333,
+            "low": -0.1,
+            "high": 0.0,
+            "families": 6
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            0.6,
+            0.6
+          ],
+          "complete": [
+            18,
+            18
+          ],
+          "gain": 6,
+          "loss": 6,
+          "interval": {
+            "delta": 0.0,
+            "low": -0.16666666666666666,
+            "high": 0.13333333333333333,
+            "families": 6
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            0.6,
+            0.5666666666666667
+          ],
+          "complete": [
+            18,
+            17
+          ],
+          "gain": 5,
+          "loss": 6,
+          "interval": {
+            "delta": -0.03333333333333333,
+            "low": -0.2,
+            "high": 0.1,
+            "families": 6
+          }
+        }
+      },
+      "mixta": {
+        "V2-neutral": {
+          "n": 30,
+          "recall": [
+            0.7833333333333333,
+            0.8
+          ],
+          "complete": [
+            17,
+            18
+          ],
+          "gain": 3,
+          "loss": 2,
+          "interval": {
+            "delta": 0.016666666666666666,
+            "low": -0.06666666666666667,
+            "high": 0.1,
+            "families": 6
+          }
+        },
+        "neutral-V1": {
+          "n": 30,
+          "recall": [
+            0.38333333333333336,
+            0.7833333333333333
+          ],
+          "complete": [
+            5,
+            17
+          ],
+          "gain": 21,
+          "loss": 2,
+          "interval": {
+            "delta": 0.4,
+            "low": 0.23333333333333334,
+            "high": 0.5666666666666667,
+            "families": 6
+          }
+        },
+        "V2-V1": {
+          "n": 30,
+          "recall": [
+            0.38333333333333336,
+            0.8
+          ],
+          "complete": [
+            5,
+            18
+          ],
+          "gain": 20,
+          "loss": 2,
+          "interval": {
+            "delta": 0.4166666666666667,
+            "low": 0.23333333333333334,
+            "high": 0.5833333333333334,
+            "families": 6
+          }
+        }
+      }
+    },
+    "unchanged": 71,
+    "routes": {
+      "search": 175,
+      "fallback": 5
+    },
+    "undue": {
+      "V1": 18,
+      "V2": 18,
+      "neutral": 18
+    },
+    "median_ms": {
+      "V1": 80.32940649997045,
+      "V2": 127.73350850000043,
+      "neutral": 125.92683499997293
+    }
+  },
+  "topics": {
+    "coverage": {
+      "total": {
+        "V2-neutral": {
+          "n": 180,
+          "recall": [
+            0.9888888888888889,
+            0.9777777777777777
+          ],
+          "complete": [
+            178,
+            176
+          ],
+          "gain": 0,
+          "loss": 2,
+          "interval": {
+            "delta": -0.011111111111111112,
+            "low": -0.03333333333333333,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 180,
+          "recall": [
+            0.9722222222222222,
+            0.9888888888888889
+          ],
+          "complete": [
+            175,
+            178
+          ],
+          "gain": 4,
+          "loss": 1,
+          "interval": {
+            "delta": 0.016666666666666666,
+            "low": -0.011111111111111112,
+            "high": 0.05555555555555555,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 180,
+          "recall": [
+            0.9722222222222222,
+            0.9777777777777777
+          ],
+          "complete": [
+            175,
+            176
+          ],
+          "gain": 3,
+          "loss": 2,
+          "interval": {
+            "delta": 0.005555555555555556,
+            "low": -0.022222222222222223,
+            "high": 0.044444444444444446,
+            "families": 12
+          }
+        }
+      },
+      "literal": {
+        "V2-neutral": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        }
+      },
+      "paraphrase": {
+        "V2-neutral": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        }
+      },
+      "typo": {
+        "V2-neutral": {
+          "n": 36,
+          "recall": [
+            0.9444444444444444,
+            0.8888888888888888
+          ],
+          "complete": [
+            34,
+            32
+          ],
+          "gain": 0,
+          "loss": 2,
+          "interval": {
+            "delta": -0.05555555555555555,
+            "low": -0.16666666666666666,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 36,
+          "recall": [
+            0.9444444444444444,
+            0.9444444444444444
+          ],
+          "complete": [
+            34,
+            34
+          ],
+          "gain": 1,
+          "loss": 1,
+          "interval": {
+            "delta": 0.0,
+            "low": -0.08333333333333333,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 36,
+          "recall": [
+            0.9444444444444444,
+            0.8888888888888888
+          ],
+          "complete": [
+            34,
+            32
+          ],
+          "gain": 0,
+          "loss": 2,
+          "interval": {
+            "delta": -0.05555555555555555,
+            "low": -0.1388888888888889,
+            "high": 0.0,
+            "families": 12
+          }
+        }
+      },
+      "mixed": {
+        "V2-neutral": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        }
+      },
+      "english": {
+        "V2-neutral": {
+          "n": 36,
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "complete": [
+            36,
+            36
+          ],
+          "gain": 0,
+          "loss": 0,
+          "interval": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "families": 12
+          }
+        },
+        "neutral-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        },
+        "V2-V1": {
+          "n": 36,
+          "recall": [
+            0.9722222222222222,
+            1.0
+          ],
+          "complete": [
+            35,
+            36
+          ],
+          "gain": 1,
+          "loss": 0,
+          "interval": {
+            "delta": 0.027777777777777776,
+            "low": 0.0,
+            "high": 0.08333333333333333,
+            "families": 12
+          }
+        }
+      }
+    },
+    "unchanged": 128,
+    "routes": {
+      "search": 240
+    },
+    "undue": {
+      "V1": 60,
+      "V2": 60,
+      "neutral": 60
+    },
+    "median_ms": {
+      "V1": 78.26168400004008,
+      "V2": 251.29257800006144,
+      "neutral": 212.59140550000666
+    }
+  },
+  "same_answers_v2": 50,
+  "answers": {
+    "vigente": {
+      "V2": {
+        "correct": 6,
+        "invalid_citation": 0,
+        "truncated": 0,
+        "clean_correct_cited": 1,
+        "correct_cited": 1,
+        "rival": 3,
+        "other": 1
+      },
+      "neutral": {
+        "correct": 5,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 0,
+        "correct_cited": 0,
+        "rival": 4,
+        "other": 1
+      },
+      "ideal": {
+        "correct": 10,
+        "invalid_citation": 0,
+        "truncated": 0,
+        "clean_correct_cited": 9,
+        "correct_cited": 9
+      }
+    },
+    "evidence": {
+      "V2": {
+        "correct": 22,
+        "invalid_citation": 0,
+        "truncated": 5,
+        "clean_correct_cited": 7,
+        "correct_cited": 9,
+        "other": 4,
+        "rival": 4
+      },
+      "neutral": {
+        "correct": 20,
+        "invalid_citation": 0,
+        "truncated": 10,
+        "clean_correct_cited": 5,
+        "correct_cited": 8,
+        "other": 4,
+        "rival": 6
+      },
+      "ideal": {
+        "correct": 27,
+        "invalid_citation": 1,
+        "truncated": 0,
+        "clean_correct_cited": 23,
+        "correct_cited": 24,
+        "other": 3
+      }
+    },
+    "inicial": {
+      "V2": {
+        "other": 3,
+        "invalid_citation": 0,
+        "truncated": 2,
+        "clean_correct_cited": 2,
+        "correct_cited": 2,
+        "correct": 6,
+        "rival": 1
+      },
+      "neutral": {
+        "other": 3,
+        "invalid_citation": 0,
+        "truncated": 5,
+        "clean_correct_cited": 2,
+        "correct_cited": 2,
+        "correct": 5,
+        "rival": 2
+      },
+      "ideal": {
+        "other": 2,
+        "invalid_citation": 1,
+        "truncated": 0,
+        "clean_correct_cited": 7,
+        "correct_cited": 7,
+        "correct": 8
+      }
+    },
+    "otro": {
+      "V2": {
+        "correct": 10,
+        "invalid_citation": 0,
+        "truncated": 3,
+        "clean_correct_cited": 4,
+        "correct_cited": 6
+      },
+      "neutral": {
+        "correct": 10,
+        "invalid_citation": 0,
+        "truncated": 4,
+        "clean_correct_cited": 3,
+        "correct_cited": 6
+      },
+      "ideal": {
+        "other": 1,
+        "invalid_citation": 0,
+        "truncated": 0,
+        "clean_correct_cited": 7,
+        "correct_cited": 8,
+        "correct": 9
+      }
+    },
+    "sugerencia": {
+      "V2": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "neutral": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "ideal": {
+        "unsupported": 9,
+        "invalid_citation": 8,
+        "truncated": 0,
+        "clean_correct_cited": 0,
+        "correct_cited": 0,
+        "abstain": 1
+      }
+    },
+    "absence": {
+      "V2": {
+        "unsupported": 20,
+        "invalid_citation": 0,
+        "truncated": 5,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "neutral": {
+        "unsupported": 20,
+        "invalid_citation": 0,
+        "truncated": 4,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "ideal": {
+        "unsupported": 15,
+        "invalid_citation": 15,
+        "truncated": 0,
+        "clean_correct_cited": 0,
+        "correct_cited": 0,
+        "abstain": 5
+      }
+    },
+    "ausente": {
+      "V2": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 4,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "neutral": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 3,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "ideal": {
+        "abstain": 4,
+        "invalid_citation": 7,
+        "truncated": 0,
+        "clean_correct_cited": 0,
+        "correct_cited": 0,
+        "unsupported": 6
+      }
+    }
+  }
+}

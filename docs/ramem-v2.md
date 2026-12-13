@@ -1,6 +1,8 @@
 # RaMem, segunda versión (V2) · Recuperación de conversaciones mediante consultas
 
 **Estado** — Existe una implementación experimental de la segunda versión (V2) con FunctionGemma. La primera versión (V1) sigue activa por defecto. El [informe de la comparación emparejada](../experiments/v2/reports/arquitectura-v2/README.md) distingue lo implementado de las alternativas de investigación descritas abajo.
+El [experimento de cierre](../experiments/v2/reports/cierre-v2/README.md) encontró que la mejora de recuperación se conserva al retirar el planificador. Antes de considerar el despliegue hay que mejorar la selección de evidencia, la fidelidad de las citas y la abstención.
+
 
 Para probarla en una conversación, configura la ruta del archivo de configuración en `RAMEM_CONFIG` y añade estas claves a la sección de recuperación.
 

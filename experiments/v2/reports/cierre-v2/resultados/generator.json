@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "repo_id": "Percep3/ramem-gemma-1b",
+  "source_model_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "source_commit": "63fc9682840f906df89b3296a82f4d2e8c722e30",
+  "weights_terms": "Gemma Terms of Use",
+  "files": [
+    {
+      "path": "chat_template.jinja",
+      "bytes": 1532,
+      "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1776,
+      "sha256": "e02010762cebc6c55b213bbf929928c452b5e7cfc4ca05d6b42256ecba27dc52"
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 210,
+      "sha256": "91c5b4db36d1ca732a17864e45e26ad74fe02d952894c6876eb43135908c17ec"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 1999811208,
+      "sha256": "03a514d1dda8ddff236b6f4056cf89184e553a691ae01a0946c1aea08ca21e23"
+    },
+    {
+      "path": "ramem-gemma-1b-q4_k_m.gguf",
+      "bytes": 814261120,
+      "sha256": "93593c6a3342aee7e88c45877c6c40cb6c5f6baf080af93a8808e0c92db6fbc6"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 732,
+      "sha256": "6f906b2561964ffc9d22ca6049537a5933960f678d238e128b47f65445e123d4"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 33384568,
+      "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+    },
+    {
+      "path": "tokenizer.model",
+      "bytes": 4689074,
+      "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1206882,
+      "sha256": "bfdbf53cbfd002f42fb3fefdbaf584b80747985dda033d4fb00f67c09b39d602"
+    }
+  ]
+}
