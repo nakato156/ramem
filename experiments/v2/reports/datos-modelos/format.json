@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "0000.parquet": "2094faf781d956d9ae44b9d056bdbd6057789f6ea790909e0f41ad64aaeda89f",
+    "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+  },
+  "tokenizers": "0.22.2",
+  "lengths": {
+    "train_sample": {
+      "n": 256,
+      "max_tokens": 616,
+      "over_512": 1,
+      "over_1024": 0
+    },
+    "validation_sample": {
+      "n": 256,
+      "max_tokens": 535,
+      "over_512": 1,
+      "over_1024": 0
+    }
+  }
+}
