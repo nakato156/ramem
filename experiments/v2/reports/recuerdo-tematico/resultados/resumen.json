@@ -1,0 +1,332 @@
+{
+  "metrics": {
+    "V1": {
+      "found": 175,
+      "undue": 60,
+      "messages": 13.044444444444444,
+      "distractor": 97,
+      "by_form": {
+        "es": 60,
+        "en": 60,
+        "indirect": 55
+      },
+      "by_query": {
+        "literal": 35,
+        "paraphrase": 36,
+        "typo": 34,
+        "mixed": 35,
+        "english": 35
+      },
+      "difference_v1": 0.0,
+      "interval_v1": [
+        0.0,
+        0.0
+      ]
+    },
+    "dense": {
+      "found": 178,
+      "undue": 60,
+      "messages": 5,
+      "distractor": 99,
+      "by_form": {
+        "es": 60,
+        "en": 60,
+        "indirect": 58
+      },
+      "by_query": {
+        "literal": 36,
+        "paraphrase": 36,
+        "typo": 34,
+        "mixed": 36,
+        "english": 36
+      },
+      "difference_v1": 0.016666666666666666,
+      "interval_v1": [
+        -0.011111111111111112,
+        0.05555555555555556
+      ]
+    },
+    "lexical": {
+      "found": 78,
+      "undue": 58,
+      "messages": 3.588888888888889,
+      "distractor": 46,
+      "by_form": {
+        "es": 40,
+        "en": 20,
+        "indirect": 18
+      },
+      "by_query": {
+        "literal": 16,
+        "paraphrase": 19,
+        "typo": 11,
+        "mixed": 17,
+        "english": 15
+      },
+      "difference_v1": -0.5388888888888889,
+      "interval_v1": [
+        -0.6222222222222222,
+        -0.44999999999999996
+      ]
+    },
+    "hybrid": {
+      "found": 152,
+      "undue": 60,
+      "messages": 5,
+      "distractor": 84,
+      "by_form": {
+        "es": 59,
+        "en": 43,
+        "indirect": 50
+      },
+      "by_query": {
+        "literal": 29,
+        "paraphrase": 30,
+        "typo": 27,
+        "mixed": 33,
+        "english": 33
+      },
+      "difference_v1": -0.12777777777777777,
+      "interval_v1": [
+        -0.22222222222222224,
+        -0.027777777777777776
+      ]
+    },
+    "0.55": {
+      "found": 76,
+      "undue": 1,
+      "messages": 0.4388888888888889,
+      "distractor": 0,
+      "by_form": {
+        "es": 32,
+        "en": 31,
+        "indirect": 13
+      },
+      "by_query": {
+        "literal": 13,
+        "paraphrase": 18,
+        "typo": 7,
+        "mixed": 19,
+        "english": 19
+      },
+      "difference_v1": -0.5499999999999999,
+      "interval_v1": [
+        -0.6777777777777777,
+        -0.43333333333333335
+      ]
+    },
+    "0.45": {
+      "found": 140,
+      "undue": 31,
+      "messages": 1.4277777777777778,
+      "distractor": 24,
+      "by_form": {
+        "es": 53,
+        "en": 51,
+        "indirect": 36
+      },
+      "by_query": {
+        "literal": 30,
+        "paraphrase": 31,
+        "typo": 19,
+        "mixed": 31,
+        "english": 29
+      },
+      "difference_v1": -0.19444444444444445,
+      "interval_v1": [
+        -0.2722222222222222,
+        -0.12222222222222222
+      ]
+    },
+    "0.35": {
+      "found": 173,
+      "undue": 53,
+      "messages": 3.75,
+      "distractor": 78,
+      "by_form": {
+        "es": 60,
+        "en": 58,
+        "indirect": 55
+      },
+      "by_query": {
+        "literal": 36,
+        "paraphrase": 36,
+        "typo": 30,
+        "mixed": 36,
+        "english": 35
+      },
+      "difference_v1": -0.011111111111111112,
+      "interval_v1": [
+        -0.05555555555555555,
+        0.038888888888888896
+      ]
+    },
+    "0.25": {
+      "found": 178,
+      "undue": 60,
+      "messages": 5,
+      "distractor": 99,
+      "by_form": {
+        "es": 60,
+        "en": 60,
+        "indirect": 58
+      },
+      "by_query": {
+        "literal": 36,
+        "paraphrase": 36,
+        "typo": 34,
+        "mixed": 36,
+        "english": 36
+      },
+      "difference_v1": 0.016666666666666666,
+      "interval_v1": [
+        -0.011111111111111112,
+        0.05555555555555556
+      ]
+    },
+    "maximum": {
+      "found": 111,
+      "undue": 7,
+      "messages": 0.7333333333333333,
+      "distractor": 3,
+      "by_form": {
+        "es": 42,
+        "en": 45,
+        "indirect": 24
+      },
+      "by_query": {
+        "literal": 26,
+        "paraphrase": 23,
+        "typo": 14,
+        "mixed": 24,
+        "english": 24
+      },
+      "difference_v1": -0.35555555555555557,
+      "interval_v1": [
+        -0.4555555555555555,
+        -0.2555555555555556
+      ]
+    },
+    "margin": {
+      "found": 106,
+      "undue": 12,
+      "messages": 2.9444444444444446,
+      "distractor": 58,
+      "by_form": {
+        "es": 37,
+        "en": 45,
+        "indirect": 24
+      },
+      "by_query": {
+        "literal": 19,
+        "paraphrase": 30,
+        "typo": 12,
+        "mixed": 27,
+        "english": 18
+      },
+      "difference_v1": -0.38333333333333336,
+      "interval_v1": [
+        -0.4944444444444444,
+        -0.2777777777777778
+      ]
+    }
+  },
+  "cutoffs": {
+    "maximum": {
+      "ajedrez": 0.5,
+      "astronomia": 0.5,
+      "bonsai": 0.5,
+      "caligrafia": 0.5,
+      "ceramica": 0.5,
+      "encuadernacion": 0.5,
+      "fotografia": 0.5,
+      "marionetas": 0.5,
+      "mosaico": 0.5,
+      "origami": 0.5,
+      "reposteria": 0.5,
+      "senderismo": 0.5
+    },
+    "margin": {
+      "ajedrez": 0.07,
+      "astronomia": 0.07,
+      "bonsai": 0.07,
+      "caligrafia": 0.07,
+      "ceramica": 0.07,
+      "encuadernacion": 0.07,
+      "fotografia": 0.08,
+      "marionetas": 0.07,
+      "mosaico": 0.07,
+      "origami": 0.08,
+      "reposteria": 0.07,
+      "senderismo": 0.07
+    }
+  },
+  "ranking": {
+    "lexical": {
+      "es": {
+        "count": 60,
+        "first": 17,
+        "distractor_first": 1
+      },
+      "en": {
+        "count": 60,
+        "first": 4,
+        "distractor_first": 3
+      },
+      "indirect": {
+        "count": 60,
+        "first": 14,
+        "distractor_first": 3
+      },
+      "all": {
+        "count": 180,
+        "first": 35,
+        "distractor_first": 7
+      }
+    },
+    "dense": {
+      "es": {
+        "count": 60,
+        "first": 58,
+        "distractor_first": 0
+      },
+      "en": {
+        "count": 60,
+        "first": 55,
+        "distractor_first": 2
+      },
+      "indirect": {
+        "count": 60,
+        "first": 36,
+        "distractor_first": 5
+      },
+      "all": {
+        "count": 180,
+        "first": 149,
+        "distractor_first": 7
+      }
+    },
+    "hybrid": {
+      "es": {
+        "count": 60,
+        "first": 37,
+        "distractor_first": 0
+      },
+      "en": {
+        "count": 60,
+        "first": 22,
+        "distractor_first": 5
+      },
+      "indirect": {
+        "count": 60,
+        "first": 18,
+        "distractor_first": 7
+      },
+      "all": {
+        "count": 180,
+        "first": 77,
+        "distractor_first": 12
+      }
+    }
+  }
+}

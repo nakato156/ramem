@@ -1,0 +1,137 @@
+{
+  "V1": {
+    "hits": 30,
+    "clean_version": 0,
+    "wrong_only": 0,
+    "both": 20,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 13.6
+  },
+  "dense": {
+    "hits": 30,
+    "clean_version": 0,
+    "wrong_only": 0,
+    "both": 20,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 5
+  },
+  "lexical": {
+    "hits": 30,
+    "clean_version": 1,
+    "wrong_only": 0,
+    "both": 19,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 3.933333333333333
+  },
+  "hybrid": {
+    "hits": 30,
+    "clean_version": 1,
+    "wrong_only": 0,
+    "both": 19,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 5
+  },
+  "0.55": {
+    "hits": 25,
+    "clean_version": 2,
+    "wrong_only": 2,
+    "both": 15,
+    "undue": 10,
+    "by_kind": {
+      "vigente": 9,
+      "inicial": 8,
+      "otro": 8,
+      "sugerencia": 4,
+      "ausente": 6
+    },
+    "messages": 1.8333333333333333
+  },
+  "0.45": {
+    "hits": 30,
+    "clean_version": 0,
+    "wrong_only": 0,
+    "both": 20,
+    "undue": 15,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 8,
+      "ausente": 7
+    },
+    "messages": 2.3666666666666667
+  },
+  "0.35": {
+    "hits": 30,
+    "clean_version": 0,
+    "wrong_only": 0,
+    "both": 20,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 2.8666666666666667
+  },
+  "0.25": {
+    "hits": 30,
+    "clean_version": 0,
+    "wrong_only": 0,
+    "both": 20,
+    "undue": 20,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 10,
+      "otro": 10,
+      "sugerencia": 10,
+      "ausente": 10
+    },
+    "messages": 4.566666666666666
+  },
+  "0.50": {
+    "hits": 28,
+    "clean_version": 1,
+    "wrong_only": 2,
+    "both": 17,
+    "undue": 14,
+    "by_kind": {
+      "vigente": 10,
+      "inicial": 8,
+      "otro": 10,
+      "sugerencia": 7,
+      "ausente": 7
+    },
+    "messages": 2.1666666666666665
+  }
+}
