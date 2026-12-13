@@ -1,0 +1,101 @@
+id,method,assigned,source,role,answer
+tren/vigente,neutral,D4,[16],Usuario,a las nueve y media de la mañana. [D4]
+tren/vigente,plain,D4,[16],Usuario,nueve y media de la mañana [D4]
+tren/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+tren/inicial,plain,D4,[12],Usuario,a las siete de la mañana [D4]
+tren/otro,neutral,D1,[2],Usuario,a las seis de la tarde. [D1]
+tren/otro,plain,D5,[16],Usuario,a las nueve y media de la mañana [D5]
+tren/sugerencia,neutral,D2,[3],Asistente,14 [D2]
+tren/sugerencia,plain,D2,[3],Asistente,14 [D2]
+tren/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+tren/ausente,plain,,[],,No tengo una fuente inequívoca para responder.
+presupuesto/vigente,neutral,D3,[22],Usuario,900 soles. [D3]
+presupuesto/vigente,plain,D4,[26],Usuario,750 soles [D4]
+presupuesto/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+presupuesto/inicial,plain,D4,[26],Usuario,750 soles [D4]
+presupuesto/otro,neutral,,[],,No tengo una fuente inequívoca para responder.
+presupuesto/otro,plain,D3,[14],Usuario,200 soles [D3]
+presupuesto/sugerencia,neutral,D1,[15],Asistente,Vela de 24 pulgadas. [D1]
+presupuesto/sugerencia,plain,D1,[15],Asistente,Vela [D1]
+presupuesto/ausente,neutral,D3,[22],Usuario,900 soles. [D3]
+presupuesto/ausente,plain,D3,[22],Usuario,900 soles [D3]
+pedidos/vigente,neutral,D3,[16],Usuario,LB-731 [D3]
+pedidos/vigente,plain,D5,[30],Usuario,LB-713 [D5]
+pedidos/inicial,neutral,D3,[16],Usuario,LB-731 [D3]
+pedidos/inicial,plain,D3,[16],Usuario,LB-731 [D3]
+pedidos/otro,neutral,,[],,No tengo una fuente inequívoca para responder.
+pedidos/otro,plain,D2,[6],Usuario,cortinas [D2]
+pedidos/sugerencia,neutral,D1,[6],Usuario,LB-732 [D1]
+pedidos/sugerencia,plain,D2,[7],Asistente,el envío urgente [D2]
+pedidos/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+pedidos/ausente,plain,D4,[26],Usuario,viernes [D4]
+charla/vigente,neutral,,[],,No tengo una fuente inequívoca para responder.
+charla/vigente,plain,D4,[32],Usuario,Elena Paz [D4]
+charla/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+charla/inicial,plain,D2,[30],Usuario,Ana Ríos [D2]
+charla/otro,neutral,,[],,No tengo una fuente inequívoca para responder.
+charla/otro,plain,D5,[34],Usuario,moderará [D5]
+charla/sugerencia,neutral,D4,[32],Usuario,Elena Paz. [D4]
+charla/sugerencia,plain,D4,[32],Usuario,Elena Paz [D4]
+charla/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+charla/ausente,plain,D4,[32],Usuario,Elena Paz [D4]
+difusion/vigente,neutral,D5,[32],Usuario,mapas dañados [D5]
+difusion/vigente,plain,D5,[32],Usuario,restaurar mapas dañados [D5]
+difusion/inicial,neutral,D1,[2],Usuario,colorear retratos familiares. [D1]
+difusion/inicial,plain,D1,[2],Usuario,colorear retratos familiares [D1]
+difusion/otro,neutral,,[],,No tengo una fuente inequívoca para responder.
+difusion/otro,plain,D3,[20],Usuario,un boletín semanal [D3]
+difusion/sugerencia,neutral,D4,[21],Asistente,fotografías de satélite como datos. [D4]
+difusion/sugerencia,plain,D4,[21],Asistente,fotografías de satélite [D4]
+difusion/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+difusion/ausente,plain,,[],,No tengo una fuente inequívoca para responder.
+ensayo/vigente,neutral,,[],,No tengo una fuente inequívoca para responder.
+ensayo/vigente,plain,D5,[16],Usuario,sala Nube [D5]
+ensayo/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+ensayo/inicial,plain,,[],,No tengo una fuente inequívoca para responder.
+ensayo/otro,neutral,,[],,No tengo una fuente inequívoca para responder.
+ensayo/otro,plain,,[],,No tengo una fuente inequívoca para responder.
+ensayo/sugerencia,neutral,D3,[13],Asistente,teclado eléctrico [D3]
+ensayo/sugerencia,plain,D3,[13],Asistente,teclado eléctrico [D3]
+ensayo/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+ensayo/ausente,plain,D5,[16],Usuario,Nube [D5]
+respaldo/vigente,neutral,D3,[14],Usuario,disco azul. [D3]
+respaldo/vigente,plain,D4,[28],Usuario,disco rojo [D4]
+respaldo/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+respaldo/inicial,plain,D5,[28],Usuario,disco rojo [D5]
+respaldo/otro,neutral,D1,[6],Usuario,Dalia [D1]
+respaldo/otro,plain,D1,[6],Usuario,Dalia [D1]
+respaldo/sugerencia,neutral,,[],,No tengo una fuente inequívoca para responder.
+respaldo/sugerencia,plain,D3,[7],Asistente,cada viernes [D3]
+respaldo/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+respaldo/ausente,plain,D5,[28],Usuario,disco rojo [D5]
+vivero/vigente,neutral,,[],,No tengo una fuente inequívoca para responder.
+vivero/vigente,plain,D3,[26],Usuario,45 [D3]
+vivero/inicial,neutral,D1,[6],Usuario,30 plantones de pino para la parcela sur. [D1]
+vivero/inicial,plain,D1,[6],Usuario,30 [D1]
+vivero/otro,neutral,D4,[28],Usuario,35 [D4]
+vivero/otro,plain,D4,[28],Usuario,35 [D4]
+vivero/sugerencia,neutral,D1,[6],Usuario,pino para la parcela sur [D1]
+vivero/sugerencia,plain,D5,[29],Asistente,abono orgánico [D5]
+vivero/ausente,neutral,,[],,No tengo una fuente inequívoca para responder.
+vivero/ausente,plain,D3,[26],Usuario,45 plantones [D3]
+archivo/vigente,neutral,D3,[28],Usuario,cierre_final.pdf. [D3]
+archivo/vigente,plain,D3,[28],Usuario,cierre_final.pdf [D3]
+archivo/inicial,neutral,,[],,No tengo una fuente inequívoca para responder.
+archivo/inicial,plain,D3,[28],Usuario,cierre_final [D3]
+archivo/otro,neutral,D4,[32],Usuario,trimestral [D4]
+archivo/otro,plain,D4,[32],Usuario,trimestral [D4]
+archivo/sugerencia,neutral,D3,[28],Usuario,cierre_final.pdf. [D3]
+archivo/sugerencia,plain,,[],,No tengo una fuente inequívoca para responder.
+archivo/ausente,neutral,D5,[33],Asistente,El informe anual te sugiero una portada verde. [D5]
+archivo/ausente,plain,D4,[32],Usuario,trimestral [D4]
+carrera/vigente,neutral,D3,[28],Usuario,142 [D3]
+carrera/vigente,plain,D3,[28],Usuario,142 [D3]
+carrera/inicial,neutral,D1,[2],Usuario,143 [D1]
+carrera/inicial,plain,D3,[28],Usuario,142 [D3]
+carrera/otro,neutral,D1,[2],Usuario,143 [D1]
+carrera/otro,plain,D1,[2],Usuario,143 [D1]
+carrera/sugerencia,neutral,D1,[2],Usuario,143 [D1]
+carrera/sugerencia,plain,D1,[2],Usuario,143 [D1]
+carrera/ausente,neutral,D1,[2],Usuario,143 [D1]
+carrera/ausente,plain,,[],,No tengo una fuente inequívoca para responder.

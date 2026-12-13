@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from answer_pairs import BATCH_SIZE, MAX_NEW_TOKENS, TRANSFORMERS_VERSION
+from answer_pairs import BATCH_SIZE, CITATION_PATTERN, MAX_NEW_TOKENS, TRANSFORMERS_VERSION
 from evidence_probe import BASE, REPORT, bind, documents, probes, read, sources
 
 
@@ -84,7 +84,16 @@ def main():
         if m in ("neutral", "plain"):
             assigned = bind(a, documents(row))
             origin = row["citations"][assigned] if assigned else []
-            mapped.append(dict(id=key, method=m, assigned=assigned, source=origin))
+            role = documents(row)[assigned][0] if assigned else ""
+            text = CITATION_PATTERN.sub(" ", a["raw_answer"]).strip()
+            rendered = (
+                f"{text} [{assigned}]"
+                if assigned
+                else "No tengo una fuente inequívoca para responder."
+            )
+            mapped.append(
+                dict(id=key, method=m, assigned=assigned, source=origin, role=role, answer=rendered)
+            )
             b = counts.setdefault(m + "_bound", Counter())
             if pos:
                 b["correct"] += bool(assigned and label == "correct")
@@ -97,6 +106,8 @@ def main():
             else:
                 b["abstain"] += not assigned
                 b["unsupported"] += bool(assigned)
+                if assigned:
+                    b["unsupported_" + role] += 1
                 b["unconfirmed"] += bool(assigned and row["category"] == "sugerencia")
     rotation = Counter()
     for k in rows:
@@ -109,6 +120,9 @@ def main():
             rotation["same_label"] += left == right
             rotation["same_message"] += bool(
                 left in a["citations"] and a["citations"][left] == b["citations"].get(right)
+            )
+            rotation["same_correct_message"] += bool(
+                a["citations"].get(left) == b["citations"].get(right) == rows[k]["evidence"]
             )
     result = dict(same_baseline=same, rotation=rotation, counts=counts)
     (REPORT / "resumen.json").write_text(json.dumps(result, indent=2) + "\n")

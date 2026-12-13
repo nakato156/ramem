@@ -1,0 +1,14 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "torch": "2.14.1+cu130",
+  "device": "Tesla T4",
+  "transformers": "4.57.6",
+  "source": {
+    "experiments/v2/answer_pairs.py": "f252918480d426ffc75ccda1418834829f8b0e44fe8dc685bec0e2f52b158764",
+    "experiments/v2/evidence_probe.py": "c008c321a99e2db8355071cb9c06c26ad5d73dfb40d278e8f5ce874eda2db14b",
+    "experiments/v2/reports/cierre-v2/resultados/scores.jsonl": "f473a0e08d55ebca54765fb14520eb822a150c55c49e4903c6e4708939321892",
+    "experiments/v2/reports/cierre-v2/resultados/smoke-scores.jsonl": "f195e2733dace1057cd74ed067cda06cfa384cb0b8fee03239034dcb5a78e2a3",
+    "src/ramem/training/prepare.py": "046e09a62d93b79d91bac822125a5e6cd1050fe6d23759d5309ca969f754a6c4"
+  },
+  "generator": "0d3d176072ee5be24e9b53827033145d02a8549f"
+}

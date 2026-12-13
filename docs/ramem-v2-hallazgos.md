@@ -1,6 +1,6 @@
 # RaMem · Hallazgos y arquitectura propuesta para la segunda versión
 
-Actualización del 12 de diciembre de 2026. Este documento continúa el [diseño original](ramem-v2.md). La primera versión (V1) construye contexto con búsqueda por palabras y significado. La segunda versión (V2) usa FunctionGemma para interpretar la petición. Las reglas manuales y los planes anotados sirven como controles. La investigación mide mensajes originales visibles en contexto. La comparación integral incluye respuestas del generador en diez historias con recuerdos que compiten.
+Actualización del 13 de diciembre de 2026. Este documento continúa el [diseño original](ramem-v2.md). La primera versión (V1) construye contexto con búsqueda por palabras y significado. La segunda versión (V2) usa FunctionGemma para interpretar la petición. Las reglas manuales y los planes anotados sirven como controles. La investigación mide mensajes originales visibles en contexto. La comparación integral incluye respuestas del generador en diez historias con recuerdos que compiten.
 
 ## Estado de las decisiones
 
@@ -63,3 +63,9 @@ Con evidencia correcta disponible en las 30 preguntas positivas, V2 acertó 22 v
 El [experimento de cierre](../experiments/v2/reports/cierre-v2/README.md) reprodujo 590 pares y generó 150 respuestas. El control sin planificador alcanzó 64,0 % de cobertura global frente a 61,7 % con FunctionGemma y 46,0 % con V1. El aporte del plan en la métrica principal fue de −3,3 puntos, con intervalo del 95 % entre −8,9 y +1,1. No alcanza la ventaja mínima de cinco puntos. Conservar V2 como variante experimental y usar la búsqueda semántica por mensaje sin preferencias como referencia de ingeniería.
 
 El control sin planificador acertó con cita en 8 de 30 respuestas, V2 en 9 y V1 en 12. Al aislar el único mensaje correcto se llegó a 24 de 30. Al retirar la memoria adicional en las 20 ausencias, el generador solo se abstuvo cinco veces y emitió citas inexistentes en 15. Esto limita la adopción incluso con una búsqueda ideal. La prioridad es seleccionar evidencia suficiente, vincular la cita al mensaje y permitir abstención explícita cuando falte respaldo. No se justifica un cambio de modelo ni entrenamiento con estos resultados. Mantener V1 por defecto hasta demostrar mejoras en respuestas y recuperación sobre preguntas humanas nuevas. Investigación cerrada y sesión de Colab liberada.
+
+## Selección y atribución de evidencia
+
+El [diagnóstico del generador](../experiments/v2/reports/evidencia/README.md) repitió 50 preguntas y produjo 220 respuestas. Un formato extractivo con atribución literal por programa elevó los aciertos con fuente de 8 a 23 de 30 frente al control sin planificador. Solo se abstuvo 4 de 20 veces. De las 16 respuestas sin respaldo que pasaron la comprobación, siete citaban al asistente y nueve al usuario. Una cita auténtica no garantiza que el mensaje responda la pregunta.
+
+La preparación de entrenamiento ligada a los pesos descarta ejemplos sin respuesta y usa una sola fuente. El modelo no se limita a copiar el número de la primera etiqueta. La rotación de identificadores cambió las citas. La prioridad es una decisión explícita sobre suficiencia de la evidencia antes de redactar, con posibilidad de rechazar todos los candidatos. Mantener el prototipo fuera de producción. No se ha validado con historias humanas independientes ni se ha hecho entrenamiento adicional.

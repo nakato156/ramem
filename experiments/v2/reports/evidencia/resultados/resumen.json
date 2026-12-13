@@ -1,0 +1,110 @@
+{
+  "same_baseline": 50,
+  "rotation": {
+    "same_output": 12,
+    "paired": 11,
+    "same_label": 2,
+    "same_message": 7,
+    "same_correct_message": 5
+  },
+  "counts": {
+    "neutral": {
+      "truncated": 14,
+      "first_D1": 22,
+      "with_citation": 40,
+      "invalid_citation": 0,
+      "positive": 30,
+      "correct": 20,
+      "correct_cited": 8,
+      "strict_cited": 5,
+      "other": 4,
+      "negative": 20,
+      "unsupported": 20,
+      "clean_abstain": 0,
+      "invalid_on_absence": 0,
+      "rival": 6
+    },
+    "neutral_bound": {
+      "correct": 11,
+      "correct_cited": 11,
+      "rival": 4,
+      "positive_abstain": 14,
+      "lost_correct": 9,
+      "abstain": 8,
+      "unsupported": 12,
+      "unsupported_Asistente": 5,
+      "unconfirmed": 9,
+      "unsupported_Usuario": 7
+    },
+    "rotated": {
+      "truncated": 15,
+      "first_D1": 3,
+      "with_citation": 42,
+      "invalid_citation": 0,
+      "positive": 30,
+      "correct": 19,
+      "correct_cited": 10,
+      "strict_cited": 7,
+      "other": 5,
+      "negative": 20,
+      "unsupported": 20,
+      "clean_abstain": 0,
+      "invalid_on_absence": 0,
+      "rival": 6
+    },
+    "no_recent": {
+      "truncated": 15,
+      "first_D1": 20,
+      "with_citation": 42,
+      "invalid_citation": 0,
+      "positive": 30,
+      "correct": 17,
+      "correct_cited": 9,
+      "strict_cited": 6,
+      "other": 8,
+      "negative": 20,
+      "unsupported": 20,
+      "clean_abstain": 0,
+      "invalid_on_absence": 0,
+      "rival": 5
+    },
+    "plain": {
+      "truncated": 0,
+      "first_D1": 50,
+      "with_citation": 50,
+      "invalid_citation": 0,
+      "positive": 30,
+      "correct": 25,
+      "other": 1,
+      "negative": 20,
+      "unsupported": 20,
+      "clean_abstain": 0,
+      "invalid_on_absence": 0,
+      "rival": 4
+    },
+    "plain_bound": {
+      "correct": 23,
+      "correct_cited": 23,
+      "rival": 4,
+      "positive_abstain": 2,
+      "lost_correct": 2,
+      "abstain": 4,
+      "unsupported": 16,
+      "unsupported_Asistente": 7,
+      "unconfirmed": 9,
+      "unsupported_Usuario": 9
+    },
+    "empty": {
+      "truncated": 0,
+      "first_D1": 0,
+      "with_citation": 0,
+      "invalid_citation": 0,
+      "negative": 20,
+      "abstain": 20,
+      "correct_cited": 0,
+      "strict_cited": 0,
+      "clean_abstain": 20,
+      "invalid_on_absence": 0
+    }
+  }
+}
