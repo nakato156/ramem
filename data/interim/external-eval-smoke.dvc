@@ -1,0 +1,6 @@
+outs:
+- md5: 5d6f66a04df5e1ad8747a159fd281133.dir
+  size: 413932
+  nfiles: 5
+  hash: md5
+  path: external-eval-smoke

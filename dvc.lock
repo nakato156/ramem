@@ -1,0 +1,144 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: PYTHONPATH=src:experiments/v2 python 
+      experiments/slm-comparison/prepare.py
+    deps:
+    - path: data/datasets_manifest.yaml
+      hash: md5
+      md5: 0f523868048bfb9298ebcac5b8df4898
+      size: 6790
+    - path: data/interim/external-eval-smoke
+      hash: md5
+      md5: 5d6f66a04df5e1ad8747a159fd281133.dir
+      size: 413932
+      nfiles: 5
+    - path: data/raw/squad-es-parquet
+      hash: md5
+      md5: 0334673c396d8511a4837488d878801c.dir
+      size: 15032804
+      nfiles: 1
+    - path: experiments/slm-comparison/prepare.py
+      hash: md5
+      md5: 7287ee0b39326dc7e43bbac15d2b80ca
+      size: 33394
+    - path: experiments/v2/audit_squad.py
+      hash: md5
+      md5: d1632e404e2833e9a4e4680bbfd576b8
+      size: 4209
+    - path: experiments/v2/competing_memories.py
+      hash: md5
+      md5: 0e3701b89f6b5567eab896cf888b2741
+      size: 7614
+    - path: experiments/v2/corpus
+      hash: md5
+      md5: c1ea02b50893d2cb241b4eaa5c9106d9.dir
+      size: 3120946
+      nfiles: 4
+    - path: experiments/v2/evidence_cases.json
+      hash: md5
+      md5: f27b82fa558bcb05bd3fe117805ac60c
+      size: 6483
+    - path: experiments/v2/evidence_contract.py
+      hash: md5
+      md5: 03aba314b4ac2745491a3ad1b7d52750
+      size: 3456
+    - path: experiments/v2/pilot2_corpus
+      hash: md5
+      md5: b34dddca9eef6bcd1fc1ae0c16c59748.dir
+      size: 1837179
+      nfiles: 3
+    - path: experiments/v2/pilot2_corpus_revised
+      hash: md5
+      md5: f81ef772ef2237c0d80897a452aac565.dir
+      size: 1977972
+      nfiles: 3
+    - path: experiments/v2/reports/cierre-v2/resultados/scores.jsonl
+      hash: md5
+      md5: 4b5ec3b8aca370c95a46bbe86acdb921
+      size: 1527893
+    - path: experiments/v2/reports/datos-modelos/contract.json
+      hash: md5
+      md5: ee1660f35df6d116209ab879c58fb29c
+      size: 688
+    - path: experiments/v2/topic_retrieval.py
+      hash: md5
+      md5: af0d54796d904ec302f8f9ce7ff1bc7b
+      size: 9167
+    - path: experiments/v2/topic_stories.json
+      hash: md5
+      md5: 2cca2158b81d209c840fd526cdf94461
+      size: 12772
+    - path: src/ramem/training/prepare.py
+      hash: md5
+      md5: 0b18b9a8ea26a6dbcede7e2ec90ff168
+      size: 3144
+    outs:
+    - path: data/processed/slm-v1
+      hash: md5
+      md5: 9736de6dda32715eb53bf3af8d1ad8fb.dir
+      size: 18426690
+      nfiles: 6
+  contexts:
+    cmd: PYTHONPATH=src:experiments/v2 python 
+      experiments/slm-comparison/contexts.py data/processed/contexts.jsonl
+    deps:
+    - path: experiments/slm-comparison/contexts.py
+      hash: md5
+      md5: 58e0f9962d30db1248201e6f49f5b9e4
+      size: 7509
+    - path: experiments/v2/competing_memories.py
+      hash: md5
+      md5: 0e3701b89f6b5567eab896cf888b2741
+      size: 7614
+    - path: experiments/v2/evidence_cases.json
+      hash: md5
+      md5: f27b82fa558bcb05bd3fe117805ac60c
+      size: 6483
+    - path: experiments/v2/evidence_contract.py
+      hash: md5
+      md5: 03aba314b4ac2745491a3ad1b7d52750
+      size: 3456
+    - path: experiments/v2/paired_architecture.py
+      hash: md5
+      md5: a65cc59964add6fc05e2ea5e18f30cbd
+      size: 8777
+    - path: experiments/v2/pilot2_corpus_revised
+      hash: md5
+      md5: f81ef772ef2237c0d80897a452aac565.dir
+      size: 1977972
+      nfiles: 3
+    - path: experiments/v2/reports/arquitectura-v2/resultados
+      hash: md5
+      md5: f3ddc612728705d0f2bd928f0439d47d.dir
+      size: 1180698
+      nfiles: 9
+    - path: experiments/v2/reports/cierre-v2/resultados/scores.jsonl
+      hash: md5
+      md5: 4b5ec3b8aca370c95a46bbe86acdb921
+      size: 1527893
+    - path: experiments/v2/retrieval_pilot.py
+      hash: md5
+      md5: 7f42cdda15f3dd0a984244a802b77555
+      size: 14275
+    - path: experiments/v2/topic_retrieval.py
+      hash: md5
+      md5: af0d54796d904ec302f8f9ce7ff1bc7b
+      size: 9167
+    - path: experiments/v2/topic_stories.json
+      hash: md5
+      md5: 2cca2158b81d209c840fd526cdf94461
+      size: 12772
+    - path: src/ramem/conversation/service.py
+      hash: md5
+      md5: b91adbb0e64862b96a76499336b18859
+      size: 9967
+    - path: src/ramem/memory/chunking.py
+      hash: md5
+      md5: b72cea1612d55ea866173e1df634eee8
+      size: 5874
+    outs:
+    - path: data/processed/contexts.jsonl
+      hash: md5
+      md5: 9a8ddcabbff9ce165592b92156762f55
+      size: 2370160
