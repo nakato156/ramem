@@ -174,7 +174,7 @@ def evaluate_case(case, embedder, functiongemma=None):
         return compare(case, history, db, Path(folder), embedder, functiongemma)
 
 
-def compare(case, history, db, root, embedder, functiongemma):
+def prepare_case(case, history, root, embedder):
     config = AppConfig(
         context={"token_budget": TOKENS},
         retrieval={"final_k": BLOCKS},
@@ -182,7 +182,7 @@ def compare(case, history, db, root, embedder, functiongemma):
         telemetry={"traces_dir": root / "logs"},
     )
     service = ConversationService(config, embedder=embedder)
-    store, builder, chunker = service.store, service.context_builder, service.chunker
+    store, chunker = service.store, service.chunker
     sessions = {
         key: store.create_session(f"Sesión {key + 1}").session_id
         for key in sorted({case["session"], *(m["session"] for m in history)})
@@ -218,6 +218,15 @@ def compare(case, history, db, root, embedder, functiongemma):
     active = sessions[case["session"]]
     query = case["query"]
     current = store.append_message(active, "user", query, created_at=instant(case["at"]))
+    return service, active, current, messages, source, originals, single
+
+
+def compare(case, history, db, root, embedder, functiongemma):
+    service, active, current, messages, source, originals, single = prepare_case(
+        case, history, root, embedder
+    )
+    store, builder = service.store, service.context_builder
+    query = case["query"]
     start = perf_counter()
     original = builder.build(active, query)
     original_ms = (perf_counter() - start) * 1000
@@ -267,7 +276,7 @@ def compare(case, history, db, root, embedder, functiongemma):
 
     index = CandidateIndex(root / "individual", embedder)
     index.upsert(list(single.values()))
-    ranker = ConversationalRetriever(index, embedder, config.retrieval, store)
+    ranker = ConversationalRetriever(index, embedder, service.config.retrieval, store)
 
     for method, planner in (
         (METHODS[1], lambda: rules(case)),

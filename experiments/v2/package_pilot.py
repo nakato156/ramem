@@ -10,6 +10,8 @@ def package(destination):
     paths = [
         "src/ramem/**/*.py",
         "experiments/v2/*.py",
+        "experiments/v2/topic_stories.json",
+        "experiments/v2/reports/pilot-02/revised/audit.json",
         "experiments/v2/corpus/*",
         "experiments/v2/pilot2_corpus/*",
         "experiments/v2/pilot2_corpus_revised/*",
