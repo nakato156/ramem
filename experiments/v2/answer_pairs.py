@@ -36,8 +36,10 @@ def generate(rows, model_path, output):
     """
     model_path = Path(model_path).resolve(strict=True)
     keys = [(row["id"], row["method"]) for row in rows]
-    if len(keys) != len(set(keys)) or any(method not in {"V1", "V2"} for _, method in keys):
-        raise ValueError("Se requiere un identificador único por método V1 o V2.")
+    if len(keys) != len(set(keys)) or any(
+        method not in {"V1", "V2", "neutral", "ideal"} for _, method in keys
+    ):
+        raise ValueError("Se requiere un identificador único por método.")
 
     settings = {
         "rows": rows,

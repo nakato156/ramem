@@ -15,8 +15,9 @@ from pilot2_run import provenance, write
 from retrieval_pilot import before_query, instant, prepare_case, score
 from topic_retrieval import SOURCE, cases
 
+from ramem.conversation.models import RetrievedMemory
 from ramem.conversation.v2 import PlannedContextBuilder
-from ramem.memory.planner import FunctionPlanner
+from ramem.memory.planner import FunctionPlanner, Plan
 
 HERE = Path(__file__).resolve().parent
 CORPUS = HERE / "pilot2_corpus_revised"
@@ -40,7 +41,7 @@ def turn(case):
     return case["query"], today, [dict(role=m["role"], content=m["content"]) for m in local[-2:]]
 
 
-def compare(case, embedder, plan, out, ms, folder, answer=False):
+def compare(case, embedder, plan, out, ms, folder, answer=False, controls=False):
     history = before_query(case)
     service, active, current, messages, source, originals, _ = prepare_case(
         case, history, folder, embedder
@@ -55,7 +56,13 @@ def compare(case, embedder, plan, out, ms, folder, answer=False):
 
     two = PlannedContextBuilder(service.store, service.retriever, one.config, replay, case["zone"])
     rows = []
-    for name, builder in (("V1", one), ("V2", two)):
+    builders = [("V1", one), ("V2", two)]
+    if controls:
+        neutral = PlannedContextBuilder(
+            service.store, service.retriever, one.config, lambda *_: Plan(), case["zone"]
+        )
+        builders.append(("neutral", neutral))
+    for name, builder in builders:
         start = perf_counter()
         context = builder.build(active, case["query"])
         elapsed = (perf_counter() - start) * 1000
@@ -85,7 +92,7 @@ def compare(case, embedder, plan, out, ms, folder, answer=False):
             source,
             recent,
             elapsed + (ms if name == "V2" else 0),
-            two.route if name == "V2" else "v1",
+            builder.route if name != "V1" else "v1",
             originals,
         )
         assert set(row["visible"]) == {i for ids in cites.values() for i in ids}
@@ -96,6 +103,26 @@ def compare(case, embedder, plan, out, ms, folder, answer=False):
         if name == "V2":
             row.update(plan=plan.model_dump(mode="json") if plan else None, raw=out, planner_ms=ms)
         rows.append(row)
+    if controls and answer:
+        # The annotated source is only exposed in this diagnostic condition.
+        evidence = [m for k, m in messages.items() if source[k] in case["evidence"]]
+        memories = tuple(
+            RetrievedMemory(chunk=service.chunker.build_history_chunks([m])[0]) for m in evidence
+        )
+        ideal = one.build_from_memories(case["query"], memories).model_copy(
+            update={"recent_messages": reference, "recent_tokens": context.recent_tokens}
+        )
+        citations = {
+            m.evidence_id: [source[k] for k in m.chunk.message_ids] for m in ideal.memories
+        }
+        assert [i for ids in citations.values() for i in ids] == case["evidence"]
+        assert all(
+            m.chunk.text == service.chunker._render([msg])
+            for m, msg in zip(ideal.memories, evidence, strict=True)
+        )
+        rows.append(
+            dict(id=case["id"], method="ideal", prompt=service._prompt(ideal), citations=citations)
+        )
     return rows
 
 
