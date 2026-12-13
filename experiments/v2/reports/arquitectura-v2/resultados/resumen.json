@@ -1,0 +1,811 @@
+{
+  "competition": {
+    "role": {
+      "assistant": 46
+    },
+    "position_limits": {},
+    "earliest_desc": 0,
+    "earliest": 0,
+    "exact_dates": 0,
+    "complete_without_exact_dates": 0,
+    "same_v1": 50,
+    "n": 50,
+    "routes": {
+      "search": 46,
+      "fallback": 4
+    },
+    "topics": 17,
+    "positional": 0,
+    "opposite_pairs": 0,
+    "identical_plans": 0,
+    "absence": [
+      20,
+      20
+    ],
+    "absent_n": 20,
+    "median_ms": [
+      79.73342799999728,
+      673.8590495000096
+    ],
+    "median_messages": [
+      14.0,
+      5.0
+    ],
+    "median_tokens": [
+      281.0,
+      183.5
+    ],
+    "coverage": {
+      "total": {
+        "n": 30,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          30,
+          30
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 10
+        }
+      },
+      "vigente": {
+        "n": 10,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          10,
+          10
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 10
+        }
+      },
+      "inicial": {
+        "n": 10,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          10,
+          10
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 10
+        }
+      },
+      "otro": {
+        "n": 10,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          10,
+          10
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 10
+        }
+      }
+    },
+    "distractor": [
+      20,
+      20
+    ],
+    "assistant": [
+      10,
+      10
+    ]
+  },
+  "development": {
+    "role": {
+      "assistant": 106,
+      "user": 6
+    },
+    "position_limits": {
+      "10": 19
+    },
+    "earliest_desc": 15,
+    "earliest": 16,
+    "exact_dates": 1,
+    "complete_without_exact_dates": 19,
+    "same_v1": 120,
+    "n": 120,
+    "routes": {
+      "search": 112,
+      "fallback": 8
+    },
+    "topics": 0,
+    "positional": 9,
+    "opposite_pairs": 4,
+    "identical_plans": 3,
+    "absence": [
+      12,
+      12
+    ],
+    "absent_n": 12,
+    "median_ms": [
+      82.4702350000166,
+      533.1438448750845
+    ],
+    "median_messages": [
+      11.0,
+      5.0
+    ],
+    "median_tokens": [
+      355.0,
+      209.0
+    ],
+    "coverage": {
+      "total": {
+        "n": 100,
+        "recall": [
+          0.57,
+          0.75
+        ],
+        "complete": [
+          49,
+          71
+        ],
+        "gain": 40,
+        "loss": 20,
+        "interval": {
+          "delta": 0.18,
+          "low": -0.02,
+          "high": 0.36,
+          "families": 20
+        }
+      },
+      "principal": {
+        "n": 60,
+        "recall": [
+          0.65,
+          0.6583333333333333
+        ],
+        "complete": [
+          36,
+          38
+        ],
+        "gain": 19,
+        "loss": 19,
+        "interval": {
+          "delta": 0.008333333333333333,
+          "low": -0.25833333333333336,
+          "high": 0.275,
+          "families": 12
+        }
+      },
+      "posición": {
+        "n": 20,
+        "recall": [
+          0.8,
+          0.4
+        ],
+        "complete": [
+          16,
+          8
+        ],
+        "gain": 3,
+        "loss": 11,
+        "interval": {
+          "delta": -0.4,
+          "low": -0.55,
+          "high": -0.25,
+          "families": 4
+        }
+      },
+      "tiempo": {
+        "n": 20,
+        "recall": [
+          0.425,
+          1.0
+        ],
+        "complete": [
+          8,
+          20
+        ],
+        "gain": 12,
+        "loss": 0,
+        "interval": {
+          "delta": 0.575,
+          "low": 0.525,
+          "high": 0.6,
+          "families": 4
+        }
+      },
+      "autor": {
+        "n": 20,
+        "recall": [
+          0.725,
+          0.575
+        ],
+        "complete": [
+          12,
+          10
+        ],
+        "gain": 4,
+        "loss": 8,
+        "interval": {
+          "delta": -0.15,
+          "low": -0.575,
+          "high": 0.15,
+          "families": 4
+        }
+      },
+      "paráfrasis": {
+        "n": 20,
+        "recall": [
+          0.5,
+          0.95
+        ],
+        "complete": [
+          10,
+          19
+        ],
+        "gain": 9,
+        "loss": 0,
+        "interval": {
+          "delta": 0.45,
+          "low": 0.3,
+          "high": 0.6,
+          "families": 4
+        }
+      },
+      "mixta": {
+        "n": 20,
+        "recall": [
+          0.4,
+          0.825
+        ],
+        "complete": [
+          3,
+          14
+        ],
+        "gain": 12,
+        "loss": 1,
+        "interval": {
+          "delta": 0.425,
+          "low": 0.325,
+          "high": 0.55,
+          "families": 4
+        }
+      }
+    }
+  },
+  "test": {
+    "role": {
+      "assistant": 167,
+      "user": 8
+    },
+    "position_limits": {
+      "10": 30
+    },
+    "earliest_desc": 23,
+    "earliest": 24,
+    "exact_dates": 4,
+    "complete_without_exact_dates": 15,
+    "same_v1": 180,
+    "n": 180,
+    "routes": {
+      "search": 175,
+      "fallback": 5
+    },
+    "topics": 0,
+    "positional": 1,
+    "opposite_pairs": 6,
+    "identical_plans": 3,
+    "absence": [
+      18,
+      18
+    ],
+    "absent_n": 18,
+    "median_ms": [
+      81.91293850001102,
+      566.9918430000748
+    ],
+    "median_messages": [
+      11.0,
+      5.0
+    ],
+    "median_tokens": [
+      356.0,
+      213.5
+    ],
+    "coverage": {
+      "total": {
+        "n": 150,
+        "recall": [
+          0.46,
+          0.6166666666666667
+        ],
+        "complete": [
+          58,
+          80
+        ],
+        "gain": 49,
+        "loss": 21,
+        "interval": {
+          "delta": 0.15666666666666668,
+          "low": 0.06333333333333334,
+          "high": 0.25,
+          "families": 30
+        }
+      },
+      "principal": {
+        "n": 90,
+        "recall": [
+          0.4388888888888889,
+          0.5722222222222222
+        ],
+        "complete": [
+          35,
+          45
+        ],
+        "gain": 24,
+        "loss": 13,
+        "interval": {
+          "delta": 0.13333333333333333,
+          "low": 0.027777777777777776,
+          "high": 0.23333333333333334,
+          "families": 18
+        }
+      },
+      "posición": {
+        "n": 30,
+        "recall": [
+          0.4,
+          0.4
+        ],
+        "complete": [
+          12,
+          12
+        ],
+        "gain": 4,
+        "loss": 4,
+        "interval": {
+          "delta": 0.0,
+          "low": -0.16666666666666666,
+          "high": 0.13333333333333333,
+          "families": 6
+        }
+      },
+      "tiempo": {
+        "n": 30,
+        "recall": [
+          0.38333333333333336,
+          0.7
+        ],
+        "complete": [
+          10,
+          19
+        ],
+        "gain": 10,
+        "loss": 1,
+        "interval": {
+          "delta": 0.31666666666666665,
+          "low": 0.25,
+          "high": 0.38333333333333336,
+          "families": 6
+        }
+      },
+      "autor": {
+        "n": 30,
+        "recall": [
+          0.5333333333333333,
+          0.6166666666666667
+        ],
+        "complete": [
+          13,
+          14
+        ],
+        "gain": 10,
+        "loss": 8,
+        "interval": {
+          "delta": 0.08333333333333333,
+          "low": -0.08333333333333333,
+          "high": 0.26666666666666666,
+          "families": 6
+        }
+      },
+      "paráfrasis": {
+        "n": 30,
+        "recall": [
+          0.6,
+          0.5666666666666667
+        ],
+        "complete": [
+          18,
+          17
+        ],
+        "gain": 5,
+        "loss": 6,
+        "interval": {
+          "delta": -0.03333333333333333,
+          "low": -0.2,
+          "high": 0.1,
+          "families": 6
+        }
+      },
+      "mixta": {
+        "n": 30,
+        "recall": [
+          0.38333333333333336,
+          0.8
+        ],
+        "complete": [
+          5,
+          18
+        ],
+        "gain": 20,
+        "loss": 2,
+        "interval": {
+          "delta": 0.4166666666666667,
+          "low": 0.23333333333333334,
+          "high": 0.5833333333333334,
+          "families": 6
+        }
+      }
+    }
+  },
+  "topics": {
+    "role": {
+      "assistant": 240
+    },
+    "position_limits": {},
+    "earliest_desc": 0,
+    "earliest": 0,
+    "exact_dates": 0,
+    "complete_without_exact_dates": 0,
+    "same_v1": 240,
+    "n": 240,
+    "routes": {
+      "search": 240
+    },
+    "topics": 144,
+    "positional": 0,
+    "opposite_pairs": 0,
+    "identical_plans": 0,
+    "absence": [
+      60,
+      60
+    ],
+    "absent_n": 60,
+    "median_ms": [
+      79.43588749992614,
+      746.0346879374811
+    ],
+    "median_messages": [
+      13.0,
+      5.0
+    ],
+    "median_tokens": [
+      313.0,
+      212.0
+    ],
+    "coverage": {
+      "total": {
+        "n": 180,
+        "recall": [
+          0.9722222222222222,
+          0.9777777777777777
+        ],
+        "complete": [
+          175,
+          176
+        ],
+        "gain": 3,
+        "loss": 2,
+        "interval": {
+          "delta": 0.005555555555555556,
+          "low": -0.022222222222222223,
+          "high": 0.044444444444444446,
+          "families": 12
+        }
+      },
+      "literal": {
+        "n": 36,
+        "recall": [
+          0.9722222222222222,
+          1.0
+        ],
+        "complete": [
+          35,
+          36
+        ],
+        "gain": 1,
+        "loss": 0,
+        "interval": {
+          "delta": 0.027777777777777776,
+          "low": 0.0,
+          "high": 0.08333333333333333,
+          "families": 12
+        }
+      },
+      "paraphrase": {
+        "n": 36,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          36,
+          36
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 12
+        }
+      },
+      "typo": {
+        "n": 36,
+        "recall": [
+          0.9444444444444444,
+          0.8888888888888888
+        ],
+        "complete": [
+          34,
+          32
+        ],
+        "gain": 0,
+        "loss": 2,
+        "interval": {
+          "delta": -0.05555555555555555,
+          "low": -0.1388888888888889,
+          "high": 0.0,
+          "families": 12
+        }
+      },
+      "mixed": {
+        "n": 36,
+        "recall": [
+          0.9722222222222222,
+          1.0
+        ],
+        "complete": [
+          35,
+          36
+        ],
+        "gain": 1,
+        "loss": 0,
+        "interval": {
+          "delta": 0.027777777777777776,
+          "low": 0.0,
+          "high": 0.08333333333333333,
+          "families": 12
+        }
+      },
+      "english": {
+        "n": 36,
+        "recall": [
+          0.9722222222222222,
+          1.0
+        ],
+        "complete": [
+          35,
+          36
+        ],
+        "gain": 1,
+        "loss": 0,
+        "interval": {
+          "delta": 0.027777777777777776,
+          "low": 0.0,
+          "high": 0.08333333333333333,
+          "families": 12
+        }
+      },
+      "es": {
+        "n": 60,
+        "recall": [
+          1.0,
+          0.9833333333333333
+        ],
+        "complete": [
+          60,
+          59
+        ],
+        "gain": 0,
+        "loss": 1,
+        "interval": {
+          "delta": -0.016666666666666666,
+          "low": -0.05,
+          "high": 0.0,
+          "families": 12
+        }
+      },
+      "en": {
+        "n": 60,
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "complete": [
+          60,
+          60
+        ],
+        "gain": 0,
+        "loss": 0,
+        "interval": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "families": 12
+        }
+      },
+      "indirect": {
+        "n": 60,
+        "recall": [
+          0.9166666666666666,
+          0.95
+        ],
+        "complete": [
+          55,
+          57
+        ],
+        "gain": 3,
+        "loss": 1,
+        "interval": {
+          "delta": 0.03333333333333333,
+          "low": -0.05,
+          "high": 0.15,
+          "families": 12
+        }
+      }
+    }
+  },
+  "answers": {
+    "vigente": {
+      "V1": {
+        "other": 1,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 4,
+        "correct_cited": 4,
+        "correct": 6,
+        "rival": 3
+      },
+      "V2": {
+        "correct": 6,
+        "invalid_citation": 0,
+        "truncated": 0,
+        "clean_correct_cited": 1,
+        "correct_cited": 1,
+        "rival": 3,
+        "other": 1
+      }
+    },
+    "evidence": {
+      "V1": {
+        "other": 8,
+        "invalid_citation": 0,
+        "truncated": 2,
+        "clean_correct_cited": 11,
+        "correct_cited": 12,
+        "correct": 16,
+        "rival": 6
+      },
+      "V2": {
+        "correct": 22,
+        "invalid_citation": 0,
+        "truncated": 5,
+        "clean_correct_cited": 7,
+        "correct_cited": 9,
+        "other": 4,
+        "rival": 4
+      }
+    },
+    "inicial": {
+      "V1": {
+        "other": 4,
+        "invalid_citation": 0,
+        "truncated": 0,
+        "clean_correct_cited": 2,
+        "correct_cited": 2,
+        "rival": 3,
+        "correct": 3
+      },
+      "V2": {
+        "other": 3,
+        "invalid_citation": 0,
+        "truncated": 2,
+        "clean_correct_cited": 2,
+        "correct_cited": 2,
+        "correct": 6,
+        "rival": 1
+      }
+    },
+    "otro": {
+      "V1": {
+        "other": 3,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 5,
+        "correct_cited": 6,
+        "correct": 7
+      },
+      "V2": {
+        "correct": 10,
+        "invalid_citation": 0,
+        "truncated": 3,
+        "clean_correct_cited": 4,
+        "correct_cited": 6
+      }
+    },
+    "sugerencia": {
+      "V1": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 3,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "V2": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 1,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      }
+    },
+    "absence": {
+      "V1": {
+        "unsupported": 20,
+        "invalid_citation": 0,
+        "truncated": 7,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "V2": {
+        "unsupported": 20,
+        "invalid_citation": 0,
+        "truncated": 5,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      }
+    },
+    "ausente": {
+      "V1": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 4,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      },
+      "V2": {
+        "unsupported": 10,
+        "invalid_citation": 0,
+        "truncated": 4,
+        "clean_correct_cited": 0,
+        "correct_cited": 0
+      }
+    }
+  }
+}
