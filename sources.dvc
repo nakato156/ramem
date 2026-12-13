@@ -1,0 +1,11 @@
+outs:
+- md5: 0334673c396d8511a4837488d878801c.dir
+  size: 15032804
+  nfiles: 1
+  hash: md5
+  path: data/raw/squad-es-parquet
+- md5: 5d6f66a04df5e1ad8747a159fd281133.dir
+  size: 413932
+  nfiles: 5
+  hash: md5
+  path: data/interim/external-eval-smoke

@@ -1,6 +1,0 @@
-outs:
-- md5: 0334673c396d8511a4837488d878801c.dir
-  size: 15032804
-  nfiles: 1
-  hash: md5
-  path: squad-es-parquet

@@ -1,0 +1,14 @@
+batch: 20
+models:
+  generator:
+    repo: Percep3/ramem-gemma-1b
+    revision: 0d3d176072ee5be24e9b53827033145d02a8549f
+    sha256: 03a514d1dda8ddff236b6f4056cf89184e553a691ae01a0946c1aea08ca21e23
+  qwen:
+    repo: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    sha256: dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+  liquid:
+    repo: LiquidAI/LFM2.5-1.2B-Instruct
+    revision: b9d816ab510f9a28dca37cb182e9da8b0226e13c
+    sha256: 1ba63d9adb03ae43581db0e136e4416febe0441aff7296397bd455fb6017f73a

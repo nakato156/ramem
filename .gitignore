@@ -30,7 +30,3 @@ reports/model_cards/*
 
 # Isolated data dir for the SOC demo (docs/demo.md)
 .demo-data/
-
-!data/raw/*.dvc
-!data/interim/*.dvc
-!artifacts/*.dvc
