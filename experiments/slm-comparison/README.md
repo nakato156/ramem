@@ -19,6 +19,21 @@ Liquid evita mejor las preguntas sin dato alguno. Su ventaja se reduce cuando el
 
 Sin planificador, el comparador léxico encontró 20, 21 y 19 valores y 8, 0 y 0 aciertos citados respectivamente. En 24 de 50 preguntas ambos métodos entregaron la misma lista de mensajes. Las consultas son emparejadas y las historias escasas. Las pequeñas diferencias de valor no bastan para atribuir una ventaja al planificador.
 
+## Gemma base como control sin ajuste
+
+El Gemma de RaMem ya tiene un ajuste extractivo publicado. Qwen y Liquid no tienen ninguno. Para comparar en igualdad se añadió `google/gemma-3-1b-it`, el modelo del que parte el Gemma de RaMem, sin ajuste. Usa las mismas 836 entradas y la misma configuración.
+
+| Generador | Ajuste previo | Valor de 30 | Versión rival de 20 ↓ | Abstención de 20 | Sin respaldo de 20 ↓ |
+|---|---|---:|---:|---:|---:|
+| Gemma base | No | 6 | 0 | 9 | 11 |
+| Qwen2.5 1.5B Instruct | No | 17 | 2 | 8 | 12 |
+| Liquid LFM2.5 1.2B Instruct | No | 19 | 0 | 11 | 9 |
+| Gemma de RaMem | Sí | 22 | 4 | 0 | 20 |
+
+Entre los modelos sin ajuste, Qwen y Liquid parten por delante de Gemma base. El ajuste extractivo subió los valores de Gemma de 6 a 22 y eliminó la abstención, de 9 a 0. Gemma base suele copiar fragmentos de la memoria en lugar de responder. En las 590 consultas de V2 copia el encabezado de sesión en 417 y deja 215 sin terminar. En el formato estructurado envuelve las 50 salidas en un bloque de código y ninguna cumple el esquema. Al retirar ese bloque, 16 traen los tres campos del contrato, sin validar sus citas.
+
+La cifra de Gemma base depende mucho del criterio. Se contó como correcta una copia solo si se detiene en el recuerdo pedido. Si bastara con que el dato aparezca en lo copiado serían 13. El comparador léxico cuenta 2. De sus 11 respuestas sin respaldo, tres inventan un dato y ocho son copias que no reconocen la ausencia. Esta lectura la hizo un agente distinto del que leyó los otros tres modelos, con la misma definición de etiquetas. No se ejecutó Gemma base cuantizado. Sus pesos se descargaron de una copia abierta con la misma huella SHA-256 que la revisión fijada.
+
 ## Separar formato, atribución y decisión
 
 | Salida estructurada | Esquema de 50 | Citas literales válidas de 50 | Valor con fuentes exactas de 30 | Abstenciones válidas de 20 | Aciertos con fuentes en contexto fijo de 24 |

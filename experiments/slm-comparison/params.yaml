@@ -4,6 +4,10 @@ models:
     repo: Percep3/ramem-gemma-1b
     revision: 0d3d176072ee5be24e9b53827033145d02a8549f
     sha256: 03a514d1dda8ddff236b6f4056cf89184e553a691ae01a0946c1aea08ca21e23
+  gemma_base:
+    repo: google/gemma-3-1b-it
+    revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
+    sha256: 3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6
   qwen:
     repo: Qwen/Qwen2.5-1.5B-Instruct
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306

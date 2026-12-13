@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v2"))
 from answer_pairs import CITATION_PATTERN
 from evidence_contract import Decision
 
-MODELS = ("generator", "qwen", "liquid")
+MODELS = ("generator", "gemma_base", "qwen", "liquid")
 STRUCTURED = {"competition", "contract"}
 ACTIONS = {"evidence": "answer", "absence": "insufficient", "clarify": "clarify"}
 POSITIVE_CATEGORIES = ("vigente", "inicial", "otro")
