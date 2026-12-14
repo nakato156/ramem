@@ -1,0 +1,69 @@
+# batch es el lote de generación, igual que en la comparación base.
+# vram_cap_gib limita la memoria de la tarjeta durante el entrenamiento.
+seed: 42
+batch: 20
+data:
+  train.jsonl: 40652bc9e80ed2959f44d8917a09f577be6853781a1749cc7a2c0b7f14cd7233
+  development.jsonl: ad14949017612b038c71d5116dc641f7b436fb994b01396143636b378259ef4e
+training:
+  max_length: 1024
+  vram_cap_gib: 3.5
+  batch: 1
+  accumulation: 16
+  epochs: 2
+  learning_rate: 0.0002
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  rank: 16
+  alpha: 16
+models:
+  gemma:
+    repo: google/gemma-3-1b-it
+    revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
+    sha256: 3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6
+    target_modules: &id001
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    files:
+      special_tokens_map.json: 2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397
+      tokenizer_config.json: bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1
+      added_tokens.json: 50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946
+      generation_config.json: fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3
+      config.json: 19cb5d28c97778271ba2b3c3df47bf76bdd6706724777a2318b3522230afe91e
+      tokenizer.json: 4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795
+  qwen:
+    repo: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    sha256: dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+    target_modules: *id001
+    files:
+      tokenizer_config.json: 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+      tokenizer.json: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+      vocab.json: ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+      generation_config.json: e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
+      config.json: 98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670
+  liquid:
+    repo: LiquidAI/LFM2.5-1.2B-Instruct
+    revision: b9d816ab510f9a28dca37cb182e9da8b0226e13c
+    sha256: 1ba63d9adb03ae43581db0e136e4416febe0441aff7296397bd455fb6017f73a
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - out_proj
+    - in_proj
+    - w1
+    - w2
+    - w3
+    files:
+      tokenizer_config.json: 2a52ec012d3df831ba434b081bef3726a6ee22501f062ad8353c557a0cfa0d01
+      tokenizer.json: df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd
+      generation_config.json: 5ffd97da1dec4308543894569662d96e923ed01f7a9d8c7ff5aea7f800738cbd
+      config.json: 15d6157fb6df3f8272e2fe90e18f57727ccf02a125c94469198b0f3281510185
+      special_tokens_map.json: 742aefe2b7dec496e8caffdba03a75d0c1a9925d53bd3f3e0d388c96b591b6f4
+      chat_template.jinja: ba551d58630afa3190b1be3602e28301f3d2e9bbac978dfc49d6d825171648b6

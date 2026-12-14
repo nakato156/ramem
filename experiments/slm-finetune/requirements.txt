@@ -1,0 +1,12 @@
+# Versiones que resolvió Colab (Python 3.13, CUDA 13.0) el 13-12-2026.
+torch==2.14.1
+transformers==4.57.6
+unsloth==2026.12.8
+unsloth_zoo==2026.12.6
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+datasets==4.8.5
+trl==1.19.0
+xformers==0.0.36
+pyyaml
