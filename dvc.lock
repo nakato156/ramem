@@ -6,8 +6,8 @@ stages:
     deps:
     - path: data/datasets_manifest.yaml
       hash: md5
-      md5: 908717c6c7789b54ce8b26084ef28d20
-      size: 6858
+      md5: 695a767f498b6ed5455a4e7565782ed7
+      size: 7332
     - path: data/interim/external-eval-smoke
       hash: md5
       md5: 5d6f66a04df5e1ad8747a159fd281133.dir
@@ -15,9 +15,9 @@ stages:
       nfiles: 5
     - path: data/raw/squad-es-parquet
       hash: md5
-      md5: 0334673c396d8511a4837488d878801c.dir
-      size: 15032804
-      nfiles: 1
+      md5: d2ba9818dcf9a35f377c430a3883ee46.dir
+      size: 32109365
+      nfiles: 2
     - path: experiments/slm-comparison/prepare.py
       hash: md5
       md5: c9a8744f4d3236c6d1d8556bee102d69
@@ -157,3 +157,38 @@ stages:
       hash: md5
       md5: 9a8ddcabbff9ce165592b92156762f55
       size: 2370160
+  corpus:
+    cmd: python experiments/slm-finetune/corpus.py
+    deps:
+    - path: data/processed/contexts.jsonl
+      hash: md5
+      md5: 9a8ddcabbff9ce165592b92156762f55
+      size: 2370160
+    - path: data/processed/slm-v1
+      hash: md5
+      md5: a5a1c03fd876404aa006fae6f3f6d30e.dir
+      size: 19825772
+      nfiles: 6
+    - path: data/raw/squad-es-parquet
+      hash: md5
+      md5: d2ba9818dcf9a35f377c430a3883ee46.dir
+      size: 32109365
+      nfiles: 2
+    - path: experiments/slm-comparison/prepare.py
+      hash: md5
+      md5: c9a8744f4d3236c6d1d8556bee102d69
+      size: 42164
+    - path: experiments/slm-finetune/corpus.py
+      hash: md5
+      md5: fc5d37ad4acb5165a20da9763ad3e14f
+      size: 4619
+    - path: experiments/slm-finetune/params.yaml
+      hash: md5
+      md5: 3fe5a0956d16e32c93de4ef9a17318ea
+      size: 3084
+    outs:
+    - path: data/processed/slm-v2
+      hash: md5
+      md5: 7801e27ff6f5cce4b4743232e1362b2e.dir
+      size: 8941340
+      nfiles: 3

@@ -42,3 +42,14 @@ stages:
       - src/ramem/memory/chunking.py
     outs:
       - data/processed/contexts.jsonl
+  corpus:
+    cmd: python experiments/slm-finetune/corpus.py
+    deps:
+      - experiments/slm-finetune/corpus.py
+      - experiments/slm-finetune/params.yaml
+      - experiments/slm-comparison/prepare.py
+      - data/raw/squad-es-parquet
+      - data/processed/slm-v1
+      - data/processed/contexts.jsonl
+    outs:
+      - data/processed/slm-v2
