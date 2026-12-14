@@ -11,7 +11,7 @@ import os
 import shutil
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from importlib.metadata import version
 from pathlib import Path
 from time import monotonic
@@ -51,8 +51,8 @@ def fetch(name, out, smoke):
             raise ValueError(f"{file} no coincide con la huella fijada")
 
 
-def examples(tokenizer, split, limit):
-    """Mismo formato que inspeccionó la comparación base. Solo se supervisa la respuesta."""
+def supervised(split):
+    """Mismo formato que inspeccionó la comparación base: sin fechas ni contexto reciente."""
     from run import tasks
 
     for line in (DATA / f"{split}.jsonl").read_text().splitlines():
@@ -66,7 +66,12 @@ def examples(tokenizer, split, limit):
             prompt=None,
             messages=[dict(m, at="") for m in row["messages"]],
         )
-        prompt = next(tasks([fake], False))[1]["prompt"]
+        yield row, next(tasks([fake], False))[1]["prompt"]
+
+
+def examples(tokenizer, split, limit):
+    """Solo se supervisa la respuesta, incluido el token con que la plantilla cierra el turno."""
+    for row, prompt in supervised(split):
         target = json.dumps(row["target"], ensure_ascii=False, separators=(",", ":"))
         prefix = tokenizer.apply_chat_template(prompt, add_generation_prompt=True)
         whole = tokenizer.apply_chat_template([*prompt, dict(role="assistant", content=target)])
@@ -207,7 +212,37 @@ def bench(name, out, smoke):
     baseline.main()
 
 
-STAGES = dict(fetch=fetch, train=train, merge=merge, bench=bench)
+def dev(name, out, smoke):
+    """Las 300 filas de desarrollo, con el formato del entrenamiento."""
+    import answer_pairs
+
+    tuned = f"{name}_ft"
+    items = list(supervised("development"))[: 4 if smoke else None]
+    jobs = [dict(id=r["id"], method="plain", prompt=p, citations={}) for r, p in items]
+    answer_pairs.BATCH_SIZE = SETTINGS["batch"]
+    raw = answer_pairs.generate(jobs, WEIGHTS / tuned, out / tuned / "dev")
+    counts = defaultdict(Counter)
+    for (row, _), line in zip(items, raw.read_text().splitlines(), strict=True):
+        group = counts[row["category"]]
+        group["n"] += 1
+        try:
+            got = json.loads(json.loads(line)["raw_answer"])
+        except ValueError:
+            continue
+        group["json"] += 1
+        group["action"] += isinstance(got, dict) and got.get("action") == row["target"]["action"]
+        group["exact"] += got == row["target"]
+    record = dict(
+        sha256=sha(WEIGHTS / tuned / "model.safetensors"),
+        answers_sha256=sha(raw),
+        commit=os.environ.get("RAMEM_COMMIT"),
+        counts=counts,
+    )
+    (out / f"{tuned}.dev.json").write_text(json.dumps(record, indent=2))
+    print(tuned, "dev", {k: dict(v) for k, v in counts.items()}, flush=True)
+
+
+STAGES = dict(fetch=fetch, train=train, merge=merge, bench=bench, dev=dev)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
