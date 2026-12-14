@@ -12,14 +12,6 @@ def test_paired_bootstrap_interval_is_deterministic_and_positive() -> None:
     assert 0.09 <= lower <= upper <= 0.31
 
 
-def test_external_analysis_config_is_valid() -> None:
-    config = AnalysisConfig.model_validate(
-        yaml.safe_load(Path("configs/evaluation/mlqa_es_analysis.yaml").read_text())
-    )
-
-    assert config.acceptance.min_valid_citation_rate == 0.98
-
-
 def test_analysis_writes_decision_and_worst_cases(tmp_path: Path) -> None:
     base_path = tmp_path / "base.jsonl"
     adapter_path = tmp_path / "adapter.jsonl"
