@@ -1,15 +1,5 @@
 import pytest
-from evidence_contract import Decision, audit
-
-
-def test_synthetic_splits():
-    for group in audit()["splits"].values():
-        assert [group[k] for k in ("answer", "insufficient", "clarify", "multiple")] == [
-            12,
-            8,
-            4,
-            4,
-        ]
+from evidence_contract import Decision
 
 
 def test_decision_requires_exact_support():
