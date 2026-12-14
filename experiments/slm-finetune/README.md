@@ -2,7 +2,7 @@
 
 Este experimento continúa la [comparación base](../slm-comparison/README.md). Allí se midieron tres modelos de lenguaje pequeños sin entrenar para RaMem. Aquí se entrena cada uno con el mismo conjunto de datos y se repiten las mismas 836 generaciones.
 
-**Decisión.** El ajuste fino enseña el formato y la cita, pero no la abstención. Ningún modelo cumple todavía los cuatro criterios de aceptación. Los tres pasan los tres criterios de respuesta y fallan el de abstención. **El siguiente paso es corregir los datos de entrenamiento, no entrenar más.** Una segunda ronda añadió preguntas sin respuesta de SQuAD-es v2 y probó el modelo Needle; sus resultados están en [su sección](#segunda-ronda-preguntas-sin-respuesta-de-squad-es-v2-y-el-modelo-needle).
+**Decisión.** El ajuste fino enseña el formato y la cita, pero no la abstención. Ningún modelo cumple todavía los cuatro criterios de aceptación. Los tres pasan los tres criterios de respuesta y fallan el de abstención. **El siguiente paso es corregir los datos de entrenamiento y la evaluación, no entrenar más**; la [auditoría de los datos](#auditoría-de-los-datos-de-entrenamiento) explica por qué. Una segunda ronda añadió preguntas sin respuesta de SQuAD-es v2 y probó el modelo Needle; sus resultados están en [su sección](#segunda-ronda-preguntas-sin-respuesta-de-squad-es-v2-y-el-modelo-needle).
 
 ## Qué se entrenó
 
@@ -24,7 +24,7 @@ El guion fija un tope duro de 3,5 GiB de memoria de la tarjeta gráfica durante 
 | Qwen2.5 1.5B | 1,75 | 1,68 |
 | Liquid LFM2.5 1.2B | 1,64 | 1,58 |
 
-**Los tres caben con margen.** Los entrenamientos completos corrieron con el mismo tope y alcanzaron como máximo 2,04 GiB. El tope también cubre la pasada de evaluación sobre las 300 filas de desarrollo con pesos de 4 bits. **No se ejecutó nada en la GTX 1650 física.** Las 836 generaciones de la evaluación usan pesos de 32 bits, igual que la comparación base, y ocupan entre 6,3 y 9,0 GiB. La inferencia cuantizada de los modelos ajustados en la tarjeta local sigue sin medir.
+**Los tres quedan bajo el tope en esta medición.** El tope controla la memoria que reserva PyTorch, no el consumo total del proceso ni el del controlador o el escritorio, así que es un indicio favorable y no una garantía para una tarjeta de 4 GB. Los entrenamientos completos corrieron con el mismo tope y alcanzaron como máximo 2,04 GiB. El tope también cubre la pasada de evaluación sobre las 300 filas de desarrollo con pesos de 4 bits. **No se ejecutó nada en la GTX 1650 física.** Las 836 generaciones de la evaluación usan pesos de 32 bits, igual que la comparación base, y ocupan entre 6,3 y 9,0 GiB. La inferencia cuantizada de los modelos ajustados en la tarjeta local sigue sin medir.
 
 ## Entrenamiento
 
@@ -41,7 +41,7 @@ Qwen se entrenó dos veces con la misma receta en tarjetas distintas. La repetic
 
 Formato estructurado del contrato. Hay 30 preguntas con respuesta en la memoria y 20 sin ella. Los criterios de aceptación son los de la comparación base.
 
-| Modelo | JSON válido de 50 | Valor correcto de 30 | Valor correcto con cita exacta de 30 | Versión rival o mezcla ↓ | Abstención correcta de 20 |
+| Modelo | JSON válido de 50 | Valor correcto de 30 | Valor correcto con cita exacta de 30 | Versión rival o mezcla ↓ | Acción de abstención correcta de 20 |
 |---|---:|---:|---:|---:|---:|
 | Criterio | | 20 o más | más de 12 | 4 o menos | 16 o más |
 | Gemma 3 1B base | 0 | 0 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ Una segunda lectura automatizada de las 150 respuestas, hecha por un agente de i
 
 Las 48 preguntas del conjunto de contrato: 24 con evidencia, 16 con el dato ausente y 8 ambiguas.
 
-| Modelo | JSON válido de 48 | Citas literales válidas de 48 | Valor y fuentes exactos de 24 | Abstención correcta de 16 | Aclaración correcta de 8 |
+| Modelo | JSON válido de 48 | Citas literales válidas de 48 | Valor y fuentes exactos de 24 | Acción de abstención correcta de 16 | Aclaración correcta de 8 |
 |---|---:|---:|---:|---:|---:|
 | Gemma 3 1B base | 0 | 0 | 0 | 0 | 0 |
 | Gemma 3 1B ajustado | 48 | 40 | 10 | 0 | 0 |
@@ -131,7 +131,7 @@ La revisión anterior encontró que la mitad del corpus (3.000 filas de SQuAD-es
 
 Todos los entrenamientos de esta tabla corrieron en la RTX 4060 Ti con `bfloat16`, así que cada pareja de filas difiere solo en el corpus.
 
-| Modelo | Corpus | JSON válido de 50 | Valor correcto de 30 | Correcto con cita exacta de 30 | Versión rival ↓ | Abstención correcta de 20 |
+| Modelo | Corpus | JSON válido de 50 | Valor correcto de 30 | Correcto con cita exacta de 30 | Versión rival ↓ | Acción de abstención correcta de 20 |
 |---|---|---:|---:|---:|---:|---:|
 | Criterio | | | 20 o más | más de 12 | 4 o menos | 16 o más |
 | Gemma 3 1B | anterior | 50 | 21 | 18 | 4 | 0 |
@@ -144,10 +144,28 @@ Todos los entrenamientos de esta tabla corrieron en la RTX 4060 Ti con `bfloat16
 | Needle 3 | anterior | 32 | 0 | 0 | 1 | 1 |
 
 - **La abstención sube poco.** Liquid pasa de 1 a 4 y Qwen de 4 a 8. Gemma sigue en 0. El Qwen de la primera ronda entrenado en la T4 ya había dado 10, así que la subida de Qwen cabe dentro de la variación entre ejecuciones.
-- **Las respuestas correctas suben en los tres** (Gemma de 21 a 28) y las versiones rivales bajan. No se puede atribuir a las filas nuevas sin repetir con otras semillas.
+- **Las respuestas correctas suben en las tres parejas** (Gemma de 21 a 28) y las versiones rivales bajan. Esto describe estas ejecuciones, no una mejora repetible. Con dos épocas, pasar de 6.000 a 7.500 filas sube las actualizaciones de 750 a 938 y cambia el calendario de la tasa de aprendizaje, así que el efecto no se puede atribuir a las filas nuevas.
 - **Casi no hay abstenciones de más.** Liquid y Qwen se abstienen por error en 1 de las 30 preguntas que sí tienen respuesta.
 
 Una segunda lectura automatizada de las 150 respuestas nuevas de Gemma, Liquid y Qwen, hecha por un agente de inteligencia artificial sin ver las etiquetas del comparador, coincidió con el comparador léxico en 150 de 150.
+
+#### Qué mide la columna de abstención
+
+La columna cuenta las respuestas con JSON válido, acción `insufficient` y evidencia vacía. El evaluador de la comparación base calcula además una medida más estricta, que exige que el texto de la respuesta coincida con una lista de frases prudentes escrita para el formato de servicio. Las dos medidas no coinciden:
+
+| Modelo | Corpus | Acción correcta de 20 | Texto aceptado por el detector de 20 | Texto que sí expresa abstención, leído caso por caso |
+|---|---|---:|---:|---:|
+| Gemma 3 1B | anterior y nuevo | 0 | 0 | 0 |
+| Liquid LFM2.5 1.2B | anterior | 1 | 0 | 1 |
+| Liquid LFM2.5 1.2B | con SQuAD-es v2 | 4 | 0 | 4 |
+| Qwen2.5 1.5B | anterior, T4 | 10 | 0 | 10 |
+| Qwen2.5 1.5B | anterior, RTX 4060 Ti | 4 | 0 | 4 |
+| Qwen2.5 1.5B | con SQuAD-es v2 | 8 | 0 | 8 |
+
+- **El detector de texto da cero porque no conoce las frases del entrenamiento**, no porque los modelos respondan otra cosa. Rechaza "No consta un dato aprobado en esa ficha", "No tengo ese dato" y "No consta esa información en los mensajes". En el contrato pasa lo mismo: 5, 10 y 10 por acción frente a 2, 2 y 0 por texto.
+- La lectura caso por caso la hizo un agente de inteligencia artificial sobre las 27 respuestas con acción `insufficient`, no una persona. Las 27 son abstenciones.
+- **Las abstenciones repiten plantillas del entrenamiento.** La mayoría dice "No consta un dato aprobado en esa ficha", aunque las conversaciones de evaluación no hablan de ninguna ficha. El modelo copia la frase sintética en lugar de redactar una propia.
+- En las 8 preguntas ambiguas del contrato ningún modelo de esta ronda pide aclaración. Liquid y Qwen con el corpus nuevo responden `insufficient` en 2 y 4 de ellas, que es prudente pero no es la acción esperada.
 
 Las 20 preguntas sin respuesta son de dos tipos, y el corpus nuevo solo mueve uno:
 
@@ -160,11 +178,11 @@ Las 20 preguntas sin respuesta son de dos tipos, y el corpus nuevo solo mueve un
 | Qwen2.5 1.5B | anterior | 3 | 1 |
 | Qwen2.5 1.5B | con SQuAD-es v2 | 5 | 3 |
 
-En el caso de la sugerencia, el asistente propone algo ("te recomiendo el monitor Vela") y el usuario nunca lo acepta. La pregunta pide lo que el usuario decidió. Los modelos citan la sugerencia como si fuera una decisión. Ni el corpus anterior ni SQuAD tienen filas de este tipo.
+En el caso de la sugerencia, el asistente propone algo ("te recomiendo el monitor Vela") y el usuario nunca lo acepta. La pregunta pide lo que el usuario decidió. Los modelos citan la sugerencia como si fuera una decisión. **El corpus anterior sí cubre este caso**: sus 750 filas de ausencia se construyen con una propuesta del asistente sin confirmar, a partir de tres plantillas de propuesta en `prepare.py`. Lo que falla es la transferencia de esas plantillas a las conversaciones de evaluación, no la falta de la clase.
 
 ### Contrato de evidencia y desarrollo
 
-| Modelo | Corpus | Cita literal válida de 48 | Valor y fuentes exactos de 24 | Abstención de 16 | Aclaración de 8 |
+| Modelo | Corpus | Cita literal válida de 48 | Valor y fuentes exactos de 24 | Acción de abstención de 16 | Aclaración de 8 |
 |---|---|---:|---:|---:|---:|
 | Gemma 3 1B | anterior | 40 | 10 | 0 | 0 |
 | Gemma 3 1B | con SQuAD-es v2 | 38 | 10 | 5 | 0 |
@@ -186,8 +204,8 @@ Acción correcta en desarrollo, con las plantillas del entrenamiento:
 | Qwen2.5 1.5B | anterior | 72 | 44 | no medido |
 | Qwen2.5 1.5B | con SQuAD-es v2 | 75 | 45 | 73 |
 
-- **Las preguntas sin respuesta de SQuAD son difíciles incluso después de entrenarlas.** Qwen reconoce 73 de 100, Liquid 50 y Gemma 34. Están escritas para parecer respondibles.
-- **Gemma empeora en la ausencia sintética** (de 41 a 23 de 75). Es el único modelo que no aprende la abstención ni con las plantillas conocidas, lo que apunta a un límite del modelo o de esta configuración.
+- **Las preguntas sin respuesta de SQuAD son difíciles incluso después de entrenarlas.** Qwen reconoce 73 de 100, Liquid 50 y Gemma 34. Están escritas para parecer respondibles. Además, `corpus.py` acepta la etiqueta original sin comprobar que la traducción la conserve, y hay filas donde el pasaje sí responde (por ejemplo `squad2:5a6271a6f8d794001af1bfda`). Una parte de estos fallos puede ser ruido de etiqueta; la tasa no está medida.
+- **Gemma empeora en la ausencia sintética** (de 41 a 23 de 75). Es el único modelo que no aprende la abstención ni con las plantillas conocidas, La evidencia no distingue entre dilución por las filas nuevas, más actualizaciones, variación del ajuste o capacidad del modelo.
 
 ### Needle
 
@@ -200,6 +218,8 @@ Needle 3 es un modelo de la empresa Cactus Compute, de entre 29 y 121 millones d
 - No usa Unsloth ni Transformers, así que su receta de entrenamiento no es la de los otros modelos. Solo se midió en las pruebas estructuradas.
 
 **No se entrenó Needle con el corpus nuevo.** Con 0 respuestas correctas tras el primer ajuste, la segunda ejecución no cambiaba la decisión.
+
+La prueba deja a Needle de lado por ahora, pero no demuestra que el modelo sea incapaz. Fue desfavorable en tres puntos: las filas omitidas, las salidas cortadas y la falta de la instrucción de sistema. Además `needle.py` usa la llamada retenida por baja confianza cuando no hay llamada emitida, conserva solo la primera y no guarda la salida original; la única abstención contada sin ajuste es una llamada retenida cuyo texto es `PREGUNTA`. Sus registros guardan el commit como `pending` y el registro sin ajuste no fija la huella de los pesos.
 
 ### Tiempos y memoria
 
@@ -216,7 +236,9 @@ Gemma y Liquid compartieron la tarjeta con el ajuste de Needle, así que sus tie
 - Una semilla por modelo y 20 preguntas de abstención. Las diferencias de 3 o 4 preguntas no son concluyentes.
 - El entrenamiento de Qwen en la T4 se perdió: Colab cerró la sesión durante la generación, a pesar de consultarla cada 4 minutos. Se repitió en la RTX 4060 Ti. Por eso su fila "anterior" es la repetición de la primera ronda en esa misma tarjeta, no la ejecución de la T4.
 - La fusión de Gemma falló una vez por falta de memoria, porque Needle ocupaba 11,8 GiB de la tarjeta. Se repitieron solo las etapas de fusión, generación y desarrollo con el mismo adaptador.
-- El formato de servicio no mejora: valor correcto en 3 de 30 con Gemma, 17 con Liquid (antes 22) y 20 con Qwen (antes 22).
+- El formato de servicio no mejora: valor correcto en 3 de 30 con Gemma, 17 con Liquid (antes 22) y 20 con Qwen (antes 22). Estas cifras solo pasan por el comparador léxico; son una señal para revisar casos, no una caída confirmada.
+- Las 50 preguntas de competencia son diez historias y ya se usaron varias veces para decidir cambios. Sus resultados describen esta muestra y no estiman cómo generaliza el modelo.
+- La segunda lectura la hizo un agente de inteligencia artificial. No equivale a una revisión humana ni demuestra un criterio independiente.
 
 ## Límites
 
@@ -228,12 +250,33 @@ Gemma y Liquid compartieron la tarjeta con el ajuste de Needle, así que sus tie
 - No se midió la versión cuantizada de los modelos ajustados ni su uso en la GTX 1650.
 - La primera sesión de Colab la cerró el servidor a mitad del entrenamiento de Qwen. Se repitió desde cero en una sesión nueva.
 
+## Auditoría de los datos de entrenamiento
+
+Una segunda revisión, hecha por otro agente de inteligencia artificial (Codex) en modo de solo lectura, examinó `slm-v1` y `slm-v2`. Una sola lectura no mide el desacuerdo entre anotadores, así que las tasas son una alerta y no una certificación.
+
+- **Las categorías sintéticas se delatan por sus plantillas.** `direct`, `absence` y `ambiguity` usan 3 formas de pregunta cada una; `correction` y `multi_source`, 6. Entrenamiento y desarrollo comparten 40 formas de mensaje y los mismos 44 valores. Una regla escrita tras leer los datos clasifica las cinco categorías en 3.000 de 3.000 filas de entrenamiento y 300 de 300 de desarrollo. Por eso el desarrollo sale casi perfecto y la competencia no.
+- **SQuAD-es tiene etiquetas y traducciones defectuosas.** En 100 filas `extractive` al azar (semilla 42): 13 respuestas claramente incorrectas y 17 preguntas rotas. En 100 `extractive_absence`: 7 etiquetas incorrectas y 13 preguntas rotas, más 11 casos dudosos. Ejemplo comprobado: `squad2:5a62793df8d794001af1c002` pregunta cuántas refinerías tiene Shell, el pasaje dice 47 y la etiqueta es `insufficient`.
+- **El número de mensajes delata el origen.** Las filas de SQuAD tienen un mensaje y las sintéticas entre cinco y ocho. En desarrollo, las 100 filas de un mensaje son todas negativas.
+- **El entrenamiento no se parece a la evaluación.** Las filas sintéticas hablan de fichas y maquetas, sin fechas ni la ventana de turnos recientes que el generador recibe en competencia.
+- No hay coincidencias exactas entre entrenamiento y desarrollo.
+
+Conjuntos públicos revisados: ninguno cubre a la vez memoria conversacional en español, cita por mensaje, propuesta no confirmada, ausencia y aclaración.
+
+| Conjunto | Idioma y origen | Sin respuesta | Utilidad aquí |
+|---|---|---|---|
+| [QAConv](https://github.com/salesforce/QAConv) | Inglés, 34.204 preguntas sobre 10.259 conversaciones | Sí | El más cercano a la tarea. Hay que alinear la respuesta a un mensaje, traducir y revisar la licencia por origen |
+| [SQAC](https://huggingface.co/datasets/PlanTL-GOB-ES/SQAC) | Español, 18.817 preguntas anotadas por hablantes nativos | No | Sustituir las positivas traducidas de SQuAD-es. Su ficha declara dos licencias distintas |
+| [QuAC](https://quac.ai/) | Inglés, unas 100.000 preguntas en diálogo | Sí | La evidencia está en un documento, no en mensajes previos |
+| [CKGC](https://github.com/sunnweiwei/ckgc) | Diálogos en español, 950 | No | Sin licencia explícita |
+| [ClariQ](https://github.com/aliannejadi/ClariQ) | Inglés, preguntas de aclaración | No aplica | Tarea relacionada; licencia no verificada |
+
 ## Qué sigue
 
-1. Escribir filas de entrenamiento propias para los dos casos que siguen fallando: la sugerencia del asistente que el usuario no confirmó y la pregunta ambigua. SQuAD-es v2 no los cubre. Añadir fechas y contexto reciente a las filas.
-2. Repetir el ajuste con tres semillas por modelo antes de elegir uno.
-3. Decidir si el servicio adopta el formato estructurado.
-4. Medir los modelos ajustados cuantizados en la GTX 1650.
+1. Construir una evaluación nueva e independiente, con propuestas, correcciones, ambigüedad y paráfrasis, y con historias y formas de redacción que no aparezcan en el entrenamiento. Las 50 preguntas actuales ya no sirven para decidir.
+2. Corregir los datos antes de entrenar: retirar las filas defectuosas de SQuAD-es, separar el desarrollo por forma de historia además de por proyecto y añadir positivas de un solo mensaje al desarrollo.
+3. Piloto de unas 1.200 filas nuevas o revisadas: 400 de SQAC como positivas en español, 400 de QAConv traducidas y revisadas, y 400 casos propios con variantes contrastadas (propuesta confirmada y no confirmada, dato ausente, corrección, ambigüedad) con fechas y turnos recientes. Es un tamaño de piloto, no una proporción demostrada.
+4. Solo con la evaluación nueva fijada, repetir el ajuste con varias semillas.
+5. Decidir si el servicio adopta el formato estructurado y medir los modelos cuantizados en la GTX 1650.
 
 ## Reproducción
 
@@ -249,6 +292,6 @@ Las dos últimas órdenes construyen el corpus `slm-v2` y entrenan con él; sus 
 
 La primera orden de `run.py` descarga la revisión fijada, comprueba las huellas de pesos, configuración y datos, entrena, funde el adaptador, genera las 836 respuestas y mide el conjunto de desarrollo. Añadir `--smoke` ejecuta la prueba corta con las 32 filas más largas. La revisión fijada de Gemma requiere acceso autorizado en Hugging Face; aquí se usaron los pesos del espejo `unsloth/gemma-3-1b-it`, con la misma huella.
 
-Los resultados están en `artifacts/slm-finetune`, versionados con Data Version Control (DVC) en `artifacts/slm-finetune.dvc`. Cada modelo guarda su adaptador, sus respuestas y tres registros (`.train.json`, `.json`, `.dev.json`) con la revisión, las huellas, la tarjeta, las versiones de las bibliotecas y el commit de git. Los entrenamientos corrieron en el commit `06f44ef` y la medición de desarrollo en `7656aee`. La carpeta `fit-t4` contiene la prueba de memoria, `repeat-4060ti` la repetición de Qwen y `review` la segunda lectura. Los pesos fundidos no se guardan: se reconstruyen con `run.py merge`.
+Los resultados están en `artifacts/slm-finetune`, versionados con Data Version Control (DVC) en `artifacts/slm-finetune.dvc`. El corpus `slm-v2` es la salida de la etapa `corpus` de `dvc.yaml` y el archivo de SQuAD-es v2 está fijado en `sources.dvc`. Cada modelo guarda su adaptador, sus respuestas y tres registros (`.train.json`, `.json`, `.dev.json`) con la revisión, las huellas, la tarjeta, las versiones de las bibliotecas y el commit de git. Los entrenamientos corrieron en el commit `06f44ef` y la medición de desarrollo en `7656aee`. La carpeta `fit-t4` contiene la prueba de memoria, `repeat-4060ti` la repetición de Qwen y `review` la segunda lectura. Los pesos fundidos no se guardan: se reconstruyen con `run.py merge`.
 
 Este informe se redactó con ayuda de agentes de inteligencia artificial. Sus cifras deben validarse con una persona experta antes de publicarse.
