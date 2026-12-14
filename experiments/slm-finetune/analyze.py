@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "slm-comparison"))
 import analyze  # el de la comparación base
 
-analyze.MODELS = ("gemma_ft", "qwen_ft", "liquid_ft")
+names = sorted(p.name[:-6] for p in Path(sys.argv[2]).glob("*_ft*.jsonl"))
+analyze.MODELS = tuple(n for n in names if not n.endswith(".dev"))
 summary = analyze.summarize(Path(sys.argv[1]), Path(sys.argv[2]))
 print(json.dumps(summary, ensure_ascii=False, indent=2))

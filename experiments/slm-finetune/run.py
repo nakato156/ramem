@@ -1,6 +1,6 @@
 """Ajuste fino con Unsloth y evaluación con el guion de la comparación base.
 
-Uso: python experiments/slm-finetune/run.py all gemma [--smoke]
+Uso: python experiments/slm-finetune/run.py all gemma [--corpus slm-v2] [--smoke]
 """
 
 import argparse
@@ -21,7 +21,10 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "slm-comparison"), str(HERE.parent / "v2")]
 SETTINGS = yaml.safe_load((HERE / "params.yaml").read_text())
-DATA = Path("data/processed/slm-v1")
+# Corpus de entrenamiento y sufijo de sus resultados; RAMEM_CORPUS lo fija --corpus.
+CORPUS = os.environ.get("RAMEM_CORPUS", "slm-v1")
+DATA = Path("data/processed") / CORPUS
+TAG = {"slm-v1": "_ft", "slm-v2": "_ft_sq"}[CORPUS]
 WEIGHTS = Path(os.environ.setdefault("RAMEM_WEIGHTS", "weights"))
 PACKAGES = ("torch", "transformers", "unsloth", "unsloth_zoo", "peft", "bitsandbytes")
 
@@ -46,7 +49,7 @@ def fetch(name, out, smoke):
     for file, digest in {"model.safetensors": spec["sha256"], **spec["files"]}.items():
         if sha(root / file) != digest:
             raise ValueError(f"{name}: {file} no coincide con la huella fijada")
-    for file, digest in SETTINGS["data"].items():
+    for file, digest in SETTINGS["data"][CORPUS].items():
         if sha(DATA / file) != digest:
             raise ValueError(f"{file} no coincide con la huella fijada")
 
@@ -121,7 +124,7 @@ def train(name, out, smoke):
         eval_dataset=data["development"],
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True, label_pad_token_id=-100),
         args=TrainingArguments(
-            output_dir=str(out / f"{name}_ft" / "checkpoints"),
+            output_dir=str(out / f"{name}{TAG}" / "checkpoints"),
             per_device_train_batch_size=p["batch"],
             per_device_eval_batch_size=1,
             gradient_accumulation_steps=p["accumulation"],
@@ -146,7 +149,7 @@ def train(name, out, smoke):
     history = trainer.state.log_history
     if not all(math.isfinite(v) for h in history for k, v in h.items() if k.endswith("loss")):
         raise FloatingPointError("Pérdida no finita")
-    adapter = out / f"{name}_ft" / "adapter"
+    adapter = out / f"{name}{TAG}" / "adapter"
     model.save_pretrained(adapter)
     record = dict(
         model=name,
@@ -167,10 +170,11 @@ def train(name, out, smoke):
         commit=os.environ.get("RAMEM_COMMIT"),
         packages={k: version(k) for k in PACKAGES},
         files={k: sha(v) for k, v in [("run.py", __file__), ("params.yaml", HERE / "params.yaml")]},
-        data=SETTINGS["data"],
+        corpus=CORPUS,
+        data=SETTINGS["data"][CORPUS],
         history=history,
     )
-    (out / f"{name}_ft.train.json").write_text(json.dumps(record, indent=2))
+    (out / f"{name}{TAG}.train.json").write_text(json.dumps(record, indent=2))
     print(name, seconds, record["peak_reserved_bytes"] / 2**30, dict(adapted), flush=True)
 
 
@@ -180,12 +184,12 @@ def merge(name, out, smoke):
     from peft import PeftModel
     from transformers import AutoModelForCausalLM
 
-    base, target = WEIGHTS / name, WEIGHTS / f"{name}_ft"
+    base, target = WEIGHTS / name, WEIGHTS / f"{name}{TAG}"
     shutil.rmtree(target, ignore_errors=True)
     model = AutoModelForCausalLM.from_pretrained(
         base, dtype=torch.float32, device_map={"": 0}, local_files_only=True
     )
-    model = PeftModel.from_pretrained(model, out / f"{name}_ft" / "adapter").merge_and_unload()
+    model = PeftModel.from_pretrained(model, out / f"{name}{TAG}" / "adapter").merge_and_unload()
     model.save_pretrained(target, max_shard_size="20GB")
     for file in base.iterdir():
         if file.is_file() and not (target / file.name).exists():
@@ -196,7 +200,7 @@ def bench(name, out, smoke):
     """Las mismas 836 generaciones de la comparación base, con su mismo código."""
     import run as baseline
 
-    tuned = f"{name}_ft"
+    tuned = f"{name}{TAG}"
     spec = {k: v for k, v in SETTINGS["models"][name].items() if k in ("repo", "revision")}
     spec |= dict(
         base_sha256=SETTINGS["models"][name]["sha256"],
@@ -213,10 +217,10 @@ def bench(name, out, smoke):
 
 
 def dev(name, out, smoke):
-    """Las 300 filas de desarrollo, con el formato del entrenamiento."""
+    """Las filas de desarrollo del corpus, con el formato del entrenamiento."""
     import answer_pairs
 
-    tuned = f"{name}_ft"
+    tuned = f"{name}{TAG}"
     items = list(supervised("development"))[: 4 if smoke else None]
     jobs = [dict(id=r["id"], method="plain", prompt=p, citations={}) for r, p in items]
     answer_pairs.BATCH_SIZE = SETTINGS["batch"]
@@ -248,8 +252,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["all", *STAGES])
     parser.add_argument("model", choices=SETTINGS["models"])
+    parser.add_argument("--corpus", choices=SETTINGS["data"], default=CORPUS)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
+    if args.corpus != CORPUS:  # las rutas se fijan al importar: se relanza con el corpus pedido
+        os.environ["RAMEM_CORPUS"] = args.corpus
+        os.execv(sys.executable, [sys.executable, *sys.argv])
     out = Path("smoke" if args.smoke else "result")
     out.mkdir(exist_ok=True)
     if args.stage != "all":

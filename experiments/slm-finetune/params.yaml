@@ -3,8 +3,12 @@
 seed: 42
 batch: 20
 data:
-  train.jsonl: 40652bc9e80ed2959f44d8917a09f577be6853781a1749cc7a2c0b7f14cd7233
-  development.jsonl: ad14949017612b038c71d5116dc641f7b436fb994b01396143636b378259ef4e
+  slm-v1:
+    train.jsonl: 40652bc9e80ed2959f44d8917a09f577be6853781a1749cc7a2c0b7f14cd7233
+    development.jsonl: ad14949017612b038c71d5116dc641f7b436fb994b01396143636b378259ef4e
+  slm-v2:
+    train.jsonl: 14e2675777e13fff8285368fe8c69dd864b20de4d488d89a96c99e4aa6581c4b
+    development.jsonl: 8ebab0f421736aa1012b398c1e5ee1dc1e645890acd3ae16faa58ed7ef845b51
 training:
   max_length: 1024
   vram_cap_gib: 3.5
