@@ -41,6 +41,16 @@ datasets:
     function: train
     blocked: false
     notes: The hash identifies v1.1.0/train/0000.parquet. Development is derived from train by title.
+  - name: SQuAD-es-v2
+    version: 34064cfd5fee6b9ca77aceb4fe6a99ae10e50b78
+    url: https://huggingface.co/datasets/ccasimiro/squad_es
+    license: CC-BY-4.0
+    license_status: verified
+    authorized_splits: [train]
+    sha256: c9888471e1c3e715226cbc8d8e7864aa160c0675ff38def44b9b1e97741c60e2
+    function: train
+    blocked: false
+    notes: The hash identifies v2.0.0/train/0000.parquet. Only its unanswerable questions are used, by experiments/slm-finetune/corpus.py.
   - name: MLQA-es
     version: refs/convert/parquet_resolved_and_recorded_at_download
     url: https://huggingface.co/datasets/facebook/mlqa
