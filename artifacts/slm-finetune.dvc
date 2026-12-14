@@ -1,6 +1,6 @@
 outs:
-- md5: 6ca0fa9932f6e82f877daea5f60d3d3e.dir
-  size: 246182275
-  nfiles: 42
+- md5: b7909ca2f2473ace7e35c1022f754835.dir
+  size: 489790925
+  nfiles: 83
   hash: md5
   path: slm-finetune

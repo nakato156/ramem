@@ -2,7 +2,7 @@
 
 Este experimento continúa la [comparación base](../slm-comparison/README.md). Allí se midieron tres modelos de lenguaje pequeños sin entrenar para RaMem. Aquí se entrena cada uno con el mismo conjunto de datos y se repiten las mismas 836 generaciones.
 
-**Decisión.** El ajuste fino enseña el formato y la cita, pero no la abstención. Ningún modelo cumple todavía los cuatro criterios de aceptación. Los tres pasan los tres criterios de respuesta y fallan el de abstención. **El siguiente paso es corregir los datos de entrenamiento, no entrenar más.**
+**Decisión.** El ajuste fino enseña el formato y la cita, pero no la abstención. Ningún modelo cumple todavía los cuatro criterios de aceptación. Los tres pasan los tres criterios de respuesta y fallan el de abstención. **El siguiente paso es corregir los datos de entrenamiento, no entrenar más.** Una segunda ronda añadió preguntas sin respuesta de SQuAD-es v2 y probó el modelo Needle; sus resultados están en [su sección](#segunda-ronda-preguntas-sin-respuesta-de-squad-es-v2-y-el-modelo-needle).
 
 ## Qué se entrenó
 
@@ -111,6 +111,113 @@ El servicio actual de RaMem pide texto libre con etiquetas `[D1]`. El ajuste no 
 
 Estas cifras salen solo del comparador léxico, sin segunda lectura. Con el formato de servicio, los modelos ajustados casi no mejoran: ninguno pasa de una respuesta correcta con cita, y Gemma y Liquid pierden las pocas abstenciones que tenían. Gemma ajustado deja además sin terminar más respuestas que antes. **Para aprovechar el ajuste, el servicio tendría que pedir el formato estructurado.**
 
+## Segunda ronda: preguntas sin respuesta de SQuAD-es v2 y el modelo Needle
+
+La revisión anterior encontró que la mitad del corpus (3.000 filas de SQuAD-es v1.1) no tiene ninguna pregunta sin respuesta. Esta ronda prueba si añadirlas enseña a abstenerse, y si un modelo mucho más pequeño, Needle, puede hacer la tarea.
+
+**Decisión de la ronda.** Las preguntas sin respuesta de SQuAD-es v2 ayudan poco y de forma desigual: ningún modelo se acerca a 16 abstenciones de 20. Needle queda descartado. El fallo que queda está en un tipo de pregunta que SQuAD no cubre: la sugerencia del asistente que el usuario nunca confirmó.
+
+### Corpus `slm-v2`
+
+`corpus.py` toma el corpus anterior completo y le añade preguntas sin respuesta del archivo `v2.0.0/train/0000.parquet` de `ccasimiro/squad_es` (la misma revisión ya fijada, licencia CC-BY-4.0). El archivo trae 130.313 preguntas, 43.495 sin respuesta.
+
+- **Entrenamiento:** 6.000 filas anteriores más 1.500 nuevas, 7.500 en total. **Desarrollo:** 300 anteriores más 100 nuevas.
+- Las filas nuevas llevan la acción `insufficient`, evidencia vacía y una de 12 frases de abstención, ninguna con las palabras de las plantillas sintéticas.
+- El reparto entre entrenamiento y desarrollo es por título de artículo, como en el corpus anterior. Se descartan las preguntas y los párrafos que coinciden con el corpus anterior, con las preguntas de evaluación o con MLQA-es (otro conjunto de preguntas en español, reservado para evaluar).
+- SQuAD-es es una traducción automática. Algunas preguntas sin respuesta salen mal formadas, por ejemplo "¿Qué consolas se pueden utilizar para jugar Australia Crepúsculo?".
+- No se añadieron negativos difíciles propios. El único cambio frente a la primera ronda es el corpus.
+
+### Resultado en las 50 preguntas con recuerdos competidores
+
+Todos los entrenamientos de esta tabla corrieron en la RTX 4060 Ti con `bfloat16`, así que cada pareja de filas difiere solo en el corpus.
+
+| Modelo | Corpus | JSON válido de 50 | Valor correcto de 30 | Correcto con cita exacta de 30 | Versión rival ↓ | Abstención correcta de 20 |
+|---|---|---:|---:|---:|---:|---:|
+| Criterio | | | 20 o más | más de 12 | 4 o menos | 16 o más |
+| Gemma 3 1B | anterior | 50 | 21 | 18 | 4 | 0 |
+| Gemma 3 1B | con SQuAD-es v2 | 50 | 28 | 23 | 2 | **0** |
+| Liquid LFM2.5 1.2B | anterior | 50 | 23 | 22 | 4 | 1 |
+| Liquid LFM2.5 1.2B | con SQuAD-es v2 | 50 | 25 | 24 | 2 | **4** |
+| Qwen2.5 1.5B | anterior | 50 | 24 | 23 | 3 | 4 |
+| Qwen2.5 1.5B | con SQuAD-es v2 | 50 | 27 | 26 | 2 | **8** |
+| Needle 3 | sin ajuste | 1 | 0 | 0 | 0 | 1 |
+| Needle 3 | anterior | 32 | 0 | 0 | 1 | 1 |
+
+- **La abstención sube poco.** Liquid pasa de 1 a 4 y Qwen de 4 a 8. Gemma sigue en 0. El Qwen de la primera ronda entrenado en la T4 ya había dado 10, así que la subida de Qwen cabe dentro de la variación entre ejecuciones.
+- **Las respuestas correctas suben en los tres** (Gemma de 21 a 28) y las versiones rivales bajan. No se puede atribuir a las filas nuevas sin repetir con otras semillas.
+- **Casi no hay abstenciones de más.** Liquid y Qwen se abstienen por error en 1 de las 30 preguntas que sí tienen respuesta.
+
+Una segunda lectura automatizada de las 150 respuestas nuevas de Gemma, Liquid y Qwen, hecha por un agente de inteligencia artificial sin ver las etiquetas del comparador, coincidió con el comparador léxico en 150 de 150.
+
+Las 20 preguntas sin respuesta son de dos tipos, y el corpus nuevo solo mueve uno:
+
+| Modelo | Corpus | Dato nunca dicho, de 10 | Sugerencia del asistente no confirmada, de 10 |
+|---|---|---:|---:|
+| Gemma 3 1B | anterior | 0 | 0 |
+| Gemma 3 1B | con SQuAD-es v2 | 0 | 0 |
+| Liquid LFM2.5 1.2B | anterior | 1 | 0 |
+| Liquid LFM2.5 1.2B | con SQuAD-es v2 | 4 | 0 |
+| Qwen2.5 1.5B | anterior | 3 | 1 |
+| Qwen2.5 1.5B | con SQuAD-es v2 | 5 | 3 |
+
+En el caso de la sugerencia, el asistente propone algo ("te recomiendo el monitor Vela") y el usuario nunca lo acepta. La pregunta pide lo que el usuario decidió. Los modelos citan la sugerencia como si fuera una decisión. Ni el corpus anterior ni SQuAD tienen filas de este tipo.
+
+### Contrato de evidencia y desarrollo
+
+| Modelo | Corpus | Cita literal válida de 48 | Valor y fuentes exactos de 24 | Abstención de 16 | Aclaración de 8 |
+|---|---|---:|---:|---:|---:|
+| Gemma 3 1B | anterior | 40 | 10 | 0 | 0 |
+| Gemma 3 1B | con SQuAD-es v2 | 38 | 10 | 5 | 0 |
+| Liquid LFM2.5 1.2B | anterior | 40 | 12 | 1 | 0 |
+| Liquid LFM2.5 1.2B | con SQuAD-es v2 | 43 | 13 | 10 | 0 |
+| Qwen2.5 1.5B | anterior | 42 | 15 | 3 | 0 |
+| Qwen2.5 1.5B | con SQuAD-es v2 | 42 | 14 | 10 | 0 |
+
+En el contrato la abstención sí mejora con claridad (Liquid de 1 a 10 de 16, Qwen de 3 a 10). La aclaración sigue en 0 de 8 en todos.
+
+Acción correcta en desarrollo, con las plantillas del entrenamiento:
+
+| Modelo | Corpus | Ausencia sintética de 75 | Ambigüedad de 45 | Sin respuesta de SQuAD-es v2, de 100 |
+|---|---|---:|---:|---:|
+| Gemma 3 1B | anterior | 41 | 25 | no medido |
+| Gemma 3 1B | con SQuAD-es v2 | 23 | 29 | 34 |
+| Liquid LFM2.5 1.2B | anterior | 73 | 42 | no medido |
+| Liquid LFM2.5 1.2B | con SQuAD-es v2 | 75 | 45 | 50 |
+| Qwen2.5 1.5B | anterior | 72 | 44 | no medido |
+| Qwen2.5 1.5B | con SQuAD-es v2 | 75 | 45 | 73 |
+
+- **Las preguntas sin respuesta de SQuAD son difíciles incluso después de entrenarlas.** Qwen reconoce 73 de 100, Liquid 50 y Gemma 34. Están escritas para parecer respondibles.
+- **Gemma empeora en la ausencia sintética** (de 41 a 23 de 75). Es el único modelo que no aprende la abstención ni con las plantillas conocidas, lo que apunta a un límite del modelo o de esta configuración.
+
+### Needle
+
+Needle 3 es un modelo de la empresa Cactus Compute, de entre 29 y 121 millones de parámetros según la versión, hecho para convertir un texto en una llamada de herramienta. No conversa. Se usó el paquete `cactus-compute` 4.3.0 con sus pesos base (huella `c234c70d…`). `needle.py` declara las tres acciones del contrato como herramientas y traduce la llamada al objeto JSON del contrato. Needle recibe el mismo texto de usuario que los otros modelos, sin la instrucción de sistema.
+
+- **Sin ajuste** no hace la tarea: 1 objeto válido de 50 y ninguna respuesta correcta. El motor retiene casi todas sus llamadas por baja confianza; aquí se contaron igual.
+- **Con ajuste** sobre el corpus anterior (su propia orden `cactus finetune`, adaptación de bajo rango de rango 16, dos épocas, semilla 42) produce 32 objetos válidos de 50, **0 respuestas correctas de 30** y nunca elige la abstención ni la aclaración: 0 de 75 y 0 de 45 en desarrollo. Su propia medición final acierta 6 de 118 ejemplos reservados.
+- 53 filas de entrenamiento no caben en su límite de 1.024 tokens y se omitieron. 46 de sus 148 respuestas se cortaron por longitud.
+- El ajuste tardó 65 minutos en la RTX 4060 Ti, de los cuales 20 fueron de compilación, compartiendo la tarjeta con otro entrenamiento. Responde en 0,5 segundos por pregunta en procesador.
+- No usa Unsloth ni Transformers, así que su receta de entrenamiento no es la de los otros modelos. Solo se midió en las pruebas estructuradas.
+
+**No se entrenó Needle con el corpus nuevo.** Con 0 respuestas correctas tras el primer ajuste, la segunda ejecución no cambiaba la decisión.
+
+### Tiempos y memoria
+
+| Modelo | Entrenamiento | Pico de memoria reservada | 836 generaciones |
+|---|---:|---:|---:|
+| Gemma 3 1B | 38 min | 2,04 GiB | 245 s |
+| Liquid LFM2.5 1.2B | 23 min | 1,93 GiB | 292 s |
+| Qwen2.5 1.5B | 33 min | 1,86 GiB | 381 s |
+
+Gemma y Liquid compartieron la tarjeta con el ajuste de Needle, así que sus tiempos no son comparables con los de Qwen, que corrió solo. En la primera ronda, sin compartir, Qwen tardó 1,7 veces más que los otros dos en entrenar y 1,6 veces más en generar. El pico de memoria sigue bajo el tope de 3,5 GiB.
+
+### Límites propios de esta ronda
+
+- Una semilla por modelo y 20 preguntas de abstención. Las diferencias de 3 o 4 preguntas no son concluyentes.
+- El entrenamiento de Qwen en la T4 se perdió: Colab cerró la sesión durante la generación, a pesar de consultarla cada 4 minutos. Se repitió en la RTX 4060 Ti. Por eso su fila "anterior" es la repetición de la primera ronda en esa misma tarjeta, no la ejecución de la T4.
+- La fusión de Gemma falló una vez por falta de memoria, porque Needle ocupaba 11,8 GiB de la tarjeta. Se repitieron solo las etapas de fusión, generación y desarrollo con el mismo adaptador.
+- El formato de servicio no mejora: valor correcto en 3 de 30 con Gemma, 17 con Liquid (antes 22) y 20 con Qwen (antes 22).
+
 ## Límites
 
 - Una semilla por modelo. La repetición de Qwen muestra que una ejecución no basta para comparar.
@@ -123,7 +230,7 @@ Estas cifras salen solo del comparador léxico, sin segunda lectura. Con el form
 
 ## Qué sigue
 
-1. Rehacer los casos de ausencia y ambigüedad del conjunto de entrenamiento para que se parezcan a los de uso real: dato nunca dicho, dato de otro tema, sugerencia no confirmada. Añadir fechas y contexto reciente a las filas.
+1. Escribir filas de entrenamiento propias para los dos casos que siguen fallando: la sugerencia del asistente que el usuario no confirmó y la pregunta ambigua. SQuAD-es v2 no los cubre. Añadir fechas y contexto reciente a las filas.
 2. Repetir el ajuste con tres semillas por modelo antes de elegir uno.
 3. Decidir si el servicio adopta el formato estructurado.
 4. Medir los modelos ajustados cuantizados en la GTX 1650.
@@ -134,7 +241,11 @@ Estas cifras salen solo del comparador léxico, sin segunda lectura. Con el form
 pip install -r experiments/slm-finetune/requirements.txt
 python experiments/slm-finetune/run.py all qwen
 python experiments/slm-finetune/analyze.py data/processed/contexts.jsonl artifacts/slm-finetune
+python experiments/slm-finetune/corpus.py
+python experiments/slm-finetune/run.py all qwen --corpus slm-v2
 ```
+
+Las dos últimas órdenes construyen el corpus `slm-v2` y entrenan con él; sus resultados llevan el sufijo `_ft_sq`. Needle se ejecuta con `needle.py` (etapas `data`, `bench` y `dev`) y las órdenes `cactus finetune` y `cactus build` del paquete `cactus-compute[train,gpu]==4.3.0`; sus resultados están en la carpeta `needle`. Los entrenamientos de la segunda ronda corrieron en el commit `92a58b9` y Needle con el guion del commit `592c0e5`.
 
 La primera orden de `run.py` descarga la revisión fijada, comprueba las huellas de pesos, configuración y datos, entrena, funde el adaptador, genera las 836 respuestas y mide el conjunto de desarrollo. Añadir `--smoke` ejecuta la prueba corta con las 32 filas más largas. La revisión fijada de Gemma requiere acceso autorizado en Hugging Face; aquí se usaron los pesos del espejo `unsloth/gemma-3-1b-it`, con la misma huella.
 
