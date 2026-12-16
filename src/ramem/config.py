@@ -22,6 +22,7 @@ class RetrievalConfig(StrictConfig):
     lexical_k: int = Field(default=20, gt=0)
     dense_k: int = Field(default=20, gt=0)
     final_k: int = Field(default=5, gt=0)
+    expand_neighbors: bool = False
     rrf_k: int = Field(default=60, gt=0)
     embedding_dimension: int = Field(default=256, gt=0)
     embedding_model_id: str = "google/embeddinggemma-300m"
@@ -56,6 +57,7 @@ DEFAULT_GENERATOR = "Percep3/ramem-gemma-1b"
 
 
 class GenerationConfig(StrictConfig):
+    structured_output: bool = False
     provider: str = "auto"
     model_id: str = DEFAULT_GENERATOR
     model_revision: str = "main"

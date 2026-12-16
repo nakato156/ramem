@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from datetime import timezone as tz
 from pathlib import Path
 
 import pytest
@@ -64,3 +65,74 @@ def test_invalid_call_falls_back(builder: PlannedContextBuilder) -> None:
     builder.planner = invalid
     assert builder.build(session, "hola").recent_messages[-1].content == "hola"
     assert builder.route == "fallback"
+
+
+def test_fallback_timeline_matches_training(builder, monkeypatch):
+    from ramem.conversation.models import RetrievedMemory
+    from ramem.conversation.timeline import structured_answer, training_prompt
+    from ramem.memory.chunking import ConversationChunker
+
+    store = builder.store
+    old, active = (store.create_session().session_id for _ in range(2))
+    base = datetime(2026, 2, 3, tzinfo=UTC)
+    messages = [
+        store.append_message(session, "user", text, created_at=base + timedelta(hours=i))
+        for i, (session, text) in enumerate(
+            [
+                (old, "Antes"),
+                (active, "Reciente"),
+                (old, "Corrección"),
+                (active, "Pregunta"),
+                (old, "Futuro"),
+            ]
+        )
+    ]
+    chunker = ConversationChunker()
+    ranked = tuple(
+        RetrievedMemory(chunk=chunker.build_history_chunks([messages[i]])[0])
+        for i in (4, 2, 0, 2, 1)
+    )
+    monkeypatch.setattr(builder.retriever, "retrieve", lambda *a, **kw: ranked)
+
+    def fail(*args):
+        raise ValueError
+
+    builder.planner = fail
+    context = builder.build(active, "Pregunta")
+    assert context.timeline_ids == tuple(m.message_id for m in messages[:3])
+    assert [m.evidence_id for m in context.memories] == ["D1", "D3"]
+    rows = [
+        dict(
+            id=m.message_id,
+            session=m.session_id,
+            sequence=m.sequence,
+            at=m.created_at.astimezone(timezone).isoformat(),
+            recent=m.session_id == active,
+            role=m.role,
+            content=m.content,
+        )
+        for m, timezone in zip(messages[:3], [UTC, tz(timedelta(hours=-5)), UTC], strict=True)
+    ]
+    assert ConversationService._prompt(context, structured=True) == training_prompt(
+        "Pregunta", rows
+    )
+    raw = '{"action":"answer","answer":"Sí","evidence":[{"message":2,"quote":"Reciente"}]}'
+    assert structured_answer(raw, context.visible_texts) == "Sí [D2]"
+    with pytest.raises(ValueError):
+        structured_answer(
+            raw.replace('"action":"answer"', '"action":"insufficient"'), context.visible_texts
+        )
+    with pytest.raises(ValueError):
+        structured_answer(raw.replace("Reciente", "Futuro"), context.visible_texts)
+
+    builder.config = builder.config.model_copy(update={"token_budget": 36})
+    limited = builder.build_from_memories("Pregunta", ranked[1:3])
+    assert limited.timeline_ids == (messages[2].message_id,)
+    assert limited.memory_tokens <= 36
+
+
+def test_neighbors_keep_anchors_and_session_boundaries():
+    from ramem.conversation.v2 import with_neighbors
+
+    assert with_neighbors([2, 3, 0, 1, 4], [0, 0, 0, 1, 1], 2) == [2, 3, 1, 4]
+    assert with_neighbors([2, 0, 1], [0, 1, 2], 2) == [2, 0]

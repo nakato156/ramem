@@ -1,6 +1,6 @@
 """Opt-in retrieval over original messages. No model-generated SQL is executed."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import date
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -27,6 +27,16 @@ def matches(
         (plan.start_date is None or plan.start_date <= day)
         and (plan.end_date is None or day <= plan.end_date),
     )
+
+
+def with_neighbors(ranked: list[int], sessions: Sequence[object], limit: int) -> list[int]:
+    """Keep all anchors first. Expand by one turn on either side in the same session."""
+    selected = ranked[:limit]
+    for i in ranked[:limit]:
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(sessions) and sessions[i] == sessions[j] and j not in selected:
+                selected.append(j)
+    return selected[: 2 * limit]
 
 
 class PlannedContextBuilder(ConversationalContextBuilder):
@@ -59,21 +69,13 @@ class PlannedContextBuilder(ConversationalContextBuilder):
         except (ValueError, RuntimeError, OSError):
             # A production index can contain later messages in a historical replay.
             self.route = "fallback"
-            valid = {m.message_id for m in history} - seen
-            fallback = super().build(session_id, query)
-            memories = tuple(m for m in fallback.memories if set(m.chunk.message_ids) <= valid)
+            return super().build(session_id, query)
         else:
             self.route = plan.action
             memories = (
                 self._select(history, current, seen, query, plan) if plan.action == "search" else ()
             )
-        context = self.build_from_memories(query, memories)
-        return context.model_copy(
-            update={
-                "recent_messages": recent,
-                "recent_tokens": sum(self._tokens(m.content) for m in recent),
-            }
-        )
+        return self.build_from_memories(query, memories, recent)
 
     def _select(
         self,
@@ -121,7 +123,10 @@ class PlannedContextBuilder(ConversationalContextBuilder):
             indices = sorted(
                 range(len(pool)), key=lambda i: (-scores[i], i if plan.order == "asc" else -i)
             )
-            chosen = [pool[i] for i in sorted(indices[:limit])]
+            selected = indices[:limit]
+            if self.retriever.config.expand_neighbors and limit > 1:
+                selected = with_neighbors(indices, [m.session_id for m in pool], limit)
+            chosen = [pool[i] for i in selected]
         chunker = ConversationChunker(
             self.retriever.config.chunk_tokens, self.config.chars_per_token
         )

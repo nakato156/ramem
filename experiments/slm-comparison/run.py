@@ -30,7 +30,11 @@ def tasks(rows, smoke):
     for mode, group in [("structured", diagnostic), ("service", rows)]:
         for r in group:
             prompt = r["prompt"]
-            if mode == "structured":
+            if mode == "structured" and r.get("timeline"):
+                from ramem.conversation.timeline import training_prompt
+
+                prompt = training_prompt(r["query"], r["messages"])
+            elif mode == "structured":
                 memory = "\n".join(
                     f"{i}. {m['at']} {m['role']}: {m['content']}"
                     for i, m in enumerate(r["messages"], 1)

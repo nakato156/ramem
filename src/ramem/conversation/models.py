@@ -57,6 +57,8 @@ class RetrievedMemory(FrozenModel):
 
 
 class ContextBundle(FrozenModel):
+    timeline_ids: tuple[UUID, ...] = ()
+    visible_texts: tuple[str, ...] = ()
     query: str
     recent_messages: tuple[ConversationMessage, ...]
     memories: tuple[RetrievedMemory, ...]

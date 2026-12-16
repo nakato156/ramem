@@ -325,6 +325,17 @@ class ConversationStore:
             rows = connection.execute(sql, params).fetchall()
         return tuple(self._message_from_row(row) for row in rows)
 
+    def messages_by_id(self, ids: set[UUID]) -> dict[UUID, ConversationMessage]:
+        if not ids:
+            return {}
+        placeholders = ",".join("?" for _ in ids)
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                f"SELECT * FROM messages WHERE message_id IN ({placeholders})",
+                tuple(map(str, ids)),
+            )
+            return {message.message_id: message for message in map(self._message_from_row, rows)}
+
     def prior_messages(self, current: ConversationMessage) -> list[ConversationMessage]:
         """Only earlier messages from the local workspace, excluding the active turn."""
         with closing(self.connect()) as connection:

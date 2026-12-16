@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import sys
+from itertools import pairwise
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -54,7 +55,7 @@ def prompt(query, by_id, citations, recent):
         # El servicio omite el último turno, que corresponde a la consulta actual.
         recent_messages=[*(SimpleNamespace(**m) for m in recent), None],
     )
-    return ConversationService._prompt(context), sum((len(b) + 3) // 4 for b in blocks)
+    return ConversationService.legacy_prompt(context), sum((len(b) + 3) // 4 for b in blocks)
 
 
 def frozen_context(case, suite, score):
@@ -170,11 +171,56 @@ def contexts():
     return result
 
 
+def timeline_contexts(rows):
+    from ramem.conversation.timeline import Turn, chronological, render
+    from ramem.conversation.timeline import prompt as make_prompt
+
+    cases = {c["id"]: c for group in datasets().values() for c in group}
+    inversions = duplicates = affected = 0
+    for row in rows:
+        case = cases.get(row["id"])
+        history = {m["id"]: m for m in before_query(case)} if case else {}
+        recent = {m["id"] for m in row["recent"]}
+        source = {m["id"]: m for m in row["messages"] + row["recent"]}
+        ids = [i for group in row["citations"].values() for i in group]
+        ids.extend(m["id"] for m in row["recent"])
+        turns = []
+        for i in ids:
+            m = source[i]
+            session = history[i]["session"] if case else 0
+            at = instant(m["at"])
+            if case:
+                assert at == instant(history[i]["at"]) < instant(case["at"])
+            turns.append(Turn(str(i), str(session), i, m["role"], m["content"], at, i in recent))
+        ordered = chronological(turns)
+        inversions += any(a.at > b.at for a, b in pairwise(turns))
+        duplicates += len(ids) - len(ordered)
+        affected += len(ids) != len(ordered)
+        assert len(ordered) == len(source) == len(set(ids))
+        assert all(a.at <= b.at for a, b in pairwise(ordered))
+        row.update(
+            timeline=True,
+            recent=[],
+            messages=[
+                dict(source[t.sequence], session=t.session, sequence=t.sequence, recent=t.recent)
+                for t in ordered
+            ],
+            citations={f"D{i}": [t.sequence] for i, t in enumerate(ordered, 1)},
+            prompt=make_prompt(row["query"], render(ordered), structured=False),
+        )
+    print(f"{len(rows)} contexts, {inversions} unordered, {duplicates} overlaps in {affected} rows")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--timeline", action="store_true")
     args = parser.parse_args()
     rows = contexts()
+    if args.timeline:
+        if args.output.resolve() == ROOT / "data/processed/contexts.jsonl":
+            parser.error("Use otra ruta para preservar los contextos históricos")
+        timeline_contexts(rows)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as file:
         for row in rows:

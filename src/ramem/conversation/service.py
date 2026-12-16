@@ -6,6 +6,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 from ramem.config import AppConfig, resolve_data_paths
+from ramem.conversation import timeline
 from ramem.conversation.context import ConversationalContextBuilder
 from ramem.conversation.models import (
     ChatTurnResult,
@@ -184,17 +185,22 @@ class ConversationService:
         on_token: Callable[[str], None] | None = None,
         cancelled: Callable[[], bool] | None = None,
     ) -> tuple[str, tuple[str, ...], tuple[str, ...]]:
+        structured = self.config.generation.structured_output
         answer = self.backend.generate(
-            self._prompt(context),
-            on_token=on_token,
+            self._prompt(context, structured=structured),
+            on_token=None if structured else on_token,
             cancelled=cancelled,
         ).strip()
         if cancelled is not None and cancelled():
             raise GenerationCancelled("generation cancelled")
         if not answer:
             raise RuntimeError("el modelo no produjo una respuesta")
+        if structured:
+            answer = timeline.structured_answer(answer, context.visible_texts)
+            if on_token:
+                on_token(answer)
         all_cited = tuple(dict.fromkeys(CITATION_PATTERN.findall(answer)))
-        valid = {item.evidence_id for item in context.memories}
+        valid = {f"D{i}" for i in range(1, len(context.timeline_ids) + 1)}
         invalid = tuple(item for item in all_cited if item not in valid)
         if invalid:
             invalid_pattern = re.compile(
@@ -231,7 +237,12 @@ class ConversationService:
         return self.retriever.retrieve(query)
 
     @staticmethod
-    def _prompt(context: ContextBundle) -> list[dict[str, str]]:
+    def _prompt(context: ContextBundle, *, structured: bool = False) -> list[dict[str, str]]:
+        return timeline.prompt(context.query, context.rendered_context, structured=structured)
+
+    @staticmethod
+    def legacy_prompt(context: ContextBundle) -> list[dict[str, str]]:
+        """Reproducción de los experimentos congelados anteriores a slm-v3."""
         recent = "\n".join(
             f"{'Usuario' if item.role == 'user' else 'Asistente'}: {item.content}"
             for item in context.recent_messages[:-1]

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from uuid import UUID
 
 from ramem.config import ContextConfig
@@ -10,6 +11,7 @@ from ramem.conversation.models import (
     RetrievedMemory,
 )
 from ramem.conversation.store import ConversationStore
+from ramem.conversation.timeline import Turn, chronological, render
 from ramem.memory.retriever import ConversationalRetriever
 
 
@@ -36,34 +38,130 @@ class ConversationalContextBuilder:
 
     def build(self, session_id: UUID | str, query: str) -> ContextBundle:
         messages = self.store.messages(session_id)
-        recent = self._recent_window(messages)
-        previous_user = [item.content for item in messages[:-1] if item.role == "user"][-2:]
+        current = messages[-1]
+        history = tuple(m for m in messages[:-1] if m.created_at < current.created_at)
+        recent = self._recent_window((*history, current))
+        previous_user = [item.content for item in history if item.role == "user"][-2:]
         retrieval_query = "\n".join([*previous_user, query])
         recent_ids = {item.message_id for item in recent}
         excluded = {
-            str(chunk.chunk_id)
+            chunk.chunk_id
             for chunk in self.store.all_chunks()
-            if any(message_id in recent_ids for message_id in chunk.message_ids)
+            if set(chunk.message_ids) <= recent_ids
         }
-        memories = self.retriever.retrieve(retrieval_query, excluded_chunk_ids=excluded)
-        selected, rendered, tokens = self._pack_memories(memories)
-        return ContextBundle(
-            query=query,
-            recent_messages=recent,
-            memories=selected,
-            rendered_context=rendered,
-            memory_tokens=tokens,
-            recent_tokens=sum(self._tokens(item.content) for item in recent),
-            token_budget=self.config.token_budget,
+        memories = self.retriever.retrieve(
+            retrieval_query, excluded_chunk_ids={str(i) for i in excluded}
         )
+        return self.build_from_memories(query, memories, recent)
 
     def build_from_memories(
-        self, query: str, memories: tuple[RetrievedMemory, ...],
+        self,
+        query: str,
+        memories: tuple[RetrievedMemory, ...],
+        recent: tuple[ConversationMessage, ...] = (),
     ) -> ContextBundle:
-        selected, rendered, tokens = self._pack_memories(memories)
+        current = recent[-1] if recent else None
+        visible = {m.message_id: m for m in recent[:-1]}
+        sources = self.store.messages_by_id({i for m in memories for i in m.chunk.message_ids})
+        ranked: dict[UUID, RetrievedMemory] = {}
+        spans: dict[UUID, list[tuple[int, int]]] = {}
+        for memory in memories:
+            for key in memory.chunk.message_ids:
+                m = sources.get(key)
+                if not m or key in visible:
+                    continue
+                if current and m.created_at >= current.created_at:
+                    continue
+                ranked.setdefault(key, memory)
+                chunk = memory.chunk
+                start, stop = 0, len(m.content)
+                if len(chunk.message_ids) == 1 and m.content not in chunk.text:
+                    start = chunk.start_offset
+                    stop = min(chunk.end_offset, len(m.content))
+                spans.setdefault(key, []).append((start, stop))
+
+        # Keep the highest-ranked excerpt and join adjacent or overlapping pieces.
+        for key, parts in spans.items():
+            left, right = parts[0]
+            for start, stop in sorted(parts, reverse=True):
+                if start <= right and stop >= left:
+                    left = min(left, start)
+            for start, stop in sorted(parts):
+                if start <= right and stop >= left:
+                    right = max(right, stop)
+            content = sources[key].content[left:right]
+            sources[key] = sources[key].model_copy(update={"content": content})
+            spans[key] = [(left, right)]
+
+        def turn(m: ConversationMessage, local: bool) -> Turn:
+            return Turn(
+                str(m.message_id),
+                str(m.session_id),
+                m.sequence,
+                m.role,
+                m.content,
+                m.created_at,
+                local,
+            )
+
+        def fit(candidates: list[Turn], budget: int) -> list[Turn]:
+            result = []
+            for item in candidates:
+                # Include the header and separator before spending the remaining budget.
+                header = replace(item, content="").render(len(sources) + len(recent) + 1)
+                room = budget - self._tokens(header + "\n\n")
+                if room <= 0:
+                    continue
+                if self._tokens(item.content) > room:
+                    item = replace(
+                        item, content=self._truncate(item.content, room, keep_end=item.recent)
+                    )
+                cost = self._tokens(item.render(len(sources) + len(recent) + 1) + "\n\n")
+                if item.content.strip() and cost <= budget:
+                    result.append(item)
+                    budget -= cost
+            return result
+
+        query_cost = self._tokens(query) if current else 0
+        local = fit(
+            [turn(m, True) for m in reversed(recent[:-1])],
+            self.config.recent_token_budget - query_cost,
+        )
+        past = fit([turn(sources[k], False) for k in ranked], self.config.token_budget)
+        ordered = chronological(past + local)
+        selected = []
+        kept = []
+        for number, item in enumerate(ordered, 1):
+            key = UUID(item.id)
+            if item.recent:
+                kept.append(visible[key].model_copy(update={"content": item.content}))
+                continue
+            original = ranked[key]
+            chunk = original.chunk.model_copy(
+                update={
+                    "message_ids": (key,),
+                    "created_at": sources[key].created_at,
+                    "text": item.content,
+                    "start_offset": spans[key][0][0],
+                    "end_offset": spans[key][0][0] + len(item.content),
+                    "token_count": self._tokens(item.content),
+                }
+            )
+            selected.append(
+                original.model_copy(update={"chunk": chunk, "evidence_id": f"D{number}"})
+            )
+        if current:
+            kept.append(current)
         return ContextBundle(
-            query=query, recent_messages=(), memories=selected, rendered_context=rendered,
-            memory_tokens=tokens, recent_tokens=0, token_budget=self.config.token_budget,
+            query=query,
+            recent_messages=tuple(kept),
+            memories=tuple(selected),
+            rendered_context=render(ordered),
+            timeline_ids=tuple(UUID(t.id) for t in ordered),
+            visible_texts=tuple(t.content for t in ordered),
+            memory_tokens=self._tokens(render(past)) if past else 0,
+            recent_tokens=query_cost + (self._tokens(render(local)) if local else 0),
+            token_budget=self.config.token_budget,
         )
 
     def _recent_window(
@@ -85,40 +183,6 @@ class ConversationalContextBuilder:
             selected.append(message)
             used += tokens
         return tuple(reversed(selected))
-
-    def _pack_memories(
-        self,
-        memories: tuple[RetrievedMemory, ...],
-    ) -> tuple[tuple[RetrievedMemory, ...], str, int]:
-        selected: list[RetrievedMemory] = []
-        blocks: list[str] = []
-        used = 0
-        for number, memory in enumerate(memories, start=1):
-            session = self.store.get_session(memory.chunk.session_id)
-            title = session.title if session else str(memory.chunk.session_id)
-            prefix = f"[D{number}] Sesión: {title}; fecha: {memory.chunk.created_at.isoformat()}\n"
-            remaining = self.config.token_budget - used - self._tokens(prefix)
-            if remaining <= 0:
-                break
-            excerpt = self._truncate(memory.chunk.text, remaining, keep_end=False)
-            if not excerpt:
-                continue
-            evidence = memory.model_copy(
-                update={
-                    "evidence_id": f"D{number}",
-                    "chunk": memory.chunk.model_copy(
-                        update={
-                            "text": excerpt,
-                            "end_offset": memory.chunk.start_offset + len(excerpt),
-                        }
-                    ),
-                }
-            )
-            block = prefix + excerpt
-            selected.append(evidence)
-            blocks.append(block)
-            used += self._tokens(block)
-        return tuple(selected), "\n\n".join(blocks), used
 
     def _tokens(self, text: str) -> int:
         if self._token_counter is not None:

@@ -82,7 +82,7 @@ def compare(case, embedder, plan, out, ms, folder, answer=False, controls=False)
             if chunk.chunk_id not in originals:
                 assert len(chunk.message_ids) == 1
                 m = messages[chunk.message_ids[0]]
-                assert chunk.text == service.chunker._render([m])
+                assert chunk.text in m.content
                 originals[chunk.chunk_id] = chunk
         row = score(
             case,
@@ -109,9 +109,7 @@ def compare(case, embedder, plan, out, ms, folder, answer=False, controls=False)
         memories = tuple(
             RetrievedMemory(chunk=service.chunker.build_history_chunks([m])[0]) for m in evidence
         )
-        ideal = one.build_from_memories(case["query"], memories).model_copy(
-            update={"recent_messages": reference, "recent_tokens": context.recent_tokens}
-        )
+        ideal = one.build_from_memories(case["query"], memories, reference)
         citations = {
             m.evidence_id: [source[k] for k in m.chunk.message_ids] for m in ideal.memories
         }

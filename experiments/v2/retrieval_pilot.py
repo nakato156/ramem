@@ -333,13 +333,19 @@ def compare(case, history, db, root, embedder, functiongemma):
 
 
 def score(case, method, context, messages, source, recent, ms, route, originals, candidates=None):
-    if len(context.memories) > BLOCKS or context.memory_tokens > TOKENS:
+    timeline = getattr(context, "timeline_ids", ())
+    blocks = len({m.chunk.chunk_id for m in context.memories})
+    if blocks > BLOCKS or context.memory_tokens > TOKENS:
         raise ValueError("Presupuesto de memoria excedido")
     ranges = defaultdict(list)
     for memory in context.memories:
         chunk = memory.chunk
-        original = originals[chunk.chunk_id]
         keys = chunk.message_ids
+        if timeline:
+            assert len(keys) == 1
+            ranges[keys[0]].append((chunk.start_offset, chunk.end_offset))
+            continue
+        original = originals[chunk.chunk_id]
         if len(keys) == 1 and original.text == messages[keys[0]].content:
             ranges[keys[0]].append((0, len(chunk.text)))
             continue
