@@ -61,7 +61,7 @@ La primera simulación ejecuta las consultas de solo lectura de las primeras lla
 
 ## Verificación y reproducción
 
-Los [dos casos iniciales](resultados/smoke.jsonl) coincidieron en texto generado y candidatos al repetirse en el lote de ocho. Se reprodujeron las 120 decisiones del lector y las 78 consultas aceptadas. Las 42 salidas rechazadas quedaron clasificadas. Se verificaron las 240 mediciones antes de apagar Colab.
+Los [dos casos iniciales](https://github.com/nakato156/ramem/blob/9652e7a1ee823fd37c215bea71c7eebeb743241d/experiments/v2/reports/functiongemma-diagnostico/resultados/smoke.jsonl) coincidieron en texto generado y candidatos al repetirse en el lote de ocho. Se reprodujeron las 120 decisiones del lector y las 78 consultas aceptadas. Las 42 salidas rechazadas quedaron clasificadas. Se verificaron las 240 mediciones antes de apagar Colab.
 
 Para reproducir en Colab, preparar el paquete con `experiments/v2/package_pilot.py` e incluir la [auditoría revisada](../pilot-02/revised/audit.json) como `audit.json` en la raíz del paquete. Con las dependencias y pesos indicados en la configuración, ejecutar desde la raíz primero con límite 2 en una carpeta separada y después con límite 120.
 

@@ -62,7 +62,7 @@ Se construyó [un historial ficticio](../../topic_probe.py) de 24 mensajes con t
 
 ## Reproducción y decisión
 
-Se ejecutó en Google Colab con una Tesla T4, precisión de 32 bits para FunctionGemma y lotes de ocho. Se verificaron los pesos reconstruidos y las huellas del corpus. Persistió la advertencia del tokenizador del primer experimento. Se comprobaron las [dos preguntas iniciales](resultados/smoke.jsonl), las [720 mediciones](resultados/scores.jsonl) y la [configuración](resultados/run.json). Las 120 salidas nativas originales y los mensajes visibles de V1 y V2 coincidieron con el experimento 1.
+Se ejecutó en Google Colab con una Tesla T4, precisión de 32 bits para FunctionGemma y lotes de ocho. Se verificaron los pesos reconstruidos y las huellas del corpus. Persistió la advertencia del tokenizador del primer experimento. Se comprobaron las [dos preguntas iniciales](https://github.com/nakato156/ramem/blob/9652e7a1ee823fd37c215bea71c7eebeb743241d/experiments/v2/reports/functiongemma-entrada/resultados/smoke.jsonl), las [720 mediciones](resultados/scores.jsonl) y la [configuración](resultados/run.json). Las 120 salidas nativas originales y los mensajes visibles de V1 y V2 coincidieron con el experimento 1.
 
 Preparar el paquete con `experiments/v2/package_pilot.py` e incluir la auditoría de `reports/pilot-02/revised/audit.json` como `audit.json` en la raíz del paquete. Usar las revisiones y dependencias registradas, con el directorio de pesos configurado mediante `RAMEM_WEIGHTS`. Desde la raíz del paquete remoto ejecutar en orden y revisar la salida de las dos preguntas antes del lote.
 

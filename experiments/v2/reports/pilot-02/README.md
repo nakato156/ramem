@@ -8,7 +8,7 @@ La [revisión del corpus y prueba provisional](revised/README.md) documenta las 
 
 La comparación se ejecutó en una GPU NVIDIA T4 de Google Colab con 120 casos históricos y 120 del nuevo borrador. Se descargaron y verificaron las 720 mediciones por pregunta y método. La sesión de Colab quedó apagada.
 
-- [Desarrollo del primer piloto](historical/README.md)
+- La corrida histórica usó el conjunto de desarrollo del primer piloto. Para consultar sus resultados, ejecutar `git show 9652e7a:experiments/v2/reports/pilot-02/historical/README.md`.
 - [Desarrollo del segundo piloto](development/README.md)
 - [Auditoría exacta, léxica y semántica](audit.json)
 

@@ -32,7 +32,7 @@ La comparación es descriptiva, con diez familias y anotaciones sintéticas, sin
 
 ## Verificación
 
-En Google Colab se verificó EmbeddingGemma y se reutilizó la configuración anterior. [Dos casos iniciales](resultados/smoke.jsonl) reprodujeron sus mensajes visibles en el lote. Desde el paquete de [preparación](../../package_pilot.py), con las dependencias y pesos de la [ejecución](resultados/run.json), usar estos comandos en Colab.
+En Google Colab se verificó EmbeddingGemma y se reutilizó la configuración anterior. [Dos casos iniciales](https://github.com/nakato156/ramem/blob/9652e7a1ee823fd37c215bea71c7eebeb743241d/experiments/v2/reports/recuerdos-competidores/resultados/smoke.jsonl) reprodujeron sus mensajes visibles en el lote. Desde el paquete de [preparación](../../package_pilot.py), con las dependencias y pesos de la [ejecución](resultados/run.json), usar estos comandos en Colab.
 
     PYTHONPATH=src python experiments/v2/topic_retrieval.py smoke --competition --smoke
     PYTHONPATH=src python experiments/v2/topic_retrieval.py result --competition
