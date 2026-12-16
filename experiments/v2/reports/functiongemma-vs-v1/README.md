@@ -9,6 +9,12 @@
 
 Los dos métodos recibieron las mismas 180 preguntas reservadas, los mismos historiales y la misma ventana reciente, con un máximo de cinco bloques y 2.048 tokens de memoria. Se midió qué evidencia quedó visible en el contexto, incluida la ventana reciente. El corpus contiene preguntas sintéticas y anotaciones revisadas automáticamente. La prueba cubre recuperación de evidencia. La calidad de las respuestas finales queda fuera de su alcance.
 
+Este es un informe histórico. Las 180 preguntas ya se habían reutilizado, de modo que la comparación se hizo en casos conocidos.
+
+### Diferencia de parada con el planificador del servicio
+
+La generación histórica de [compare_functiongemma.py](../../compare_functiongemma.py) paraba solo con el token de fin de secuencia del modelo o con 128 tokens nuevos. El [planificador del servicio](../../../../src/ramem/memory/planner.py) también para al cerrar la llamada con `<end_function_call>`. El ejecutor histórico podía recibir una segunda llamada y rechazar la secuencia completa. En la comparación de arquitectura también cambiaron la selección de candidatos y la ruta de respaldo, por lo que la contribución de cada cambio sigue sin medirse por separado.
+
 ## Resultados de recuperación
 
 La cobertura es el promedio por pregunta de la proporción de mensajes indispensables que llegaron al contexto. Una pregunta cuenta como completa cuando incluye todos esos mensajes. Los intervalos del 95 % para la diferencia de cobertura se calcularon con 10.000 remuestreos emparejados por familia.

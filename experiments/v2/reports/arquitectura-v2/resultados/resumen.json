@@ -23,6 +23,20 @@
       20
     ],
     "absent_n": 20,
+    "clarification": [
+      {
+        "ambiguous": 0,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 0
+      },
+      {
+        "ambiguous": 0,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 0
+      }
+    ],
     "median_ms": [
       79.73342799999728,
       673.8590495000096
@@ -149,6 +163,20 @@
       12
     ],
     "absent_n": 12,
+    "clarification": [
+      {
+        "ambiguous": 8,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 8
+      },
+      {
+        "ambiguous": 8,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 8
+      }
+    ],
     "median_ms": [
       82.4702350000166,
       533.1438448750845
@@ -324,6 +352,20 @@
       18
     ],
     "absent_n": 18,
+    "clarification": [
+      {
+        "ambiguous": 12,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 12
+      },
+      {
+        "ambiguous": 12,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 11
+      }
+    ],
     "median_ms": [
       81.91293850001102,
       566.9918430000748
@@ -495,6 +537,20 @@
       60
     ],
     "absent_n": 60,
+    "clarification": [
+      {
+        "ambiguous": 0,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 0
+      },
+      {
+        "ambiguous": 0,
+        "clarified": 0,
+        "unneeded": 0,
+        "noise": 0
+      }
+    ],
     "median_ms": [
       79.43588749992614,
       746.0346879374811

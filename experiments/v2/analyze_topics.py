@@ -8,6 +8,7 @@ import numpy as np
 from corpus import SEED, digest
 from diagnose_functiongemma import write_csv
 from pilot2_run import write
+from retrieval_pilot import require
 from topic_retrieval import BLOCKS, FORMS, HERE, QUERIES, SOURCE, THRESHOLDS, cases, user_pool
 
 OUT = HERE / "reports/recuerdo-tematico/resultados"
@@ -21,15 +22,24 @@ def hit(row, method):
     return bool(set(row["evidence"]) & set(row["visible"][method]))
 
 
+def evidence_score(row):
+    """Mayor puntuación de la evidencia entre los bloques densos; -inf si no aparece."""
+    ranks = row["ranks"]
+    visible = set(row["evidence"]) & set(ranks["dense"][:BLOCKS])
+    return max((ranks["scores"][str(k)] for k in visible), default=-np.inf)
+
+
 def calibrate(rows, feature):
     """Selecciona un corte por familia excluida. Empates favorecen el más estricto."""
+    # El corte de maximum se aplica por mensaje: cuenta la evidencia, no el primer resultado.
+    positive_value = evidence_score if feature == "maximum" else lambda r: r[feature]
     cutoffs = {}
     grid = np.arange(101) / 100
     for family in sorted({r["family"] for r in rows}):
         train = [r for r in rows if r["family"] != family]
         positive = [r for r in train if r["evidence"]]
         negative = [r for r in train if not r["evidence"]]
-        values = np.array([r[feature] for r in positive])[:, None]
+        values = np.array([positive_value(r) for r in positive])[:, None]
         found = np.array([hit(r, "dense") for r in positive])[:, None]
         recall = ((values >= grid) & found).mean(axis=0)
         abstain = (np.array([r[feature] for r in negative])[:, None] < grid).mean(axis=0)
@@ -64,21 +74,31 @@ def main():
     stories = json.loads(SOURCE.read_text())
     data = [c for story in stories for c in cases(story)]
     run = json.loads((OUT / "run.json").read_text())
-    assert run["corpus"] == digest(json.dumps(data, sort_keys=True).encode())
-    assert run["ids"] == [c["id"] for c in data]
+    require(run["corpus"] == digest(json.dumps(data, sort_keys=True).encode()), "Corpus distinto")
+    require(run["ids"] == [c["id"] for c in data], "Identificadores de ejecución distintos")
     rows = list(map(json.loads, (OUT / "scores.jsonl").read_text().splitlines()))
     for c, r in zip(data, rows, strict=True):
-        assert all(r[k] == v for k, v in c.items() if k != "history")
+        where = c["id"]
+        require(all(r[k] == v for k, v in c.items() if k != "history"), f"{where}: caso distinto")
         ranks = r["ranks"]
         scores = ranks["scores"]
         dense = ranks["dense"]
-        assert dense == sorted(user_pool(c), key=lambda k: -scores[str(k)])
+        pool = user_pool(c)
+        require(set(scores) == {str(k) for k in pool}, f"{where}: puntuaciones incompletas")
+        require(np.isfinite(list(scores.values())).all(), f"{where}: puntuaciones no finitas")
+        require(dense == sorted(pool, key=lambda k: -scores[str(k)]), f"{where}: orden denso")
         for key in ("lexical", "dense", "hybrid"):
-            assert set(ranks[key]) <= set(dense)
-            assert set(ranks[key][:BLOCKS]) == set(r["visible"][key])
+            require(
+                len(ranks[key]) == len(set(ranks[key])) and set(ranks[key]) <= set(dense),
+                f"{where}: orden inválido en {key}",
+            )
+            require(set(ranks[key][:BLOCKS]) == set(r["visible"][key]), f"{where}: {key} visible")
         for t in THRESHOLDS:
-            assert set(r["visible"][str(t)]) == {k for k in dense[:BLOCKS] if scores[str(k)] >= t}
-        assert set(r["visible"]["V1"]) <= set(range(36))
+            require(
+                set(r["visible"][str(t)]) == {k for k in dense[:BLOCKS] if scores[str(k)] >= t},
+                f"{where}: resultados incompatibles con el corte {t}",
+            )
+        require(set(r["visible"]["V1"]) <= set(range(36)), f"{where}: memoria V1 fuera de rango")
         r["maximum"] = scores[str(dense[0])]
         r["margin"] = r["maximum"] - scores[str(dense[1])]
         r["overlap"] = None

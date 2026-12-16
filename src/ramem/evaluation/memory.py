@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import math
 import statistics
@@ -7,13 +9,14 @@ import time
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Literal, TextIO, cast
 from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from ramem.conversation.models import RetrievedMemory
 from ramem.conversation.service import ConversationService
+from ramem.generation.model_manager import embedding_fingerprint
 
 
 class BenchmarkTurn(BaseModel):
@@ -80,9 +83,43 @@ class MemoryBenchmarkResult(BaseModel):
     evidence_status: dict[str, int] = Field(default_factory=dict)
 
 
+def open_jsonl(path: Path) -> TextIO:
+    if path.suffix == ".gz":
+        return cast(TextIO, gzip.open(path, "rt", encoding="utf-8"))
+    return path.open(encoding="utf-8")
+
+
+def cases_digest(cases: tuple[MemoryBenchmarkCase, ...]) -> str:
+    """Hash parsed cases, independently of file formatting or compression."""
+    result = hashlib.sha256()
+    for case in cases:
+        result.update(case.model_dump_json().encode() + b"\n")
+    return result.hexdigest()
+
+
+def retrieval_manifest(
+    service: ConversationService, cases: tuple[MemoryBenchmarkCase, ...], k: int
+) -> dict[str, object]:
+    """Identify a retrieval run. It must not vary between a run and its repetition."""
+    code = hashlib.sha256()
+    for path in sorted(Path(__file__).resolve().parents[1].rglob("*.py")):
+        code.update(path.read_bytes())
+    return {
+        "schema": 1,
+        "cases_sha256": cases_digest(cases),
+        "code_sha256": code.hexdigest(),
+        "embedding_files": embedding_fingerprint(service.config.retrieval),
+        # Storage and telemetry are temporary paths; generation does not affect retrieval.
+        "config": service.config.model_dump(
+            mode="json", exclude={"storage", "telemetry", "generation"}
+        ),
+        "k": k,
+    }
+
+
 def load_memory_benchmark(path: Path) -> tuple[MemoryBenchmarkCase, ...]:
     cases: list[MemoryBenchmarkCase] = []
-    with path.open(encoding="utf-8") as stream:
+    with open_jsonl(path) as stream:
         for line_number, line in enumerate(stream, start=1):
             if not line.strip():
                 continue
@@ -276,6 +313,9 @@ def evaluate_memory_modes(
 ) -> dict[Mode, MemoryBenchmarkResult]:
     if k <= 0 or not cases:
         raise ValueError("benchmark requires cases and a positive k")
+    if not modes or len(set(modes)) != len(modes):
+        raise ValueError("benchmark modes must be non-empty and unique")
+    manifest = retrieval_manifest(service, cases, k) if predictions is not None else None
     stats = service.store.stats()
     if stats.sessions or stats.messages or stats.chunks or service.index.count():
         raise ValueError("benchmark requires a dedicated empty store")
@@ -364,6 +404,7 @@ def evaluate_memory_modes(
                     if predictions is not None:
                         predictions.append(
                             {
+                                "run": manifest,
                                 "case_id": case.case_id,
                                 "corpus_id": corpus,
                                 "mode": mode,
@@ -382,6 +423,12 @@ def evaluate_memory_modes(
                                         ],
                                         "start": item.chunk.start_offset,
                                         "end": item.chunk.end_offset,
+                                        # Phrase recall cannot be re-derived without text.
+                                        **(
+                                            {"text": item.chunk.text}
+                                            if case.relevant_phrases
+                                            else {}
+                                        ),
                                     }
                                     for item in ranking
                                 ],

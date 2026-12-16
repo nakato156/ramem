@@ -39,7 +39,12 @@ from ramem.evaluation.memory import (
     write_benchmark_result,
 )
 from ramem.generation.backends import GenerationCancelled
-from ramem.generation.model_manager import ModelManager
+from ramem.generation.model_manager import (
+    ModelManager,
+    embedding_fingerprint,
+    resolve_model_snapshot,
+    sha256,
+)
 
 app = typer.Typer(
     help="RAMEM V1 — chat local con memoria conversacional RAG",
@@ -254,17 +259,37 @@ def benchmark(
             and os.environ.get("RAMEM_RELEASE_CANDIDATE_FROZEN") != "yes"
         ):
             raise typer.BadParameter("el holdout requiere RAMEM_RELEASE_CANDIDATE_FROZEN=yes")
+        modes: tuple[Mode, ...] = ("bm25", "dense", "hybrid") if all_modes else (mode,)
         resume = None
+        if (checkpoint is not None or predictions is not None) and (
+            loaded.retrieval.embedding_provider == "embeddinggemma"
+        ):
+            snapshot = resolve_model_snapshot(
+                loaded.retrieval.embedding_model_id,
+                cache_dir=os.environ.get("SENTENCE_TRANSFORMERS_HOME"),
+            )
+            loaded = loaded.model_copy(
+                update={
+                    "retrieval": loaded.retrieval.model_copy(
+                        update={"embedding_model_id": str(snapshot)}
+                    )
+                }
+            )
         if checkpoint is not None:
-            with dataset.open("rb") as stream:
-                fingerprint = hashlib.file_digest(stream, "sha256")
-            fingerprint.update(loaded.model_dump_json().encode())
-            fingerprint.update(repr((k, mode, all_modes, predictions is not None)).encode())
-            source_root = Path(__file__).resolve().parents[1]
-            for path in sorted(source_root.rglob("*.py")):
-                fingerprint.update(path.read_bytes())
+            source = hashlib.sha256()
+            for path in sorted(Path(__file__).resolve().parents[1].rglob("*.py")):
+                source.update(path.read_bytes())
+            run = {
+                "cases_sha256": sha256(dataset),
+                "config": loaded.model_dump(mode="json"),
+                "source_sha256": source.hexdigest(),
+                "embedding_files": embedding_fingerprint(loaded.retrieval),
+                "k": k,
+                "modes": modes,
+            }
+            signature = json.dumps([run, predictions is not None], sort_keys=True)
             checkpoint.parent.mkdir(parents=True, exist_ok=True)
-            resume = (checkpoint, fingerprint.hexdigest())
+            resume = (checkpoint, hashlib.sha256(signature.encode()).hexdigest())
         with tempfile.TemporaryDirectory(prefix="ramem-benchmark-") as temporary:
             root = Path(temporary)
             isolated = loaded.model_copy(
@@ -285,7 +310,7 @@ def benchmark(
                 _service(isolated),
                 cases,
                 k=k,
-                modes=("bm25", "dense", "hybrid") if all_modes else (mode,),
+                modes=modes,
                 predictions=records if predictions else None,
                 checkpoint=resume,
             )

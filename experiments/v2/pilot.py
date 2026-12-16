@@ -58,6 +58,8 @@ def audit():
 
     report = verify(OUT / "audit.json", encode)
     print(report["count"], report["coverage"])
+    pending = sum(alert["requires_review"] for alert in report["query"]["alerts"])
+    print(f"{pending} consultas compartidas por revisar")
 
 
 def development():

@@ -5,9 +5,11 @@ from collections import Counter
 from statistics import median
 
 import numpy as np
-from analyze_architecture import contrast, read, responses
+from analyze_architecture import contrast, read, responses, verify_context
 from corpus import SEED
+from pilot2_run import clarification
 from planner_ablation import BASE, HERE, frozen, write
+from retrieval_pilot import ordered, require
 
 ROOT = HERE / "reports/cierre-v2/resultados"
 METHODS = ("V1", "V2", "neutral")
@@ -15,26 +17,18 @@ METHODS = ("V1", "V2", "neutral")
 
 def analyze(cases, rows, refs, name):
     groups = {}
-    assert len(rows) == len(cases) * 3
+    expected = {(case["id"], m) for case in cases for m in METHODS}
+    require(rows.keys() == expected, f"{name}: las filas no son las previstas")
     for case in cases:
         key = case["id"]
         triple = [rows[key, m] for m in METHODS]
         a, b, _ = triple
         for r in triple:
-            assert r["recent"] == a["recent"] and not set(r["recent"]) & set(r["visible"])
-            assert r["memory_tokens"] <= 2048 and len(r["citations"]) <= 5
-            assert set(r["visible"]) == {i for ids in r["citations"].values() for i in ids}
-            assert r["evidence"] == a["evidence"] and set(r["evidence"]) == set(case["evidence"])
-            hit = set(r["evidence"]) & set(r["visible"] + r["recent"])
-            assert set(r["hits"]) == hit
-            if r["evidence"]:
-                assert r["recall"] == len(hit) / len(r["evidence"])
+            verify_context(case, r, a["recent"])
             if r["method"] != "neutral":
                 ref = refs[name, key, r["method"]]
-                assert all(
-                    r[k] == ref[k]
-                    for k in ("citations", "hits", "recent", "query", "route", "visible")
-                )
+                for k in ("citations", "hits", "recent", "query", "route", "visible"):
+                    require(r[k] == ref[k], f"{key} · {r['method']}: {k} difiere de la referencia")
         if a["evidence"]:
             groups.setdefault("total", []).append(triple)
             if a["category"] in ("posición", "tiempo", "autor"):
@@ -49,23 +43,32 @@ def analyze(cases, rows, refs, name):
             metrics[label][METHODS[j] + "-" + METHODS[i]] = contrast(
                 [(t[i], t[j]) for t in items], np.random.default_rng(SEED)
             )
+    by_method = {m: [r for r in rows.values() if r["method"] == m] for m in METHODS}
     return dict(
         coverage=metrics,
         unchanged=sum(
             rows[c["id"], "V2"]["citations"] == rows[c["id"], "neutral"]["citations"] for c in cases
         ),
-        routes=Counter(r["route"] for r in rows.values() if r["method"] == "V2"),
-        undue={
-            m: sum(bool(r["undue"]) for r in rows.values() if r["method"] == m) for m in METHODS
-        },
-        median_ms={m: median(r["ms"] for r in rows.values() if r["method"] == m) for m in METHODS},
+        routes=Counter(r["route"] for r in by_method["V2"]),
+        undue={m: sum(bool(r["undue"]) for r in group) for m, group in by_method.items()},
+        clarification={m: clarification(group) for m, group in by_method.items()},
+        median_ms={m: median(r["ms"] for r in group) for m, group in by_method.items()},
     )
 
 
 def main():
     suites, refs = frozen()
-    scores = read(ROOT / "scores.jsonl")
-    assert len(scores) == 3 * sum(map(len, suites.values())) + len(suites["competition"])
+    scores = ordered(
+        read(ROOT / "scores.jsonl"),
+        ("suite", "id", "method"),
+        [
+            (name, c["id"], m)
+            for name, cases in suites.items()
+            for c in cases
+            for m in (*METHODS, *(("ideal",) if name == "competition" else ()))
+        ],
+        "scores.jsonl",
+    )
     summary = {}
     for name, cases in suites.items():
         rows = {
@@ -80,16 +83,17 @@ def main():
     for r in scores:
         if r["suite"] != "competition" or r["method"] == "V1":
             continue
+        where = f"{r['id']} · {r['method']}"
         ref = refs["competition", r["id"], "V2"]
         if r["method"] == "ideal":
-            assert [k for ids in r["citations"].values() for k in ids] == ref["evidence"]
-        assert r["prompt"][0] == ref["prompt"][0]
-        assert (
-            r["prompt"][1]["content"].split("CONVERSACIÓN RECIENTE:")[-1]
-            == ref["prompt"][1]["content"].split("CONVERSACIÓN RECIENTE:")[-1]
+            cited = [k for ids in r["citations"].values() for k in ids]
+            require(cited == ref["evidence"], f"{where}: no contiene solo la evidencia anotada")
+        require(r["prompt"][0] == ref["prompt"][0], f"{where}: instrucción distinta")
+        recent, previous = (
+            x["prompt"][1]["content"].split("CONVERSACIÓN RECIENTE:")[-1] for x in (r, ref)
         )
+        require(recent == previous, f"{where}: conversación reciente o pregunta distinta")
         inputs.append({**ref, **r})
-    assert len(inputs) == len(answers) == 150
     summary["same_answers_v2"] = sum(
         a["raw_answer"] == old[a["id"]]["raw_answer"] for a in answers if a["method"] == "V2"
     )

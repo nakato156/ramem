@@ -4,7 +4,9 @@ Prueba reservada del segundo piloto.
 
 **Resultado provisional con preguntas generadas y anotaciones revisadas automáticamente.**
 
-La latencia excluye la construcción de los índices. La cobertura cuenta evidencia visible en la ventana reciente o en los bloques de memoria. La recuperación indebida mide si se añadió algún bloque de memoria a una pregunta sin evidencia.
+La latencia excluye la construcción de los índices. La cobertura cuenta evidencia visible en la ventana reciente o en los bloques de memoria. La recuperación indebida mide si se añadió algún bloque de memoria a una pregunta sin evidencia. Solo cuenta las preguntas sin respuesta. Las 12 preguntas ambiguas de la prueba reservada quedan fuera de este indicador (18 de las 30 de la categoría están incluidas). El indicador no mide si el sistema se abstiene en el texto de la respuesta.
+
+Las 180 preguntas reservadas revisadas ya se reutilizaron en varias comparaciones. Los resultados describen casos conocidos, no una prueba nueva. En las 12 ambigüedades, el plan de referencia tomó la ruta de aclaración las 12 veces. V1 y las reglas no tomaron esa ruta y añadieron memoria en las 12.
 
 | Categoría | Método | Evidencia indispensable | Preguntas completas | Recuperación indebida | Mediana (ms) | Percentil 95 (ms) |
 |---|---|---:|---:|---:|---:|---:|

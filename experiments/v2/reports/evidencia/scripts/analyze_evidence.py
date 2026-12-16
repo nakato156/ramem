@@ -3,11 +3,13 @@
 import csv
 import hashlib
 import json
+import subprocess
 from collections import Counter
 from pathlib import Path
 
 from answer_pairs import BATCH_SIZE, CITATION_PATTERN, MAX_NEW_TOKENS, TRANSFORMERS_VERSION
 from evidence_probe import BASE, REPORT, bind, documents, probes, read, sources
+from retrieval_pilot import require
 
 
 def verified(smoke=False):
@@ -25,16 +27,41 @@ def verified(smoke=False):
         json.dumps(settings, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()
     for row, a in zip(inputs, answers, strict=True):
-        assert all(row[k] == a[k] for k in ("id", "method", "citations"))
-        assert a["input_sha256"] == h
+        where = f"{row['id']} · {row['method']}"
+        require(
+            all(row[k] == a[k] for k in ("id", "method", "citations")), f"{where}: entrada distinta"
+        )
+        require(a["input_sha256"] == h, f"{where}: huella de entrada distinta")
+        labels = list(dict.fromkeys(CITATION_PATTERN.findall(a["raw_answer"])))
+        require(a["cited_labels"] == labels, f"{where}: citas distintas del texto")
     return answers
+
+
+def recorded(path, expected):
+    """Busca la huella en el archivo actual y después en sus versiones confirmadas en Git.
+
+    Así el código puede evolucionar sin perder la verificación de una ejecución congelada.
+    """
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected:
+        return True
+    if Path(path).suffix != ".py":
+        return False
+    log = ["git", "log", "--format=%H", "--", path]
+    for commit in subprocess.check_output(log, text=True).split():
+        version = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True)
+        if hashlib.sha256(version.stdout).hexdigest() == expected:
+            return True
+    return False
 
 
 def main():
     run = json.loads((REPORT / "run.json").read_text())
-    assert run["generator"] == (BASE / "generator.revision").read_text().strip()
+    require(
+        run["generator"] == (BASE / "generator.revision").read_text().strip(), "Revisión distinta"
+    )
     for p, h in run["source"].items():
-        assert hashlib.sha256(Path(p).read_bytes()).hexdigest() == h
+        if not recorded(p, h):
+            raise ValueError(f"Ninguna versión de {p} coincide con la ejecución congelada")
     verified(True)
     answers = verified()
     old = {
@@ -49,13 +76,12 @@ def main():
     mapped = []
     for a, t in zip(answers, review, strict=True):
         key, m = a["id"], a["method"]
-        assert (key, m) == (t["id"], t["method"])
+        require((key, m) == (t["id"], t["method"]), f"{key} · {m}: revisión de otra fila")
         row = rows[key]
         pos = bool(row["evidence"])
         label = t["label"]
-        assert label in (
-            {"correct", "rival", "other", "abstain"} if pos else {"abstain", "unsupported"}
-        )
+        allowed = {"correct", "rival", "other", "abstain"} if pos else {"abstain", "unsupported"}
+        require(label in allowed, f"{key} · {m}: etiqueta de revisión inválida")
         labels = a["cited_labels"]
         valid = all(k in a["citations"] for k in labels)
         if m == "neutral":

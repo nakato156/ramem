@@ -3,15 +3,18 @@
 import argparse
 import csv
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from corpus import digest
 from pilot2_corpus import load
+from pilot2_run import clarification
 from plans import Plan, candidates, database
-from retrieval_pilot import before_query, instant
+from retrieval_pilot import before_query, instant, ordered, require, verify_result
+
+METHODS = ("V1", "V2 FunctionGemma")
 
 STAGES = (
     "visible_reciente",
@@ -21,10 +24,17 @@ STAGES = (
     "fuera_de_la_salida",
     "devuelto_sin_aparecer",
 )
-FILTERS = ("sesión", "autor", "inicio", "fin", "posterior_a_hoy")
+FILTERS = ("acción", "sesión", "autor", "inicio", "fin", "posterior_a_hoy")
 
 
 def diagnose(case, v1, v2):
+    where = f"{v2['id']} · {v2['method']}"
+    for row in (v1, v2):
+        verify_result(case, row)
+    require(
+        v2["route"] == (v2["plan"]["action"] if v2["plan"] else "invalid"),
+        f"{where}: la ruta no corresponde al plan",
+    )
     history = before_query(case)
     old_ids = [message["id"] for message in history]
     messages = {message["id"]: message for message in history}
@@ -41,10 +51,15 @@ def diagnose(case, v1, v2):
             eligible = [old_ids[key] for key in candidates(db, execution_case, unbounded)]
             if not plan.semantic_query:
                 original_sql = candidates(db, execution_case, plan)
-                assert [old_ids[key] for key in original_sql[:5]] == v2["candidates"]
-        assert set(v2["candidates"]) <= set(eligible)
-    assert set(v2["visible"]) <= set(v2["candidates"])
-    assert v1["recent"] == v2["recent"]
+                require(
+                    [old_ids[key] for key in original_sql[:5]] == v2["candidates"],
+                    f"{where}: los candidatos no reproducen el plan",
+                )
+        require(set(v2["candidates"]) <= set(eligible), f"{where}: candidatos no elegibles")
+    else:
+        require(not v2["candidates"], f"{where}: un plan inválido no devuelve candidatos")
+    require(set(v2["visible"]) <= set(v2["candidates"]), f"{where}: visible sin ser candidato")
+    require(v1["recent"] == v2["recent"], f"{where}: ventana reciente distinta")
     trace = []
     for key in case["evidence"]:
         row = messages[key]
@@ -56,6 +71,7 @@ def diagnose(case, v1, v2):
             for label, rejects in zip(
                 FILTERS,
                 (
+                    plan.action != "search",
                     scope is not None and row["session"] != scope,
                     plan.role != "both" and row["role"] != plan.role,
                     plan.start_date is not None and day < plan.start_date.isoformat(),
@@ -66,7 +82,10 @@ def diagnose(case, v1, v2):
             ):
                 if rejects:
                     excluded.append(label)
-            assert bool(excluded) == (key not in eligible)
+            require(
+                bool(excluded) == (key not in eligible),
+                f"{where}: los filtros no explican el mensaje {key}",
+            )
 
         if key in v2["recent"]:
             stage = STAGES[0]
@@ -117,19 +136,20 @@ def main():
     parser.add_argument("results", type=Path)
     args = parser.parse_args()
     run = json.loads((args.results / "run.json").read_text())
-    assert run["manifest"] == digest((args.corpus / "manifest.json").read_bytes())
+    require(
+        run["manifest"] == digest((args.corpus / "manifest.json").read_bytes()),
+        "Los resultados corresponden a otro corpus",
+    )
     cases = load(args.corpus, "test")
-    assert run["ids"] == [case["id"] for case in cases]
-    groups = defaultdict(dict)
-    for line in (args.results / "scores.jsonl").read_text().splitlines():
-        row = json.loads(line)
-        assert row["method"] not in groups[row["id"]]
-        groups[row["id"]][row["method"]] = row
-    assert set(groups) == set(run["ids"])
+    require(run["ids"] == [case["id"] for case in cases], "Los resultados usan otras preguntas")
+    rows = ordered(
+        list(map(json.loads, (args.results / "scores.jsonl").read_text().splitlines())),
+        ("id", "method"),
+        [(key, method) for key in run["ids"] for method in METHODS],
+        "scores.jsonl",
+    )
     traces, comparisons = [], []
-    for case in cases:
-        v1, v2 = (groups[case["id"]][method] for method in ("V1", "V2 FunctionGemma"))
-        assert v1["evidence"] == v2["evidence"] == sorted(case["evidence"])
+    for case, v1, v2 in zip(cases, rows[::2], rows[1::2], strict=True):
         trace, eligible = diagnose(case, v1, v2)
         traces.extend(trace)
         comparisons.append(
@@ -155,11 +175,11 @@ def main():
                 v2_amortized_ms=v2["ms"],
             )
         )
-    assert sum(row["in_v1"] for row in traces) == sum(len(r["v1_hits"]) for r in comparisons)
-    assert sum(row["in_v2"] for row in traces) == sum(len(r["v2_hits"]) for r in comparisons)
     write_csv(args.results / "traza-evidencia.csv", traces)
     write_csv(args.results / "diagnostico-por-pregunta.csv", comparisons)
     print(Counter(row["stage"] for row in traces))
+    for method, group in zip(METHODS, (rows[::2], rows[1::2]), strict=True):
+        print(method, clarification(group))
 
 
 if __name__ == "__main__":

@@ -370,8 +370,6 @@ def score(case, method, context, messages, source, recent, ms, route, originals,
             end = max(end, stop)
         if end >= len(messages[key].content):
             visible.add(source[key])
-    evidence = set(case["evidence"])
-    hits = evidence & (visible | recent)
     return dict(
         id=case["id"],
         family=case["family"],
@@ -382,11 +380,63 @@ def score(case, method, context, messages, source, recent, ms, route, originals,
         route=route,
         ms=ms,
         candidates=candidates,
-        evidence=sorted(evidence),
+        evidence=sorted(set(case["evidence"])),
         recent=sorted(recent),
         visible=sorted(visible),
+        **outcomes(case["evidence"], visible, recent, case["need"], context.memories),
+    )
+
+
+def outcomes(evidence, visible, recent, need, blocks):
+    """Deriva las métricas a partir de lo que llegó al contexto."""
+    evidence = set(evidence)
+    hits = evidence & {*visible, *recent}
+    return dict(
         hits=sorted(hits),
         recall=len(hits) / len(evidence) if evidence else None,
         complete=evidence <= hits if evidence else None,
-        undue=bool(context.memories) if case["need"] == "absence" else None,
+        undue=bool(blocks) if need == "absence" else None,
     )
+
+
+def require(condition, message):
+    """Valida también con `python -O`, que elimina las instrucciones assert."""
+    if not condition:
+        raise ValueError(message)
+
+
+def ordered(rows, fields, expected, label):
+    """Exige exactamente las claves previstas, sin repetir, y devuelve las filas en ese orden."""
+    found = {tuple(row[field] for field in fields): row for row in rows}
+    expected = list(expected)
+    missing, extra = set(expected) - found.keys(), found.keys() - set(expected)
+    require(
+        not missing and not extra and len(rows) == len(found) == len(expected),
+        f"{label}: claves faltantes {sorted(missing)[:3]}, ajenas {sorted(extra)[:3]}, "
+        f"{len(rows) - len(found)} repetidas",
+    )
+    return [found[key] for key in expected]
+
+
+def verify_result(case, row):
+    """Contrasta una fila guardada con su caso y vuelve a derivar sus métricas.
+
+    Las filas sin `citations` no registran los bloques parciales. En ellas la recuperación
+    indebida se deriva de los mensajes completos visibles.
+    """
+    where = f"{row['id']} · {row['method']}"
+    for key in ("id", "family", "query", "category", "need"):
+        require(row[key] == case[key], f"{where}: {key} difiere del caso")
+    require(row["evidence"] == sorted(set(case["evidence"])), f"{where}: evidencia distinta")
+    require((row["need"] == "evidence") == bool(row["evidence"]), f"{where}: necesidad incoherente")
+    known = {message["id"] for message in before_query(case)}
+    for key in ("recent", "visible"):
+        ids = set(row[key])
+        require(len(ids) == len(row[key]) and ids <= known, f"{where}: {key} inválido")
+    blocks = row.get("citations", row["visible"])
+    if "citations" in row:
+        cited = {i for ids in blocks.values() for i in ids}
+        require(set(row["visible"]) == cited, f"{where}: los bloques citables no son los visibles")
+    derived = outcomes(row["evidence"], row["visible"], row["recent"], row["need"], blocks)
+    for key, value in derived.items():
+        require(row[key] == value, f"{where}: {key} guarda {row[key]!r} y se deriva {value!r}")

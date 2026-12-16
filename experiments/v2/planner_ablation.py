@@ -9,6 +9,7 @@ from corpus import digest
 from paired_architecture import BATCH, CORPUS, HERE, compare, datasets
 from pilot import weights
 from pilot2_run import provenance, write
+from retrieval_pilot import ordered, require
 
 from ramem.memory.planner import Plan, parse_functiongemma
 
@@ -18,13 +19,19 @@ BASE = HERE / "reports/arquitectura-v2/resultados"
 def frozen():
     suites = datasets()
     run = json.loads((BASE / "run.json").read_text())
-    assert run["datasets"] == {
-        k: digest(json.dumps(v, sort_keys=True).encode()) for k, v in suites.items()
-    }
-    scores = list(map(json.loads, (BASE / "scores.jsonl").read_text().splitlines()))
-    rows = {(r["suite"], r["id"], r["method"]): r for r in scores}
-    assert len(rows) == len(scores) == 2 * sum(map(len, suites.values()))
-    return suites, rows
+    require(
+        run["datasets"]
+        == {k: digest(json.dumps(v, sort_keys=True).encode()) for k, v in suites.items()},
+        "Los conjuntos no corresponden a la ejecución de referencia",
+    )
+    fields = ("suite", "id", "method")
+    scores = ordered(
+        list(map(json.loads, (BASE / "scores.jsonl").read_text().splitlines())),
+        fields,
+        [(k, c["id"], m) for k, v in suites.items() for c in v for m in ("V1", "V2")],
+        "Referencia de arquitectura",
+    )
+    return suites, {tuple(r[k] for k in fields): r for r in scores}
 
 
 def check_case(case, name, rows, embedder, answer):

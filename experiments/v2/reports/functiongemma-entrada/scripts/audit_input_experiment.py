@@ -11,30 +11,33 @@ from diagnose_functiongemma import diagnose, write_csv
 from input_experiment import HERE, VARIANTS
 from pilot import parse
 from pilot2_corpus import load
-from pilot2_run import paired, write
-from retrieval_pilot import ReferencePlan
+from pilot2_run import clarification, paired, write
+from retrieval_pilot import ReferencePlan, ordered, require, verify_result
 
 OUT = HERE / "reports/functiongemma-entrada/resultados"
 PRIMARY = {"posición", "tiempo", "autor"}
 
 
 def check(case, base, row):
-    assert row["query"] == case["query"] and row["evidence"] == sorted(case["evidence"])
-    assert row["recent"] == base["recent"]
-    hits = set(row["evidence"]) & (set(row["visible"]) | set(row["recent"]))
-    assert hits == set(row["hits"])
-    if row["evidence"]:
-        assert row["recall"] == len(hits) / len(row["evidence"])
+    verify_result(case, row)
+    where = f"{row['id']} · {row['method']}"
+    require(row["recent"] == base["recent"], f"{where}: ventana reciente distinta")
     if row["method"] == "V1":
         return
     trace = row["trace"]
-    assert case["query"] in trace["prompt"] and trace["ids"] and trace["batch_size"] == 8
+    require(
+        case["query"] in trace["prompt"] and trace["ids"] and trace["batch_size"] == 8,
+        f"{where}: traza incompleta",
+    )
+    plan = error = None
     try:
-        plan = parse("FunctionGemma", trace["parser_input"])
+        plan = parse("FunctionGemma", trace["parser_input"]).model_dump(mode="json")
     except (ValueError, KeyError, TypeError) as exc:
-        assert type(exc).__name__ == row["error"] and row["plan"] is None and not row["candidates"]
-    else:
-        assert row["error"] is None and plan.model_dump(mode="json") == row["plan"]
+        error = type(exc).__name__
+    require(
+        (row["plan"], row["error"]) == (plan, error),
+        f"{where}: el plan guardado no se deriva del texto generado",
+    )
 
 
 def diagnostic(case, base, row):
@@ -77,6 +80,7 @@ def summarize(rows, original, base, details):
         median_ms=median(r["ms"] for r in rows),
         undue=sum(bool(r["undue"]) for r in rows),
         clarify=sum(r["route"] == "clarify" and r["need"] == "clarify" for r in rows),
+        clarification=clarification(rows),
     )
     for target, control in (("original", original), ("v1", base)):
         ref = [r for r in control if r["category"] in PRIMARY]
@@ -110,13 +114,19 @@ def main():
     root = HERE / "pilot2_corpus_revised"
     cases = load(root, "development")
     run = json.loads((OUT / "run.json").read_text())
-    assert run["split"] == "development" and run["manifest"] == digest(
-        (root / "manifest.json").read_bytes()
+    require(
+        run["split"] == "development"
+        and run["manifest"] == digest((root / "manifest.json").read_bytes()),
+        "Los resultados corresponden a otro corpus",
     )
-    assert run["ids"] == [c["id"] for c in cases]
-    rows = list(map(json.loads, (OUT / "scores.jsonl").read_text().splitlines()))
+    require(run["ids"] == [c["id"] for c in cases], "Los resultados usan otras preguntas")
     methods = ("V1", *VARIANTS)
-    assert [(r["id"], r["method"]) for r in rows] == [(c["id"], m) for c in cases for m in methods]
+    rows = ordered(
+        list(map(json.loads, (OUT / "scores.jsonl").read_text().splitlines())),
+        ("id", "method"),
+        [(c["id"], m) for c in cases for m in methods],
+        "scores.jsonl",
+    )
     groups = {m: [r for r in rows if r["method"] == m] for m in methods}
     summary = {}
     all_details = []

@@ -2,7 +2,7 @@
 
 Desarrollo del segundo piloto.
 
-La latencia excluye la construcción de los índices. La cobertura cuenta evidencia visible en la ventana reciente o en los bloques de memoria. La recuperación indebida mide si se añadió algún bloque de memoria a una pregunta sin evidencia.
+La latencia excluye la construcción de los índices. La cobertura cuenta evidencia visible en la ventana reciente o en los bloques de memoria. La recuperación indebida mide si se añadió algún bloque de memoria a una pregunta sin evidencia. Solo cuenta las preguntas sin respuesta. Las 8 preguntas ambiguas de desarrollo quedan fuera de este indicador (12 de las 20 de la categoría están incluidas). El indicador no mide si el sistema se abstiene en el texto de la respuesta. En las ocho ambigüedades, el plan de referencia tomó la ruta de aclaración las ocho veces. V1 y las reglas añadieron memoria en las ocho.
 
 | Categoría | Método | Evidencia indispensable | Preguntas completas | Recuperación indebida | Mediana (ms) | Percentil 95 (ms) |
 |---|---|---:|---:|---:|---:|---:|

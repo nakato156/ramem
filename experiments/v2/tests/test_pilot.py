@@ -44,6 +44,11 @@ def test_containment_and_semantics():
     other = read_split("train")[0]
     report = inspect({"left": [a], "right": [other]}, lambda texts: np.ones((len(texts), 1)))
     assert report["flags"][0][-1] == ["semantic"]
+    other = deepcopy(other) | {"query": a["query"], "sql": "distinto"}
+    report = inspect({"left": [a], "right": [other]})
+    assert not report["flags"]
+    assert report["query"]["alerts"][0]["requires_review"]
+    assert report["query"]["coverage"] == {"left": {"right": 1}, "right": {"left": 1}}
 
 
 def test_reference_candidates_and_read_only():

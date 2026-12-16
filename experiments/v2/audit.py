@@ -73,7 +73,40 @@ def inspect(groups, encoder=None):
         semantic=bool(encoder),
         flags=flags,
         coverage={a: {b: len(covered[a, b]) / count[a] for b in groups if a != b} for a in groups},
+        query=shared_queries(groups, flags),
     )
+
+
+def shared_queries(groups, flags):
+    """Alerta de consultas normalizadas iguales, independiente de las coincidencias que bloquean.
+
+    Una pregunta repetida sobre historias distintas no demuestra contaminación. Se marca
+    `requires_review` cuando ningún otro criterio explica alguno de los pares.
+    """
+    ids = {name: defaultdict(list) for name in groups}
+    for name, rows in groups.items():
+        for row in rows:
+            if query := norm(row["query"]):
+                ids[name][query].append(row["id"])
+    flagged = {tuple(flag[:4]) for flag in flags}
+    alerts = []
+    coverage = {name: {} for name in groups}
+    for left, right in combinations(groups, 2):
+        common = sorted(ids[left].keys() & ids[right].keys())
+        for a, b in ((left, right), (right, left)):
+            coverage[a][b] = sum(len(ids[a][query]) for query in common) / len(groups[a])
+        for query in common:
+            pairs = {(left, i, right, j) for i in ids[left][query] for j in ids[right][query]}
+            alerts.append(
+                dict(
+                    left=left,
+                    left_ids=ids[left][query],
+                    right=right,
+                    right_ids=ids[right][query],
+                    requires_review=not pairs <= flagged,
+                )
+            )
+    return dict(alerts=alerts, coverage=coverage)
 
 
 def verify(output, encoder=None, root=ROOT):

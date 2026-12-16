@@ -12,6 +12,8 @@ La comparación se ejecutó en una GPU NVIDIA T4 de Google Colab con 120 casos h
 - [Desarrollo del segundo piloto](development/README.md)
 - [Auditoría exacta, léxica y semántica](audit.json)
 
+Las 180 preguntas revisadas de la prueba reservada ya se han reutilizado en varias comparaciones. Las comparaciones sobre ellas se hacen en casos conocidos. En la categoría de ausencia o ambigüedad, el indicador de recuperación indebida excluye 8 preguntas ambiguas de desarrollo y 12 de prueba, y no mide la abstención en el texto de la respuesta.
+
 La auditoría del borrador encontró cero coincidencias según sus umbrales al comparar ambas particiones entre sí y con el corpus histórico, en ambas direcciones.
 
 En el nuevo desarrollo, la cobertura media por pregunta de las reglas subió del 70 % al 90 % en consultas mixtas y bajó del 80 % al 65 % en tiempo. En posición, los tres métodos recuperaron toda la evidencia de las 20 preguntas. La mediana de latencia fue de 84,4 milisegundos para V1 y de 1,8 para las reglas. En tiempo, las reglas dejaron cuatro mensajes indispensables fuera de la selección y cinco candidatos fuera del contexto final. Los planes de referencia conservaron esos cinco candidatos, que tampoco llegaron al contexto. Cada categoría incluyó cuatro familias de desarrollo con un conjunto de plantillas compartido. Las conclusiones de integración dependen de la prueba reservada.

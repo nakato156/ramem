@@ -135,6 +135,10 @@ def paired(one, other, metric, rng):
     for left, right in zip(one, other, strict=True):
         if left["id"] != right["id"]:
             raise ValueError("Las mediciones no corresponden a las mismas preguntas")
+        if left["family"] != right["family"]:
+            raise ValueError(f"Familias distintas para {left['id']}")
+        if (left[metric] is None) != (right[metric] is None):
+            raise ValueError(f"{metric} solo es aplicable a una medición de {left['id']}")
         if left[metric] is not None:
             families[left["family"]].append(float(left[metric]) - float(right[metric]))
     if not families:
@@ -146,6 +150,21 @@ def paired(one, other, metric, rng):
     lo, hi = np.quantile(means, (0.025, 0.975))
     return dict(
         delta=float(totals.sum() / sizes.sum()), low=float(lo), high=float(hi), families=len(sizes)
+    )
+
+
+def clarification(rows):
+    """Separa la acción observable de aclarar de la memoria añadida ante preguntas ambiguas.
+
+    El conteo se basa en la ruta registrada por el evaluador.
+    """
+    ambiguous = [r for r in rows if r["need"] == "clarify"]
+    asked = [r["need"] for r in rows if r["route"] == "clarify"]
+    return dict(
+        ambiguous=len(ambiguous),
+        clarified=asked.count("clarify"),
+        unneeded=len(asked) - asked.count("clarify"),
+        noise=sum(bool(r.get("citations", r["visible"])) for r in ambiguous),
     )
 
 
@@ -233,7 +252,15 @@ def summarize(rows, output, split, automated_review=False):
     diagnoses = {cat: error_counts(groups[cat, METHODS[2]]) for cat in categories}
     write(
         output / "summary.json",
-        dict(categories=categories, intervals=comparisons, examples=examples, diagnoses=diagnoses),
+        dict(
+            categories=categories,
+            intervals=comparisons,
+            examples=examples,
+            diagnoses=diagnoses,
+            clarification={
+                m: clarification([r for r in rows if r["method"] == m]) for m in METHODS
+            },
+        ),
     )
     report = [
         "# RaMem V2 · Recuperación de evidencia",
@@ -363,7 +390,10 @@ def main():
                     texts, normalize_embeddings=True, batch_size=32, show_progress_bar=False
                 )
 
-        write(args.output, audit(args.corpus, encoder))
+        report = audit(args.corpus, encoder)
+        write(args.output, report)
+        pending = sum(alert["requires_review"] for alert in report["query"]["alerts"])
+        print(f"{len(report['blocking'])} bloqueos, {pending} consultas compartidas por revisar")
     elif args.split == "freeze":
         for split in ("development", "test"):
             review_gate(load(args.corpus, split), args.automated_review)

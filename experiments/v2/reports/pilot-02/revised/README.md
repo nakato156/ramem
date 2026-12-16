@@ -4,6 +4,8 @@ Esta versión incorpora las correcciones de la [revisión con Claude](../revisio
 
 Se cambió la longitud y el orden de los historiales por familia, se reasignaron los identificadores de evidencia y se corrigieron preguntas que presuponían hechos ausentes o no delimitaban la sesión. También se variaron las ubicaciones y se cambiaron algunos hechos repetidos entre sesiones de paráfrasis. Los casos de sesión inexistente conservan una búsqueda válida con resultado vacío.
 
+Las 180 preguntas reservadas revisadas ya se han reutilizado en varias comparaciones, así que cualquier comparación sobre ellas se hace en casos conocidos y no sirve como prueba reservada nueva. En la categoría de ausencia o ambigüedad, el indicador de recuperación indebida excluye las 12 preguntas ambiguas de la prueba (y las 8 de desarrollo). Tampoco mide la abstención en el texto de la respuesta.
+
 La procedencia del corpus sigue siendo sintética. La revisión automatizada permite una comparación provisional del comportamiento del evaluador. El criterio de integración del plan aprobado requiere que una persona aporte preguntas originales y valide las anotaciones.
 
 - [Desarrollo revisado](../../../pilot2_corpus_revised/development.jsonl)

@@ -121,15 +121,28 @@ El piloto con el embedder de hashing solo comprueba el protocolo.
 | LoCoMo · Recall@10 por turno | 1.527 | 73,8 % | 81,7 % | **82,6 %** |
 | LongMemEval · Recall@10 por sesión | 470 | 89,2 % | 93,4 % | **96,0 %** |
 | LongMemEval · Recall@10 por turno | 470 | **77,6 %** | 72,7 % | 72,8 % |
-| LoCoMo · F1 de respuesta | 1.986 | 13,3 % | **14,6 %** | 14,5 % |
+| LoCoMo · F1 histórico con preguntas adversariales | 1.986 | 13,3 % | **14,6 %** | 14,5 % |
+| LoCoMo · F1 de las preguntas respondibles | 1.540 | 17,11 % | **18,83 %** | 18,70 % |
 
 Recall@10 mide qué proporción de la evidencia anotada aparece entre los diez
 primeros fragmentos recuperados. Por sesión, basta con que aparezca un fragmento
 de la sesión de referencia. Por turno, el fragmento debe contener el turno
 anotado. El F1 promedia el solapamiento de tokens entre las respuestas generadas
-y las de referencia. En LoCoMo fue de 0,3 % sin contexto y de 21,4 % con evidencia
-de referencia. El intervalo de confianza del 95 % para la diferencia de F1 entre
-híbrido y denso abarca de −0,79 a +0,66 puntos porcentuales.
+y las de referencia. La fila histórica mezcla las 446 preguntas adversariales y se
+conserva sin cambios. La fila de 1.540 preguntas respondibles las excluye. Sin
+contexto, el F1 histórico fue de 0,3 % y el de las respondibles de 0,36 %. Con la
+evidencia de referencia fue de 21,4 % y de 27,57 %. El intervalo de confianza del
+95 % para la diferencia del F1 histórico entre híbrido y denso abarca de −0,79 a +0,66 puntos
+porcentuales.
+
+En las 446 preguntas adversariales, cada condición obtuvo 0 con el detector
+textual histórico de abstención. Ese 0 no permite inferir la calidad real de
+abstención del modelo. Además, 1.899 de las 1.986 respuestas sin contexto repiten
+marcadores. Los 9.944 registros de recuperación y repetición recalculados
+coinciden con los archivados, y las métricas históricas se conservan sin cambios.
+
+Nueve casos de LoCoMo tienen turnos anotados que el adaptador no pudo resolver.
+En LongMemEval, 32 casos tienen sesiones relevantes sin turnos marcados.
 
 La repetición híbrida coincidió en el top 10 en el 100 % de las preguntas de
 ambos conjuntos. LongMemEval se evaluó solo en recuperación. La corrida del

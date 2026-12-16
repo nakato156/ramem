@@ -185,26 +185,26 @@
       ]
     },
     "maximum": {
-      "found": 111,
+      "found": 105,
       "undue": 7,
-      "messages": 0.7333333333333333,
+      "messages": 0.7,
       "distractor": 3,
       "by_form": {
-        "es": 42,
-        "en": 45,
-        "indirect": 24
+        "es": 39,
+        "en": 43,
+        "indirect": 23
       },
       "by_query": {
-        "literal": 26,
-        "paraphrase": 23,
-        "typo": 14,
-        "mixed": 24,
+        "literal": 24,
+        "paraphrase": 22,
+        "typo": 13,
+        "mixed": 22,
         "english": 24
       },
-      "difference_v1": -0.35555555555555557,
+      "difference_v1": -0.38888888888888884,
       "interval_v1": [
-        -0.4555555555555555,
-        -0.2555555555555556
+        -0.5111111111111112,
+        -0.2722222222222222
       ]
     },
     "margin": {
@@ -239,12 +239,12 @@
       "caligrafia": 0.5,
       "ceramica": 0.5,
       "encuadernacion": 0.5,
-      "fotografia": 0.5,
+      "fotografia": 0.52,
       "marionetas": 0.5,
       "mosaico": 0.5,
       "origami": 0.5,
       "reposteria": 0.5,
-      "senderismo": 0.5
+      "senderismo": 0.52
     },
     "margin": {
       "ajedrez": 0.07,

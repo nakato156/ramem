@@ -40,6 +40,39 @@ def test_cutoff_uses_other_families_only():
     assert rows[2]["visible"]["maximum"] == []
 
 
+def test_maximum_cutoff_uses_evidence_score():
+    from analyze_topics import calibrate, evidence_score
+
+    rows = [
+        dict(
+            family=family,
+            maximum=top,
+            evidence=evidence,
+            visible={"dense": [1, 2]},
+            ranks={"dense": [1, 2], "scores": {"1": top, "2": second}},
+        )
+        for family in ("a", "b")
+        for top, second, evidence in [(0.9, 0.4, [2]), (0.3, 0.2, [])]
+    ]
+    assert calibrate(rows, "maximum") == {"a": 0.4, "b": 0.4}
+    assert rows[0]["visible"]["maximum"] == [1, 2]
+    assert evidence_score(rows[0] | {"evidence": [9]}) == -float("inf")
+
+
+def test_paired_rejects_mismatched_rows():
+    import numpy as np
+    import pytest
+    from pilot2_run import paired
+
+    row = {"id": "x", "family": "a", "recall": 1.0}
+    null = row | {"recall": None}
+    rng = np.random.default_rng(0)
+    assert paired([null], [null], "recall", rng) is None
+    for left, right in [(row, row | {"family": "b"}), (row, null), (null, row)]:
+        with pytest.raises(ValueError):
+            paired([left], [right], "recall", rng)
+
+
 def test_competition_uses_same_history_and_correct_speakers():
     from itertools import batched
 

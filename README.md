@@ -161,10 +161,16 @@ línea experimental de V2 y quedó fuera de esta corrida.
 | LoCoMo · Recall@10 por turno | 1.527 | 73,8 % | 81,7 % | **82,6 %** |
 | LongMemEval · Recall@10 por sesión | 470 | 89,2 % | 93,4 % | **96,0 %** |
 | LongMemEval · Recall@10 por turno | 470 | **77,6 %** | 72,7 % | 72,8 % |
-| LoCoMo · F1 de respuesta | 1.986 | 13,3 % | **14,6 %** | 14,5 % |
+| LoCoMo · F1 histórico con preguntas adversariales | 1.986 | 13,3 % | **14,6 %** | 14,5 % |
+| LoCoMo · F1 de las preguntas respondibles | 1.540 | 17,11 % | **18,83 %** | 18,70 % |
 
 Recall@10 mide la proporción de evidencia anotada entre los diez primeros fragmentos
-recuperados. El F1 de respuesta mide el solapamiento de tokens con la referencia.
+recuperados. El F1 de respuesta mide el solapamiento de tokens con la referencia. La
+fila histórica incluye 446 preguntas adversariales, donde cada condición obtuvo 0 con
+el detector textual histórico. Ese valor no permite inferir la calidad real de la
+abstención. Sin contexto, el F1 de las respondibles fue de 0,36 % y con la evidencia de
+referencia de 27,57 %. Hay 9 casos de LoCoMo con turnos sin resolver y 32 de LongMemEval
+con sesiones relevantes sin turnos marcados.
 
 - [Protocolo y tabla de resultados](docs/memory-evaluation.md#resultados-de-locomo-y-longmemeval-en-gpu)
 - [Resultados por pregunta, métricas y registros](reports/benchmarking/locomo-longmemeval-2026-12-11/README.md)

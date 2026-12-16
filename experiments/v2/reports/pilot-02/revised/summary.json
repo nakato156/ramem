@@ -2970,5 +2970,25 @@
       "outside_context": 0,
       "delegated": 0
     }
+  },
+  "clarification": {
+    "V1": {
+      "ambiguous": 12,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 12
+    },
+    "V2 reglas": {
+      "ambiguous": 12,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 12
+    },
+    "V2 referencia": {
+      "ambiguous": 12,
+      "clarified": 12,
+      "unneeded": 0,
+      "noise": 0
+    }
   }
 }

@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from ramem.generation.model_manager import model_fingerprint
+
 BATCH_SIZE = 6
 MAX_NEW_TOKENS = 128
 TRANSFORMERS_VERSION = "4.57.6"
@@ -32,7 +34,9 @@ def generate(rows, model_path, output):
 
     Cada fila aporta id, method, prompt y citations. El prompt contiene los
     mensajes que se pasarían al backend del servicio. Para reanudar, usa las
-    mismas filas en el mismo orden y conserva los pesos en la misma ruta.
+    mismas filas en el mismo orden y conserva los pesos en la misma ruta. Cada
+    respuesta guarda en model_sha256 la huella de los pesos y del tokenizador.
+    Los archivos históricos sin huella del modelo se verifican en los análisis archivados.
     """
     model_path = Path(model_path).resolve(strict=True)
     keys = [(row["id"], row["method"]) for row in rows]
@@ -67,9 +71,18 @@ def generate(rows, model_path, output):
             raise ValueError(f"El archivo contiene resultados de otra ejecución: {path}")
         if len(answers) < len(rows) and len(answers) % BATCH_SIZE:
             raise ValueError(f"El archivo termina con un lote incompleto: {path}")
-    if len(answers) == len(rows):
+    if not rows:
         if not path.exists():
             _write_answers(path, answers)
+        return path
+    model_files = model_fingerprint(model_path)
+    model_sha256 = hashlib.sha256(json.dumps(model_files, sort_keys=True).encode()).hexdigest()
+    if any(answer.get("model_sha256") != model_sha256 for answer in answers):
+        raise ValueError(
+            f"Las respuestas guardadas no acreditan estos pesos y tokenizador: {path}. "
+            "Genera en otro directorio."
+        )
+    if len(answers) == len(rows):
         return path
 
     import torch
@@ -140,6 +153,7 @@ def generate(rows, model_path, output):
                         "citations": row["citations"],
                         "cited_labels": list(dict.fromkeys(CITATION_PATTERN.findall(answer))),
                         "input_sha256": input_sha256,
+                        "model_sha256": model_sha256,
                     }
                 )
             _write_answers(path, answers)

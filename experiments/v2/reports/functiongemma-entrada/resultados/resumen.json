@@ -13,6 +13,12 @@
     "median_ms": 80.25949649993436,
     "undue": 12,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": null,
+      "unneeded": null,
+      "noise": 8
+    },
     "original": {
       "delta": 0.43333333333333335,
       "low": 0.24166666666666667,
@@ -44,6 +50,12 @@
     "median_ms": 692.988339999971,
     "undue": 3,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 8
+    },
     "original": {
       "delta": 0.0,
       "low": 0.0,
@@ -101,6 +113,12 @@
     "median_ms": 398.1720961250801,
     "undue": 7,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 7
+    },
     "original": {
       "delta": -0.025,
       "low": -0.10854166666666648,
@@ -157,6 +175,12 @@
     "median_ms": 682.9334577499822,
     "undue": 3,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 7
+    },
     "original": {
       "delta": 0.041666666666666664,
       "low": 0.0,
@@ -213,6 +237,12 @@
     "median_ms": 435.9038032499427,
     "undue": 5,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 7
+    },
     "original": {
       "delta": 0.041666666666666664,
       "low": 0.0,
@@ -270,6 +300,12 @@
     "median_ms": 697.7777566250438,
     "undue": 5,
     "clarify": 0,
+    "clarification": {
+      "ambiguous": 8,
+      "clarified": 0,
+      "unneeded": 0,
+      "noise": 8
+    },
     "original": {
       "delta": -0.008333333333333333,
       "low": -0.025,
