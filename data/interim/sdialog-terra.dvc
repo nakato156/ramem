@@ -1,0 +1,6 @@
+outs:
+- md5: 84069c3b9b2fc7d835f7503147a59c74.dir
+  size: 314753
+  nfiles: 111
+  hash: md5
+  path: sdialog-terra

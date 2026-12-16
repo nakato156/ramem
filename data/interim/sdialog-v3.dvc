@@ -1,0 +1,6 @@
+outs:
+- md5: d09ac834790dfc03bc88063211d604c2.dir
+  size: 578350
+  nfiles: 114
+  hash: md5
+  path: sdialog-v3

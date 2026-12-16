@@ -23,8 +23,20 @@ sys.path[:0] = [str(HERE.parent / "slm-comparison"), str(HERE.parent / "v2")]
 SETTINGS = yaml.safe_load((HERE / "params.yaml").read_text())
 # Corpus de entrenamiento y sufijo de sus resultados; RAMEM_CORPUS lo fija --corpus.
 CORPUS = os.environ.get("RAMEM_CORPUS", "slm-v1")
-DATA = Path("data/processed") / CORPUS
-TAG = {"slm-v1": "_ft", "slm-v2": "_ft_sq"}[CORPUS]
+TIMELINE = CORPUS.startswith("slm-v3")
+DATA = Path(
+    os.getenv(
+        "RAMEM_DATA",
+        str(Path("data/processed") / ("slm-v3-candidates" if CORPUS == "slm-v3" else CORPUS)),
+    )
+)
+TAG = {
+    "slm-v1": "_ft",
+    "slm-v2": "_ft_sq",
+    "slm-v3": "_ft_v3",
+    "slm-v3-full": "_ft_v3_full",
+    "slm-v3-weighted": "_ft_v3_full",
+}[CORPUS]
 WEIGHTS = Path(os.environ.setdefault("RAMEM_WEIGHTS", "weights"))
 PACKAGES = ("torch", "transformers", "unsloth", "unsloth_zoo", "peft", "bitsandbytes")
 
@@ -55,11 +67,16 @@ def fetch(name, out, smoke):
 
 
 def supervised(split):
-    """Mismo formato que inspeccionó la comparación base: sin fechas ni contexto reciente."""
-    from run import tasks
-
+    """Conserva los formatos históricos y comparte la línea temporal de V3."""
     for line in (DATA / f"{split}.jsonl").read_text().splitlines():
         row = json.loads(line)
+        if TIMELINE:
+            from ramem.conversation.timeline import training_prompt
+
+            yield row, training_prompt(row["question"], row["messages"])
+            continue
+        from run import tasks
+
         fake = dict(
             row,
             suite="contract",
@@ -92,6 +109,8 @@ def train(name, out, smoke):
     import torch
     from transformers import DataCollatorForSeq2Seq, Trainer, TrainingArguments, set_seed
 
+    if TIMELINE:
+        fetch(name, out, smoke)
     p, spec = SETTINGS["training"], SETTINGS["models"][name]
     total = torch.cuda.get_device_properties(0).total_memory
     # Tope duro: si el entrenamiento no cabe en una tarjeta de 4 GB, falla aquí.
@@ -208,6 +227,8 @@ def bench(name, out, smoke):
         sha256=sha(WEIGHTS / tuned / "model.safetensors"),
         commit=os.environ.get("RAMEM_COMMIT"),
     )
+    if TIMELINE:
+        baseline.CONTEXTS = Path("data/processed/contexts-timeline.jsonl")
     baseline.CONFIG = out / f"{tuned}.params.yaml"
     baseline.CONFIG.write_text(
         yaml.safe_dump({"batch": SETTINGS["batch"], "models": {tuned: spec}})
@@ -246,7 +267,49 @@ def dev(name, out, smoke):
     print(tuned, "dev", {k: dict(v) for k, v in counts.items()}, flush=True)
 
 
-STAGES = dict(fetch=fetch, train=train, merge=merge, bench=bench, dev=dev)
+def paired(name, out, smoke):
+    """Genera base y ajuste sobre las mismas entradas congeladas."""
+    import answer_pairs
+
+    from ramem.conversation.timeline import prompt, training_prompt
+
+    evaluation = Path(os.environ["RAMEM_EVAL"])
+    if sha(evaluation) != os.environ["RAMEM_EVAL_SHA256"]:
+        raise ValueError("La evaluación no coincide con la huella congelada")
+    answer_pairs.BATCH_SIZE = SETTINGS["batch"]
+    arms = (("base", name), ("sft", f"{name}{TAG}"))
+    if CORPUS in {"slm-v3-full", "slm-v3-weighted"}:
+        arms = (("sft", f"{name}{TAG}"),)
+    if reference := os.getenv("RAMEM_REFERENCE"):
+        arms = (("ramem-original", reference),)
+        spec = yaml.safe_load((HERE.parent / "slm-comparison/params.yaml").read_text())
+        expected = spec["models"]["generator"]["sha256"]
+        if sha(WEIGHTS / reference / "model.safetensors") != expected:
+            raise ValueError("Los pesos de RaMem original no coinciden con la revisión fijada")
+    native = bool(reference and os.getenv("RAMEM_REFERENCE_NATIVE") == "1")
+    if native:
+        arms = (("ramem-native", reference),)
+    for split, path in (("", evaluation), ("-test", DATA / "test.jsonl")):
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        if smoke:
+            rows = rows[:3]
+        jobs = [
+            dict(
+                id=row["id"],
+                method="plain",
+                citations={},
+                prompt=training_prompt(row["question"], row["messages"]),
+            )
+            for row in rows
+        ]
+        if native:
+            for job in jobs:
+                job["prompt"][0] = prompt("", "", structured=False)[0]
+        for arm, model in arms:
+            answer_pairs.generate(jobs, WEIGHTS / model, out / f"{name}{TAG}" / f"{arm}{split}")
+
+
+STAGES = dict(fetch=fetch, train=train, merge=merge, bench=bench, dev=dev, paired=paired)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -254,15 +317,25 @@ if __name__ == "__main__":
     parser.add_argument("model", choices=SETTINGS["models"])
     parser.add_argument("--corpus", choices=SETTINGS["data"], default=CORPUS)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.corpus != CORPUS:  # las rutas se fijan al importar: se relanza con el corpus pedido
         os.environ["RAMEM_CORPUS"] = args.corpus
         os.execv(sys.executable, [sys.executable, *sys.argv])
-    out = Path("smoke" if args.smoke else "result")
+    if TIMELINE and args.smoke:
+        TAG += "_smoke"
+    out = args.out or Path("smoke" if args.smoke else "result")
     out.mkdir(exist_ok=True)
     if args.stage != "all":
         STAGES[args.stage](args.model, out, args.smoke)
     else:  # un proceso por etapa, para liberar la memoria de la tarjeta entre ellas
-        for stage in STAGES:
+        stages = (
+            ("fetch", "train", "merge", "dev", "paired")
+            if TIMELINE
+            else ("fetch", "train", "merge", "bench", "dev")
+        )
+        for stage in stages:
             flags = ["--smoke"] if args.smoke else []
-            subprocess.run([sys.executable, __file__, stage, args.model, *flags], check=True)
+            subprocess.run(
+                [sys.executable, __file__, stage, args.model, "--out", str(out), *flags], check=True
+            )

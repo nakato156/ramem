@@ -1,0 +1,6 @@
+outs:
+- md5: ab3c53a9ffde538d8c1a01c0666b86ca.dir
+  size: 953802
+  nfiles: 6
+  hash: md5
+  path: slm-v3-candidates

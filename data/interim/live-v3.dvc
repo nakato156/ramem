@@ -1,0 +1,6 @@
+outs:
+- md5: 761f0dec785062c884c76611470cf2dd.dir
+  size: 210478
+  nfiles: 108
+  hash: md5
+  path: live-v3

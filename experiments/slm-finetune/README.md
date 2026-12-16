@@ -295,3 +295,737 @@ La primera orden de `run.py` descarga la revisión fijada, comprueba las huellas
 Los resultados están en `artifacts/slm-finetune`, versionados con Data Version Control (DVC) en `artifacts/slm-finetune.dvc`. El corpus `slm-v2` es la salida de la etapa `corpus` de `dvc.yaml` y el archivo de SQuAD-es v2 está fijado en `sources.dvc`. Cada modelo guarda su adaptador, sus respuestas y tres registros (`.train.json`, `.json`, `.dev.json`) con la revisión, las huellas, la tarjeta, las versiones de las bibliotecas y el commit de git. Los entrenamientos corrieron en el commit `06f44ef` y la medición de desarrollo en `7656aee`. La carpeta `fit-t4` contiene la prueba de memoria, `repeat-4060ti` la repetición de Qwen y `review` la segunda lectura. Los pesos fundidos no se guardan: se reconstruyen con `run.py merge`.
 
 Este informe se redactó con ayuda de agentes de inteligencia artificial. Sus cifras deben validarse con una persona experta antes de publicarse.
+
+## Preparación de la línea temporal para slm-v3
+
+Desde la raíz del repositorio se puede reconstruir la evaluación cronológica sin reemplazar la histórica.
+
+```sh
+python experiments/slm-comparison/contexts.py --timeline data/processed/contexts-timeline.jsonl
+```
+
+La reconstrucción conserva el conjunto de mensajes congelado. Al combinar memoria y
+turnos recientes se corrigieron 17 contextos desordenados entre 688 y se eliminaron
+17 repeticiones en 11 contextos. Los cuatro casos de competencia afectados fueron
+`tren/ausente`, `presupuesto/vigente`, `difusion/ausente` y `vivero/ausente`.
+Se comprobaron los identificadores y textos originales, el orden temporal y la
+correspondencia de citas. Los 48 casos de contrato usan la secuencia sintética
+del diagnóstico. En los otros 640 se verificó la fecha de corte de la pregunta.
+
+El servicio usa una sola secuencia y asigna D1, D2 y siguientes después de seleccionar
+los mensajes. Para adaptadores entrenados con el contrato estructurado se activa
+`generation.structured_output`. El servicio espera a validar la respuesta completa
+antes de emitir el texto. Los modelos anteriores conservan la salida de texto libre.
+El experimento mide la preparación de entradas. Queda pendiente medir el efecto
+en la recuperación y las respuestas de los modelos.
+
+## Piloto slm-v3 de investigación — 15 de diciembre de 2026
+
+**Estado: en cuarentena.** Usar únicamente para auditar la preparación. Las
+5.000 asignaciones reservan identificadores, no son filas de entrenamiento aprobadas.
+
+| Fuente | SFT | Reserva DPO | Desarrollo | Prueba | Piloto SFT | Con alertas |
+|---|---:|---:|---:|---:|---:|---:|
+| QAConv V1.1 | 1200 | 150 | 150 | 200 | 40 | 18 |
+| Trust-Align, DPO train | 600 | 250 | 100 | 100 | 20 | 10 |
+| Historias originales | 1200 | 350 | 250 | 450 | 40 | 6 |
+
+Los punteros DVC de las dos fuentes están en data/raw. El derivado completo
+data/interim/slm-v3 se considera restringido. Su provenance.yaml fija revisiones,
+huellas, límites de uso y etapas. Los originales de QAConv y Trust se mantienen
+separados. No redistribuir las adaptaciones. Las 100 filas son de familias SFT.
+El manifiesto agrupa por hilo o título, pregunta y fragmentos largos normalizados.
+No certifica ausencia de paráfrasis entre particiones ni identidad de usuarios
+entre hilos. Las historias originales son reservas por identificador. Antes de
+escalar habrá que congelar también sus descripciones y verificar la similitud.
+
+Desde el entorno de desarrollo, restaurar y reproducir sin llamar a modelos.
+
+```sh
+dvc pull data/raw/qaconv.dvc data/raw/trust-align.dvc data/interim/slm-v3.dvc
+python experiments/slm-finetune/distill.py audit
+```
+
+La orden `partition` del mismo script reconstruye la selección previa a traducir
+a partir de las fuentes, los corpus históricos y la semilla 42. Los archivos
+intermedios conservan las instrucciones, las respuestas originales de los
+modelos y las revisiones. Los alias de Claude no fijan una versión inmutable.
+El diagnóstico estadístico utiliza scikit-learn 1.9.0.
+
+Haiku convirtió extractos en diálogos sintéticos o escribió historias nuevas.
+EmbeddingGemma recuperó hasta cinco mensajes con el plan neutro de V2 en nakato.
+Opus recibió solo pregunta y mensajes visibles. Otra llamada a Opus revisó cada
+fila contra el extracto y el diálogo. Es una estimación del mismo modelo, sin
+validación humana independiente. Se revisaron además casos concretos manualmente.
+
+En 100 filas hubo 56 respuestas, 35 abstenciones sin citas y 9 aclaraciones.
+Las 100 salidas pasaron la validación estructural. Las 34 alertas únicas agrupan
+15 alteraciones de hechos, 15 confusiones de redacción o autor, 7 discrepancias
+con la acción prevista, 4 decisiones cuestionadas y 3 formulaciones rotas.
+Las categorías se solapan. Una discrepancia con la cuota no implica error del profesor.
+De 15 aclaraciones previstas solo 9 conservaron esa acción.
+
+En qaconv:trn-96 la adaptación añadió el pasaporte de una esposa ausente del
+fragmento fuente. En original:1014 se invirtió quién hizo la sugerencia.
+En original:1010 ambos perros necesitaban vacunarse y el profesor pidió aclarar.
+En original:1024 ninguno de los dos servidores tenía una dirección IP conocida.
+
+Un árbol superficial obtuvo 45 % en cinco particiones frente al 56 % de la
+clase mayoritaria. La muestra es pequeña y 88 diálogos tienen cuatro mensajes.
+Solo dos superaban cinco turnos. Este piloto no permite medir recuperación difícil.
+No escalar hasta separar traducción fiel de creación sintética y verificar autoría
+y suficiencia de las dos alternativas en las aclaraciones.
+
+## Segundo piloto de slm-v3 — traducción y cobertura de evidencia
+
+Los mismos 100 identificadores del primer piloto conservan su partición, idioma
+y acción prevista. Cambiaron las preguntas, los contextos y el procedimiento.
+La comparación mide dos recetas completas. No permite atribuir el cambio global
+a un único componente. Las 40 historias originales se regeneraron sobre los
+mismos temas. QAConv conserva sus hablantes y Trust-Align sus documentos.
+Se tradujeron por separado las intervenciones, las preguntas y las referencias.
+La GPU de nakato ejecutó TranslateGemma y EmbeddingGemma. La configuración
+exacta y las instrucciones están en el artefacto restringido del segundo piloto.
+
+| Fuente | Alertas previas | Alertas actuales |
+|---|---:|---:|
+| QAConv | 18/40 | 25/40 |
+| Trust-Align | 10/20 | 11/20 |
+| Originales | 6/40 | 2/40 |
+| Total | 34/100 | 38/100 |
+
+Se corrigieron 17 alertas y aparecieron 21. La segunda lectura con Opus marcó
+cambios de sentido en 28 de 30 contextos externos traducidos íntegramente.
+Es una alerta por contexto, incluso si el dato alterado era un distractor.
+Se confirmó directamente el error de escala de trust:8602 y la pérdida de
+DrRacket en qaconv:trn-19555. El preferido de trust:14100 ya hablaba de papel
+de aluminio en la fuente original ante una pregunta sobre dolor abdominal.
+No se debe usar ese par en optimización de preferencias.
+
+66 historias superan cinco turnos o documentos. El control de las 40 originales
+usa el mismo profesor y las mismas preguntas con el historial completo. En 6 de
+22 respuestas faltó al menos un mensaje citado al recuperar cinco. Dos pasaron a
+abstención y tres perdieron información (1004, 1014, 1017). La falta de una cita
+de control no implica por sí sola pérdida del dato. El corte de qaconv:trn-6390
+corresponde al tamaño del fragmento. Las historias externas representan al
+hablante como prefijo de texto en el recuperador. No entrenar con estos derivados
+sin revisar la atribución, la traducción y la suficiencia de evidencia.
+
+Para reproducir las métricas con los lotes congelados se necesita scikit-learn
+1.9.0 y el proyecto instalado. Ninguna de estas órdenes llama al profesor.
+
+```sh
+dvc pull data/interim/slm-v3.dvc data/interim/pilot2.dvc
+python experiments/slm-finetune/distill.py audit2
+```
+
+## Selección de evidencia y preparación del primer lote propio
+
+Se compararon 40 historias propias del segundo piloto y 50 de competencia.
+Se usaron EmbeddingGemma de 256 dimensiones en nakato y el plan neutro, sin
+FunctionGemma. Se mantuvo la conversación reciente separada del conjunto
+de candidatos y se reconstruyó el orden cronológico al final. Los topes fueron
+2.048 tokens de memoria y 768 recientes, estimados a cuatro caracteres por
+token. Ningún método agotó el presupuesto. El coste de memoria excluye el
+bloque reciente y es aproximado.
+
+| Método | Citas completas propias | Competencia | Tokens propios / competencia |
+|---|---:|---:|---:|
+| Cinco mensajes | 16/22 | 30/30 | 129 / 143 |
+| Diez mensajes | 22/22 | 30/30 | 206 / 267 |
+| Cinco con vecinos inmediatos de la misma sesión, hasta diez | 22/22 | 30/30 | 187 / 259 |
+| Intercambios completos, hasta diez mensajes | 22/22 | 30/30 | 206 / 260 |
+
+Las referencias propias proceden del control de Opus con la historia completa.
+En las otras 30 preguntas positivas se usaron las anotaciones de competencia.
+La métrica comprueba la presencia de todos los mensajes citados. No mide la
+exactitud de las respuestas. Opus se abstuvo en los 12 negativos propios y los
+20 históricos con cada método. Los 128 pares método-caso se redujeron a 106
+entradas distintas al compartir resultados idénticos. Las seis aclaraciones
+propias se evaluaron con vecinos. Los dos métodos de 206 tokens incluyeron
+la conversación completa en las 40 historias cortas. Vecinos la incluyó en 21.
+El resultado es exploratorio y no prueba superioridad en historiales largos.
+
+La opción retrieval.expand_neighbors se activa expresamente y solo afecta
+a V2 con más de un ancla. El presupuesto prioriza los mensajes recuperados
+antes de los vecinos. El límite semántico puede expandirse hasta el doble.
+Los pesos de producción y los valores por defecto no cambiaron.
+
+La primera selección de datos propios contiene 38 candidatas de entrenamiento
+supervisado. La revisión con otra ejecución de Opus señaló 1014 y 1019.
+No hay preguntas de competencia en sft-candidates.jsonl. El conjunto completo
+de artefactos de evaluación no debe usarse como corpus de entrenamiento.
+
+Para reproducir la auditoría y la selección desde los lotes congelados:
+
+```sh
+dvc pull data/interim/slm-v3.dvc data/interim/retrieval-v3.dvc
+python experiments/slm-finetune/retrieval.py report
+python experiments/slm-finetune/retrieval.py stage
+```
+
+Para repetir la recuperación, preparar con la orden prepare en la raíz del proyecto.
+Ejecutar rank en una GPU desde una carpeta aislada con input.json y RaMem instalado.
+Conservar las salidas históricas y regenerar las evaluaciones si cambian los mensajes.
+
+## Validación con el planificador real
+
+La etapa live del diagnóstico ejecutó FunctionGemma en precisión de 32 bits
+y EmbeddingGemma en nakato con expansión de vecinos. Se conservó el tokenizador
+predeterminado pese al aviso de Transformers sobre su expresión regular.
+El índice híbrido se pobló bajo demanda cuando falló la llamada. Se reusaron
+las mismas historias y preguntas. El generador solo recibió los mensajes visibles.
+
+| Grupo | Búsqueda | Respaldo | Filtro de autor incompatible con alguna cita | Cobertura |
+|---|---:|---:|---:|---:|
+| Propias | 37 | 3 | 21/22 | 22/22 |
+| Competencia | 46 | 4 | 29/30 | 30/30 |
+
+82 de 83 llamadas válidas eligieron assistant. El campo de autor contradijo al
+menos una cita en 50 de 52 preguntas positivas. En las búsquedas semánticas se
+penalizan los desacuerdos en lugar de excluir candidatos. El orden y la expansión
+permitieron conservar cobertura en este lote. No generalizar a historiales largos
+ni usar estos planes como etiquetas para entrenar al planificador.
+
+Los mensajes visibles cambiaron respecto al control con vecinos en 5 de 40
+historias propias y 30 de 50 casos de competencia. Se repitió la destilación de
+las 40 propias y una revisión con el mismo modelo en llamadas separadas. Las 40
+acciones coincidieron con las previstas. Se excluyeron las dos historias con
+alertas previas. Los 38 ejemplos son candidatos, sin casos de competencia.
+No se evaluó todavía el generador pequeño ni se entrenaron adaptadores.
+
+Para reproducir la auditoría local sin inferencia se requieren también las
+particiones iniciales y los resultados del diagnóstico anterior.
+
+```sh
+dvc pull data/interim/slm-v3.dvc data/interim/retrieval-v3.dvc data/interim/live-v3.dvc
+python experiments/slm-finetune/retrieval.py inspect
+python experiments/slm-finetune/retrieval.py stage-live
+```
+
+## Needle 3 frente a FunctionGemma como planificador
+
+Se comparó la llamada a la herramienta memory, sin generar la respuesta final.
+Se usaron los mismos 90 casos de retrieval-v3, texto, esquema, validador,
+EmbeddingGemma y recuperador. En nakato se alternó el orden de ejecución,
+con un calentamiento y un límite de 128 tokens por modelo. El tiempo suma
+planificación y construcción del contexto con el índice preparado. Incluye la
+comunicación con el proceso de Cactus. Transformers en CUDA y Cactus 4.3.0
+son motores distintos. La velocidad corresponde a esas integraciones.
+
+FunctionGemma produjo 83 planes válidos. Cactus entregó cero llamadas
+aceptadas de Needle 3. En 89 casos se pudo validar una propuesta retenida
+en suppressed_calls. La causa de la retención queda sin verificar. Para
+aislar el efecto de los planes, se reprodujeron esas propuestas solo en el
+experimento. Quedaron 82 casos válidos comunes, 50 con evidencia conocida.
+Se excluyó el respaldo híbrido en esta comparación emparejada.
+
+| Plan y expansión | Evidencia completa | Mediana en ms | Percentil 95 en ms | Tokens medios estimados |
+|---|---:|---:|---:|---:|
+| FunctionGemma sin vecinos | 44/50 | 775 | 904 | 189 |
+| FunctionGemma con vecinos | 50/50 | 774 | 904 | 318 |
+| Needle sin vecinos | 43/50 | 181 | 296 | 188 |
+| Needle con vecinos | 49/50 | 182 | 297 | 315 |
+
+Los seis fallos comunes sin vecinos desaparecen con expansión. Needle
+sigue fallando en original:1039. Se conserva FunctionGemma y la expansión
+para la preparación del corpus. El coste de generar con unos 128 tokens
+adicionales queda pendiente. No inferir precisión de respuesta ni calidad
+de abstención a partir de esta cobertura. La primera medición en perf
+usaba límites distintos y queda sustituida por equal128.
+
+Para recalcular desde la raíz, restaurar con
+`dvc pull data/interim/needle-v3.dvc data/interim/retrieval-v3.dvc`
+y ejecutar `python data/interim/needle-v3/an.py`. El último bloque de la
+salida es la comparación emparejada. Se conserva equal128.py junto con
+los tiempos y los índices recuperados por pregunta.
+
+## Consolidación de candidatos de investigación para V3
+
+La partición precede a la adaptación y la destilación. Se mantienen las
+5.000 reservas originales. El ajuste supervisado (SFT) tiene 3.000 plazas,
+la optimización directa de preferencias (DPO) tiene 750, desarrollo tiene
+500 y prueba tiene 750. La asignación por idioma en cada partición es
+50 % español, 30 % inglés y 20 % mixto. La proporción aceptada varía al filtrar.
+
+Los datos están restringidos a investigación. Los archivos de origen se
+conservan por separado. El conjunto derivado hereda la restricción de uso.
+No se habilita slm-v3 en params.yaml mientras haya una decisión pendiente
+sobre la mezcla. No se han usado preguntas de competencia como entrenamiento.
+
+- `data/interim/v3-build.dvc` contiene la asignación complementaria, temas,
+  extractos, instrucciones, respuestas y revisiones del profesor, entradas
+  y salidas del recuperador y procedencia. Los 100 identificadores del piloto
+  se consultan en slm-v3. Se conservan 38 historias de live-v3. Las otras
+  62 siguen en cuarentena.
+- `data/processed/slm-v3-candidates.dvc` contiene el inventario de las 5.000
+  reservas con estado individual. Su manifest.json cuenta casos por etapa,
+  idioma, acción y fuente, identifica descartes y guarda longitudes y huellas.
+  Los archivos train, development y test usan target. Cada fila de dpo guarda
+  chosen y rejected para la misma pregunta y evidencia visible.
+- Los pares son sintéticos de Opus y pasaron otra lectura de la misma familia
+  de modelos. Antes de usar DPO conviene contrastarlos con errores observados
+  después del SFT. El resultado de una segunda llamada no equivale a validación
+  humana independiente.
+
+Se ejecutó FunctionGemma con expansión y respaldo híbrido sobre 198 entradas
+nuevas. Hubo 172 búsquedas y 26 respaldos. El profesor recibió solo la
+pregunta, los mensajes visibles con autor y la indicación de si debía proponer
+un par. La revisión externa también vio la fuente y la adaptación. Se rechazó
+toda discrepancia con la acción prevista en vez de forzar una etiqueta.
+Se validaron ambas opciones de cada par, incluyendo citas literales,
+abstenciones y aclaraciones sin citas, orden temporal y longitud de la
+plantilla completa para los dos modelos.
+
+Para reconstruir a partir de respuestas congeladas, usar el entorno del
+proyecto con Transformers 4.57.6 y los archivos de los tokenizadores de gemma
+y liquid en RAMEM_WEIGHTS. Las huellas se verifican contra params.yaml.
+
+```sh
+dvc pull data/interim/{slm-v3,retrieval-v3,live-v3,v3-build}.dvc
+python experiments/slm-finetune/consolidate.py
+dvc status data/processed/slm-v3-candidates.dvc
+```
+
+Para obtener directamente los derivados usar
+`dvc pull data/processed/slm-v3-candidates.dvc`. El respaldo predeterminado
+es local y está fuera del repositorio.
+
+### Resultado del primer corte de consolidación
+
+De 236 filas inspeccionadas quedaron 174 candidatas. Se conservaron las 38
+propias del piloto, 129 de 180 propias nuevas, 6 de 10 de QAConv y 1 de 8
+de Trust-Align. Hay 62 descartes nuevos, 62 del piloto en cuarentena, 550
+reservas filtradas en origen, dos retenidas por tema y 4.150 pendientes. Los
+filtros preventivos incluyen posibles datos de contacto y longitud. Los 550
+casos no han recibido un diagnóstico individual de calidad.
+
+| Etapa | Propias | QAConv | Trust | Español | Inglés | Mixto | Respuesta | Abstención | Aclaración |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SFT | 107 | 3 | 1 | 54 | 36 | 21 | 58 | 38 | 15 |
+| DPO, opción elegida | 25 | 1 | 0 | 13 | 8 | 5 | 16 | 7 | 3 |
+| Desarrollo | 14 | 0 | 0 | 10 | 2 | 2 | 9 | 1 | 4 |
+| Prueba | 21 | 2 | 0 | 12 | 3 | 8 | 11 | 7 | 5 |
+
+El máximo fue de 651 tokens en Gemma y 752 en Liquid. Hay 75 ejemplos con
+varias sesiones y 41 con mensajes recientes. Un árbol de profundidad tres
+con los mismos indicadores superficiales del piloto obtuvo 47,7 % mediante
+validación cruzada en cinco partes sobre SFT, frente a 52,3 % de la clase
+mayoritaria. El tamaño impide descartar otros atajos.
+
+La acción prevista coincidió con la destilada en 175/180 historias propias
+nuevas, 9/10 de QAConv y 3/8 de Trust. Una coincidencia no acredita la calidad
+del diálogo. Se aceptaron 77/100 propias del primer lote y 52/80 del segundo
+con una instrucción distinta. Cambian también los temas y las longitudes.
+No atribuir la diferencia a la instrucción. En total hubo 24 alertas de
+incoherencia narrativa. En trust:13987 la traducción confundió reinicios
+de franquicia con secuelas y la abstención exageró la ausencia de datos.
+
+No aprobar entrenamiento aún. En desarrollo solo hay una abstención y
+7/14 casos tratan de artes escénicas, frente a 9/111 en SFT, 8/26 en
+preferencias y 8/23 en prueba. Ampliar sin reasignar historias entre
+particiones. Decidir si se mantiene la cuota externa antes de producir en
+masa. Las muestras de QAConv y Trust son pequeñas y los resultados miden
+esta adaptación. No permiten juzgar las fuentes completas.
+
+La restauración desde el respaldo externo a un directorio vacío y la
+reconstrucción de los seis archivos dieron resultados idénticos byte a byte.
+
+### Mezcla aprobada y comprobación de naturalidad
+
+La mezcla objetivo para las 3.000 filas SFT aceptadas es **70 % propias,
+20 % QAConv y 10 % Trust-Align** (2.100, 600 y 300). Sustituye las cuotas
+iniciales para el siguiente corte. Las historias y familias ya asignadas
+conservan su partición. Las cuotas de idioma siguen en 50/30/20. QAConv y
+Trust-Align aportan variedad de evidencia y citas. En Trust-Align conviene
+seleccionar primero pasajes que sustentan la respuesta y verificar que
+sobreviven a la recuperación. La cuota se cuenta después de la revisión.
+
+[NeMo Data Designer](https://docs.nvidia.com/nemo/datadesigner/concepts/columns)
+permite sembrar filas y combinar muestreo, generación estructurada y
+validación. Puede servir para gestionar la cobertura del corpus a escala.
+[SDialog](https://sdialog.readthedocs.io/en/latest/sdialog/) permite simular
+conversaciones con roles, objetivos y contexto, y medir rasgos del diálogo.
+Es el primer candidato para un piloto de coherencia y naturalidad. Ambas
+capacidades se verificaron en la documentación.
+
+En las 107 preguntas propias de SFT, 54 empiezan por «¿Qué», «What» o
+«Which». Hay 36 ámbitos planificados representados entre las filas nuevas,
+aunque 7 de 14 casos de desarrollo siguen concentrados en artes escénicas.
+Se encontraron «tambien» en original:1000 y «Existng» en original:1268.
+Estos ejemplos verifican presencia de erratas y dejan abierta su frecuencia.
+
+Comparar SDialog con el generador actual sobre los mismos 24 escenarios
+sintéticos de desarrollo. Mantener constantes el modelo, la acción prevista,
+el recuperador y el revisor. Evaluar a ciegas la coherencia, la atribución,
+la acción y las citas visibles. Registrar la variedad por idioma, acción,
+ámbito y estructura de pregunta. Usar variantes emparejadas y preservar la
+familia al probar tildes omitidas, erratas leves, paráfrasis y mensajes
+telegráficos. Comprobar que la intención se conserva y que las citas siguen
+siendo literales tras volver a recuperar. Incluir casos limpios y distribuir
+las variantes entre las tres acciones. Adoptar SDialog si reduce los
+descartes por incoherencia sin deteriorar la acción ni las citas, y reportar
+el coste por caso aceptado. El piloto queda pendiente de ejecución.
+
+### Piloto emparejado de SDialog con Liquid
+
+Claude Code alcanzó su límite de cinco horas antes de generar el primer
+lote. La alternativa ejecutó Liquid LFM2.5 1.2B en nakato con decodificación
+sin muestreo para ambos brazos. Se comparó la generación directa con
+DialogGenerator de SDialog 0.8.3. Se conservó su instrucción de diálogo y
+se adaptó el esquema de salida para compartir el parser. Este experimento
+mide la plantilla de generación de SDialog con Liquid. La simulación con
+dos agentes y la comparación con Haiku quedan pendientes.
+
+Se usaron los mismos 24 escenarios sintéticos, ocho por acción, y se alternó
+el orden. Para cada pregunta se generó una variante con una transposición
+interna. La historia y la sesión fueron idénticas dentro de cada par.
+
+| Métrica | Directo | SDialog |
+|---|---:|---:|
+| Diálogos con JSON legible | 24/24 | 24/24 |
+| Diálogos de 6 a 10 turnos | 24/24 | 23/24 |
+| Casos esperados en inglés o mixtos escritos en español | 12/12 | 12/12 |
+| Aperturas exactas distintas | 24 | 6 |
+| Pares con los mismos mensajes visibles tras la errata | 24/24 | 22/24 |
+| Tiempo acumulado de generación | 60,2 s | 66,1 s |
+
+Los dos cambios de contexto con SDialog ocurrieron con «atneción» y
+«bacros». Las erratas conservaron la ruta de búsqueda o respaldo en
+48/48 pares. Los historiales cortos suelen caber casi completos, por lo
+que esta comprobación mide estabilidad de mensajes visibles.
+
+En una lectura exploratoria de tres pares limpios, el escenario del
+huerto escolar se volvió una pregunta genérica de impacto comunitario
+en el brazo directo. SDialog incluyó un sistema de turnos que podría
+citarse, aunque la pregunta pide un alcance mayor. En el caso de riego
+ningún brazo construyó los dos referentes necesarios para aclarar.
+
+Se detuvo la revisión automática local tras cuatro salidas de prueba
+de Gemma, todas incompatibles con el contrato. Se guardan como diagnóstico.
+No hay una tasa fiable de coherencia, acción ni citas de este piloto.
+La alternativa local falló el requisito de idioma en ambos brazos y la
+plantilla SDialog concentró 20 de 24 inicios en dos saludos exactos. La
+adopción de SDialog queda pendiente de probarlo con el generador habitual
+y una revisión ciega que produzca salidas válidas.
+
+Los 96 intentos de recuperación, las salidas y el código de medición
+están en data/interim/sdialog-v3.dvc. Para recalcular las métricas de
+recuperación desde la raíz, ejecutar
+`python data/interim/sdialog-v3/scripts/sdreport.py`.
+
+### Repetición con Codex Terra
+
+Dos agentes Codex Terra del mismo modelo generaron los mismos 24 escenarios
+por brazo. Uno recibió la instrucción directa y el otro recibió además la
+plantilla de DialogGenerator de SDialog. Se probó el efecto de la
+instrucción. El software de SDialog y su simulación multiagente quedaron
+fuera de esta repetición. Las diferencias también pueden reflejar la
+variación entre dos ejecuciones independientes.
+
+Cada brazo produjo 24 aperturas distintas. Los dos escogieron seis turnos
+para las 24 historias, así que el lote sigue concentrado en una longitud.
+FunctionGemma y EmbeddingGemma recuperaron los seis mensajes en cada uno de
+los 48 casos limpios. La búsqueda usó respaldo en 4 casos del flujo directo
+y en 2 de la plantilla SDialog.
+
+Hubo 21 y 22 pares con una errata leve en el flujo directo y la plantilla
+SDialog, respectivamente. Las 43 variantes conservaron los mismos mensajes
+visibles en el mismo orden. La ruta cambió en dos y un caso, respectivamente.
+En cinco preguntas el generador de erratas no encontró una palabra que
+cumpliera su criterio de longitud. Los resultados corresponden a historiales
+cortos que caben completos y dejan abierta la evaluación con distractores
+en historiales largos.
+
+Un tercer agente revisó a ciegas las preguntas limpias y el contexto
+visible. Ambos brazos cumplieron el idioma en 24/24 y la acción prevista
+en 24/24, con ocho casos por acción. Las 16 respuestas positivas tenían
+citas literales de mensajes visibles. El flujo directo obtuvo 24/24
+diálogos coherentes y la plantilla SDialog 23/24. El caso 15 de SDialog
+introdujo «by the fictional band» en un turno cotidiano.
+
+Con Terra desapareció el fallo de idioma observado con Liquid y el flujo
+directo alcanzó el mismo rendimiento en acción y citas que la plantilla
+SDialog. En este lote conviene usar Terra con la instrucción directa. Para
+el corpus, variar explícitamente longitud, sesiones y tipos de preguntas.
+La revisión automática a ciegas no acredita generalización fuera del lote.
+
+Los datos, planes, dictámenes e instrucciones están en
+data/interim/sdialog-terra.dvc. Desde la raíz se recalculan las métricas
+con `python data/interim/sdialog-terra/scripts/report.py`.
+
+### Prueba rápida con historias de 16 turnos
+
+Terra generó nueve historias sintéticas de 16 turnos en tres sesiones,
+con tres casos por acción. Se ejecutó el recuperador en nakato con
+FunctionGemma, EmbeddingGemma y vecinos. Para cada historia se probó la
+pregunta limpia y una variante con una errata. Los seis casos con evidencia
+anotada conservaron todos los mensajes necesarios en ambas variantes.
+El conjunto ordenado de mensajes fue idéntico en 4/9 pares y la ruta de
+búsqueda o respaldo en 7/9. Las 18 entradas dejaron visibles 15 o 16
+mensajes, así que sigue pendiente la comparación con historiales que
+obliguen al recuperador a descartar más información. La prueba midió
+recuperación. La generación y la exactitud de abstención quedan pendientes.
+
+Recalcular con `python data/interim/terra-long/report.py` después de
+restaurar data/interim/terra-long.dvc.
+
+### Decisión para el primer ajuste supervisado de V3
+
+El piloto de ajuste supervisado usa las 111 filas revisadas del corte
+`slm-v3-candidates` con Gemma 3 1B y Liquid LFM2.5 1.2B. Las 14 filas de
+desarrollo sirven para seguir la pérdida. Las 23 de prueba quedan como
+referencia secundaria. La mezcla 70/20/10 sigue como objetivo para el
+corpus ampliado. Los nueve casos de 16 turnos conservan su función de
+diagnóstico y los pares de preferencias quedan reservados para una etapa
+posterior.
+
+`run.py` usa el corte fijado en `params.yaml` al elegir `--corpus slm-v3`.
+`RAMEM_DATA` permite indicar otra ubicación del mismo corte. `--out` permite
+aislar los resultados de cada modelo y las ejecuciones de verificación. Para
+el lote pareado, `RAMEM_EVAL` indica la evaluación congelada y
+`RAMEM_EVAL_SHA256` fija su huella. La etapa `paired` genera con los pesos
+base y ajustados sobre las mismas entradas cronológicas. Ejecutar
+`analyze.py paired <evaluación> <salidas>` para comprobar identificadores,
+formato, acción y evidencia y preparar la revisión ciega.
+
+El piloto conserva los hiperparámetros configurados. El criterio de
+continuidad es ganar al menos tres abstenciones netas sobre veinte,
+alcanzar dieciséis correctas sin citas y conservar el número de
+respuestas fundamentadas con cita y de aclaraciones correctas. La
+competencia histórica queda como referencia de diagnóstico.
+
+Una vez restaurados el corte y `data/interim/v3-sft-eval.dvc`, el piloto
+puede ejecutarse desde la raíz en el entorno fijado de nakato.
+
+```sh
+export RAMEM_EVAL=data/interim/v3-sft-eval/evaluation.jsonl
+export RAMEM_EVAL_SHA256=$(sha256sum "$RAMEM_EVAL" | cut -d' ' -f1)
+for model in gemma liquid; do
+  python experiments/slm-finetune/run.py train "$model" --corpus slm-v3 --smoke \
+    --out artifacts/slm-finetune/v3-smoke-42 || break
+done
+```
+
+Tras comprobar las dos pruebas cortas, ejecutar `all` para cada modelo
+con `--out artifacts/slm-finetune/v3-pilot-42`. Usar un directorio de
+pesos por ejecución con enlaces a los pesos base verificados. El runner
+guardará allí los pesos fusionados como derivados regenerables. El
+informe pareado admite el argumento final `test` para la prueba secundaria.
+
+#### Resultados del piloto en nakato
+
+Ambos modelos completaron dos épocas y guardaron adaptadores. El
+recuperador conservó toda la evidencia anotada en los 20 casos respondibles
+y en las 20 aclaraciones. La prueba independiente contiene también 20
+negativas y 24 historiales de más de diez mensajes en varias sesiones.
+
+| Modelo | Objetos JSON | Contrato completo | Respuesta fundamentada con citas | Abstención correcta | Aclaración correcta |
+|---|---:|---:|---:|---:|---:|
+| Gemma base | 0/60 | 0/60 | 0/20 | 0/20 | 0/20 |
+| Gemma SFT | 47/60 | 4/60 | 0/20 | 0/20 | 0/20 |
+| Liquid base | 54/60 | 0/60 | 0/20 | 0/20 | 0/20 |
+| Liquid SFT | 60/60 | 55/60 | 0/20 | 6/20 | 0/20 |
+
+Las cifras de corrección incluyen revisión ciega por agentes de las 59
+salidas que pasaron el contrato. El criterio exige que la abstención
+conteste la pregunta y distinga una propuesta pendiente de un detalle
+ausente cuando esa diferencia consta en el historial. Liquid ajustado
+declaró `insufficient` en 56 de 60 casos. Dieciséis negativos coincidieron
+en acción y contrato, y seis también pasaron la revisión semántica. Siete
+de las dieciséis repitieron la pregunta. Gemma ajustado emitió a veces
+`evidence` como cadena con una referencia, en vez de una lista con
+mensaje y cita literal. Los ceros de los modelos base corresponden al
+contrato de servicio. Algunos textos base eran semánticamente útiles,
+pero no podían pasar el validador.
+
+En la prueba secundaria de 23 filas, Gemma ajustado logró 5 salidas
+válidas y ninguna con la acción correcta. Liquid ajustado logró 20
+válidas y 6 con la acción correcta, todas abstenciones. Esta prueba
+secundaria se puntuó automáticamente. Ningún modelo supera el criterio
+del piloto. La siguiente comparación debe separar el seguimiento del
+esquema de la elección de acción y medir específicamente la abstención
+excesiva de Liquid. Estos resultados no aíslan la contribución del corpus,
+del tamaño del modelo y de la configuración de ajuste.
+
+La evaluación está respaldada en `data/interim/v3-sft-eval.dvc`. Los
+adaptadores, respuestas y dictámenes están en
+`artifacts/slm-finetune/v3-pilot-42.dvc`. El informe principal de esa
+ejecución es `metrics-reviewed.json`.
+
+### Ajuste con el corpus histórico completo y baseline congelado
+
+El corte `slm-v3-full` usa las 7.500 filas de entrenamiento del corpus
+histórico acumulado `slm-v2` y las 111 revisadas de V3. Conserva 414 filas
+de desarrollo y las 23 de prueba de V3. Los 60 casos independientes, sus
+contextos recuperados y las 26 preferencias quedan fuera del entrenamiento.
+El corpus de 6.000 filas ya está incluido en el acumulado. Se conserva
+cada etiqueta histórica y se renderiza con la misma línea temporal que
+las filas V3. Las longitudes máximas de entrenamiento son 868 tokens
+para Gemma y 941 para Liquid. Las 7.611 filas se conservan completas.
+
+La auditoría del manifiesto comprueba cruces entre las cuatro particiones
+por identificador, familia cuando existe, pregunta y contexto completo
+normalizados. Los cruces exactos son cero. Los casos nuevos no traen
+identificador de familia y se generaron como escenarios independientes.
+Este control no mide similitud semántica ni solapamiento con datos de
+preentrenamiento. La proporción 70/20/10 corresponde al futuro corpus V3.
+Este ajuste combina explícitamente el histórico y el corte revisado.
+
+`artifacts/slm-finetune/v2-baseline.dvc` identifica las respuestas
+congeladas de Gemma base, Liquid base y el Gemma publicado de RaMem
+(`Percep3/ramem-gemma-1b`). Los tres reciben el contexto cronológico
+recuperado por V2, con la misma instrucción estructurada y decodificación
+determinista de 128 tokens. Se reutilizan las salidas base del piloto
+anterior con entradas idénticas y se genera la referencia de RaMem
+original sobre esos mismos casos. Su comparación mide el contrato
+estructurado de V2. Las métricas históricas con texto libre siguen
+siendo una referencia aparte.
+
+El manifiesto del baseline fija revisiones, huellas de pesos, entradas,
+plantilla, decodificador y respuestas. Para futuras pruebas, restaurar
+el baseline con DVC y ejecutar solo el brazo ajustado. Regenerar los
+brazos de referencia si cambian el contexto, la pregunta, el contrato,
+la revisión de pesos o la configuración de generación. Se puede cambiar
+el criterio de puntuación y volver a analizar las respuestas guardadas.
+
+```sh
+dvc pull data/processed/slm-v3-full.dvc data/interim/v3-sft-eval.dvc \
+  artifacts/slm-finetune/v2-baseline.dvc
+python experiments/slm-finetune/analyze.py paired \
+  data/interim/v3-sft-eval/evaluation.jsonl \
+  artifacts/slm-finetune/v3-full-42 primary artifacts/slm-finetune/v2-baseline
+```
+
+En la evaluación independiente, el Gemma publicado produjo 0/60
+respuestas bajo el contrato estructurado y 19 salidas truncadas. En una
+lectura diagnóstica de las 20 preguntas respondibles, 14 salidas no
+truncadas contenían el dato esperado en texto libre. En 11 de esas 14,
+al menos una referencia apuntaba a un mensaje anotado como evidencia.
+Esta lectura usa las salidas de la propia prueba estructurada. Sirve
+para distinguir la recuperación del dato del cumplimiento del esquema.
+
+La referencia congelada también contiene una pasada del Gemma original
+con la instrucción de texto libre que usa el servicio V2 por defecto.
+En las 60 preguntas principales obtuvo 15/20 respuestas correctas
+completas, 12/20 con una referencia que apunta a la evidencia anotada,
+1/20 abstenciones correctas sin citas y 0/20 aclaraciones. Cuatro
+abstenciones más comunicaron correctamente la falta de información pero
+incluyeron referencias. Hubo 20 salidas truncadas. El archivo
+`ramem-native-review.json` conserva los identificadores revisados. Estos
+resultados de texto libre se reportan por separado del contrato JSON.
+
+Gemma 3 1B completó el ajuste de 952 pasos con el corpus completo en
+nakato. En la evaluación independiente produjo 60/60 objetos JSON,
+49/60 salidas que pasan el contrato y cero truncamientos. Acierta el
+dato con cita a un mensaje anotado en 18/20 preguntas respondibles.
+Tres de esos 18 datos aparecen en inglés ante una pregunta en español.
+En abstención acertó la acción y el formato en 8/20. Algunas respuestas
+conservan expresiones de las fichas sintéticas, como «No consta un dato
+aprobado en esa ficha». Las aclaraciones correctas fueron 0/20.
+
+#### Resultado completo sobre 7.611 filas
+
+Ambos ajustes completaron 952 pasos. El error de disco ocurrió después
+de guardar el adaptador de Liquid. Se repitieron la fusión y la evaluación
+en un directorio temporal con espacio. El entrenamiento se conservó.
+
+| Modelo, contrato estructurado V2 | Contrato válido /60 | Acción answer /20 | Acción insufficient /20 | Acción clarify /20 |
+|---|---:|---:|---:|---:|
+| Gemma RaMem original | 0 | 0 | 0 | 0 |
+| Gemma 3 1B base | 0 | 0 | 0 | 0 |
+| Liquid base | 0 | 0 | 0 | 0 |
+| Gemma 3 1B ajustado | 49 | 18 | 8 | 0 |
+| Liquid ajustado | 49 | 20 | 14 | 6 |
+
+Las tres columnas de acción requieren que la salida también cumpla el
+contrato. En revisión de contenido, los 18 aciertos de respuesta de Gemma
+contienen el dato correcto y remiten a evidencia anotada. En Liquid,
+19 de los 20 casos cumplen ese criterio. En el otro caso, Liquid combina
+«junto a la ventana», el destino correcto, con «en el pasillo», la
+ubicación anterior. Los dos modelos también responden en inglés en
+parte de los casos con contexto inglés y pregunta en español. Entre las
+abstenciones válidas quedan respuestas genéricas heredadas de las fichas.
+El conteo de 14 es un máximo para la puntuación semántica de Liquid bajo
+el contrato y queda por debajo del objetivo de 16.
+
+En la prueba secundaria de 23 casos, Gemma produjo 17 salidas válidas
+con 11 acciones correctas y Liquid produjo 23 válidas con 17 acciones
+correctas. Fueron conteos automáticos. La pérdida final del desarrollo
+mixto fue 0,0696 para Gemma y 0,0577 para Liquid.
+
+Liquid es el candidato que mejor resuelve el conjunto estructurado,
+aunque ninguno alcanza el criterio de abstención. La pasada de texto
+libre del Gemma original sigue como referencia del formato de servicio
+por defecto. Los dos formatos se reportan por separado.
+
+Resultados por caso, adaptadores y configuración en
+`artifacts/slm-finetune/v3-full-42.dvc`.
+
+#### Ajuste con ponderación por acción
+
+`python experiments/slm-finetune/consolidate.py weighted` reconstruye el
+corte a partir de `slm-v3-full` y comprueba las huellas de origen. Con la
+semilla 42 fija 7.611 filas por época, con 4.186 respuestas, 2.283
+abstenciones y 1.142 aclaraciones. Dentro de cada acción se usan copias
+completas cuando la cuota supera el grupo y una muestra sin reemplazo
+para el resto. El corte fijo contiene 6.934 filas únicas. Se reutiliza
+en las dos épocas. Cada copia conserva su identificador y su familia.
+
+El muestreo opera exclusivamente sobre entrenamiento. Las 414 filas de
+desarrollo y las 23 de prueba secundaria son idénticas byte a byte al
+corte completo. Las 60 preguntas independientes, sus contextos visibles
+y las preferencias permanecen fuera del ajuste. El manifiesto hereda
+la auditoría de cruces del corte padre. Como se selecciona un subconjunto
+de sus filas, el remuestreo no puede introducir una familia nueva en
+entrenamiento. Las pruebas congeladas ya se usaron para tomar decisiones
+del piloto. Para una decisión final de adopción hará falta una prueba
+nueva que no intervenga en la elección de las cuotas.
+
+Se ajustan Gemma y Liquid desde los mismos pesos base, con los mismos
+hiperparámetros y 952 pasos por modelo. Se usa un directorio temporal
+para los pesos fusionados y se conservan los adaptadores y las salidas.
+El analizador comprueba las huellas de la evaluación, la plantilla, el
+decodificador y las salidas congeladas antes de reutilizar el baseline
+de V2. La comparación principal es cada ajuste ponderado frente a su
+ajuste anterior sobre las mismas 60 preguntas. El baseline del Gemma
+original conserva su pasada estructurada y su diagnóstico en texto libre.
+
+- Datos y auditoría en `data/processed/slm-v3-weighted.dvc`.
+- Ejecución en `artifacts/slm-finetune/v3-weighted-42/`.
+- Usar `--corpus slm-v3-weighted` y un directorio de pesos exclusivo
+  para esta ejecución. El nombre interno del adaptador es el mismo que
+  en el corte completo para reutilizar el analizador.
+
+##### Resultados de la ponderación 55/30/15
+
+Ambos ajustes terminaron los 952 pasos sobre las mismas 7.611 muestras
+por época. La tabla cuenta la acción esperada solo cuando la respuesta
+también pasa el contrato. La evaluación principal conserva 20 casos
+por acción y los contextos de la ejecución anterior.
+
+| Modelo | Contrato /60 | Responder /20 | Abstenerse /20 | Aclarar /20 |
+|---|---:|---:|---:|---:|
+| Gemma, corte completo | 49 | 18 | 8 | 0 |
+| Gemma, ponderado | 40 | 16 | 7 | 1 |
+| Liquid, corte completo | 49 | 20 | 14 | 6 |
+| Liquid, ponderado | 55 | 18 | 13 | 6 |
+
+Liquid mejoró seis contratos válidos y perdió tres acciones correctas
+netas. Sus aclaraciones ganaron tres casos y perdieron otros tres.
+La única aclaración válida de Gemma pregunta por números de sesión
+en lugar de distinguir la charla del taller. En una respuesta con una
+cita válida, Liquid ponderado añadió que la ventana estaba abierta.
+Ese detalle no consta. Los conteos de acción no validan por sí solos
+el contenido ni el idioma. En la prueba secundaria, las acciones
+correctas bajaron de 11 a 10 para Gemma y de 17 a 15 para Liquid.
+
+El corte remuestreado dedica 1.107 de sus 1.142 aclaraciones por época
+a historias sintéticas históricas. Repetirlas más no elevó su acierto
+neto en Liquid. Mantener el ajuste sin ponderar como referencia y
+dirigir los siguientes datos a aclaraciones conversacionales y
+abstenciones ante propuestas pendientes de confirmación. El resultado
+describe una semilla y una regla concreta de muestreo.
+
+Salidas, adaptadores y registro en
+`artifacts/slm-finetune/v3-weighted-42.dvc`.

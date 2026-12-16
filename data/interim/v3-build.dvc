@@ -1,0 +1,6 @@
+outs:
+- md5: 1df328a84f218904a9914f0bc1f79b61.dir
+  size: 10481502
+  nfiles: 333
+  hash: md5
+  path: v3-build

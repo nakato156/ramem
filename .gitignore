@@ -28,3 +28,25 @@ reports/metrics/*
 
 # Isolated data dir for the SOC demo (docs/demo.md)
 .demo-data/
+
+!data/raw/qaconv.dvc
+!data/raw/trust-align.dvc
+!data/interim/slm-v3.dvc
+!data/interim/pilot2.dvc
+!data/interim/retrieval-v3.dvc
+!data/interim/live-v3.dvc
+!data/interim/needle-v3.dvc
+!data/interim/v3-build.dvc
+!data/processed/slm-v3-candidates.dvc
+!data/interim/sdialog-v3.dvc
+!data/interim/sdialog-terra.dvc
+!data/interim/terra-long.dvc
+!data/interim/v3-sft-eval.dvc
+!artifacts/slm-finetune/
+artifacts/slm-finetune/*
+!artifacts/slm-finetune/v3-pilot-42.dvc
+!data/processed/slm-v3-full.dvc
+!artifacts/slm-finetune/v3-full-42.dvc
+!artifacts/slm-finetune/v2-baseline.dvc
+!data/processed/slm-v3-weighted.dvc
+!artifacts/slm-finetune/v3-weighted-42.dvc

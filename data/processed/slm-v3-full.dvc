@@ -1,0 +1,6 @@
+outs:
+- md5: 127f78c5d201812985611e31aa408d43.dir
+  size: 10895000
+  nfiles: 4
+  hash: md5
+  path: slm-v3-full

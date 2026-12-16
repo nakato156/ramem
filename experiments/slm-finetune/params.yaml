@@ -9,6 +9,18 @@ data:
   slm-v2:
     train.jsonl: 14e2675777e13fff8285368fe8c69dd864b20de4d488d89a96c99e4aa6581c4b
     development.jsonl: 8ebab0f421736aa1012b398c1e5ee1dc1e645890acd3ae16faa58ed7ef845b51
+  slm-v3:
+    train.jsonl: 9b3796b945200baf736282d865f56c711970b2264d129cc0bf604f7d43ac8b81
+    development.jsonl: fa7c42ea61a44ca978d734ef2f97ad707252ee42df1e914359c62ac8e60a1a5e
+    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
+  slm-v3-full:
+    train.jsonl: c0326e539d3b0934c997e274f26bf6155b69eb453e7275b109b6391638947588
+    development.jsonl: f5ee32ad467f5c88fedad610d1b262bac7dcecd167132ab88a3712f8cddea7f9
+    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
+  slm-v3-weighted:
+    train.jsonl: d8fd245f0fa071c9e72b8f6bb67f20a64da27cf2f0e5327f21edd4d87da9d56b
+    development.jsonl: f5ee32ad467f5c88fedad610d1b262bac7dcecd167132ab88a3712f8cddea7f9
+    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
 training:
   max_length: 1024
   vram_cap_gib: 3.5

@@ -1,0 +1,6 @@
+outs:
+- md5: 41829ac635f99c45320791b760716225.dir
+  size: 26889018
+  nfiles: 1
+  hash: md5
+  path: qaconv

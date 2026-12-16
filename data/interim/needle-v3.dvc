@@ -1,0 +1,6 @@
+outs:
+- md5: a1193e5a445846dc4016a5a46f71cd67.dir
+  size: 243971
+  nfiles: 274
+  hash: md5
+  path: needle-v3

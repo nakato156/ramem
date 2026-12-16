@@ -1,0 +1,6 @@
+outs:
+- md5: 7f9db2ea61d1fdc975ad800eac7bfab6.dir
+  size: 97089672
+  nfiles: 31
+  hash: md5
+  path: v3-pilot-42

@@ -1,0 +1,6 @@
+outs:
+- md5: 77d7f42fb8a26ad33e5e68a7af17ffa2.dir
+  size: 97619882
+  nfiles: 23
+  hash: md5
+  path: v3-weighted-42

@@ -1,0 +1,6 @@
+outs:
+- md5: f9f4aa85f288b58f04304c462ce8517e.dir
+  size: 144647
+  nfiles: 10
+  hash: md5
+  path: v2-baseline

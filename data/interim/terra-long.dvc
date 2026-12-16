@@ -1,0 +1,6 @@
+outs:
+- md5: 734b73257eb5e62a4b471ddbe5a2da5a.dir
+  size: 61173
+  nfiles: 22
+  hash: md5
+  path: terra-long

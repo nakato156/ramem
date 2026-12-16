@@ -1,0 +1,6 @@
+outs:
+- md5: cf94dfc0304a186ea2a8032054d69e0f.dir
+  size: 916616
+  nfiles: 30
+  hash: md5
+  path: retrieval-v3

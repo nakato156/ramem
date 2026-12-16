@@ -1,0 +1,6 @@
+outs:
+- md5: 783758fcc20fd377a8933371b6b9f2fa.dir
+  size: 10986167
+  nfiles: 4
+  hash: md5
+  path: slm-v3-weighted
