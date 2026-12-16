@@ -8,7 +8,7 @@ El [protocolo de investigación](../../docs/ramem-v2.md) plantea dos preguntas. 
 
 Desde la raíz del repositorio, con el entorno del proyecto activo, ejecutar `python experiments/v2/package_pilot.py`. El paquete `ramem-pilot.zip` contiene el código y los datos sintéticos congelados. Ejecutar el notebook en una sesión limpia de Google Colab con una T4. Subir el paquete a `/content` y habilitar un secreto de lectura de Hugging Face con acceso a FunctionGemma y EmbeddingGemma o proporcionar las dos carpetas de pesos de las revisiones fijadas. Al terminar, descargar `/content/ramem-results.zip` y liberar la sesión. El notebook anterior de entrenamiento es independiente.
 
-Las pruebas locales solo requieren `pytest experiments/v2/test_pilot.py tests/unit/test_datasets.py` desde la raíz. Usan vectores de prueba deterministas. La inferencia y las comparaciones con modelos reales se ejecutan en Colab.
+Las pruebas locales solo requieren `uv run pytest experiments/v2/tests tests/unit/test_datasets.py` desde la raíz. Usan vectores de prueba deterministas. La inferencia y las comparaciones con modelos reales se ejecutan en Colab.
 
 ## Particiones y procedencia
 
