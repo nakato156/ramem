@@ -43,7 +43,7 @@ Los [resultados detallados](resultados/resumen.json) incluyen los intervalos y l
 
 ## ¿Está limitando el contrato las consultas?
 
-La [auditoría estructural](../../audit_plan_capacity.py) tradujo las sesiones numéricas a primera, anterior y actual cuando eran equivalentes en el historial. El contrato representó 116 de 120 planes, incluidas las 100 preguntas con evidencia. En los 116 reprodujo los identificadores y el orden del selector de referencia antes de la clasificación semántica. Las cuatro excepciones pedían una sesión 9 inexistente. Los historiales tienen tres sesiones. La traducción conoce el número de sesión activa y la anotación, información que el modelo no recibe de forma explícita.
+La [auditoría estructural](../../reports/functiongemma-entrada/scripts/audit_plan_capacity.py) tradujo las sesiones numéricas a primera, anterior y actual cuando eran equivalentes en el historial. El contrato representó 116 de 120 planes, incluidas las 100 preguntas con evidencia. En los 116 reprodujo los identificadores y el orden del selector de referencia antes de la clasificación semántica. Las cuatro excepciones pedían una sesión 9 inexistente. Los historiales tienen tres sesiones. La traducción conoce el número de sesión activa y la anotación, información que el modelo no recibe de forma explícita.
 
 Esto mide capacidad de representación, no facilidad de generación. El lenguaje de consulta estructurado (SQL) directo podría expresar una sesión intermedia arbitraria, el penúltimo mensaje o varias condiciones alternativas. No se midió su generación. Para compararlo convendría incluir esos casos y exigir una única lectura validada sobre el historial autorizado, con corte temporal y límites controlados por el programa. Ver [resultados de capacidad](resultados/capacidad.json).
 
@@ -72,7 +72,7 @@ Preparar el paquete con `experiments/v2/package_pilot.py` e incluir la auditorí
 
 Descargar los archivos de desarrollo y el ejemplo antes de detener la sesión. Con los archivos guardados en este informe, ejecutar localmente desde la raíz del proyecto.
 
-    PYTHONPATH=src python experiments/v2/audit_input_experiment.py
-    PYTHONPATH=src python experiments/v2/audit_plan_capacity.py
+    PYTHONPATH=src:experiments/v2 python experiments/v2/reports/functiongemma-entrada/scripts/audit_input_experiment.py
+    PYTHONPATH=src:experiments/v2 python experiments/v2/reports/functiongemma-entrada/scripts/audit_plan_capacity.py
 
 **Decisión propuesta.** Conservar la entrada original de control. En los pares mínimos previstos incluir recuerdo temático abierto con el mismo contenido en distintos idiomas, erratas y formulaciones indirectas. Medir por separado interpretación, puesto del mensaje antes del umbral y falsos positivos. Reservar la comparación con SQL directo para preguntas que distingan su capacidad de la del contrato. No se ha entrenado ni cambiado el modelo.

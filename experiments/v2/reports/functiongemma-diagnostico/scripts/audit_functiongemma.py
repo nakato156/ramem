@@ -18,7 +18,7 @@ from plans import database
 from pydantic import ValidationError
 from retrieval_pilot import before_query, instant
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[3]
 OUT = HERE / "reports/functiongemma-diagnostico/resultados"
 
 

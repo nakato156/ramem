@@ -10,7 +10,7 @@ from pilot2_corpus import load
 from plans import Plan, candidates, database
 from retrieval_pilot import BLOCKS, ReferencePlan, before_query, history_db, instant, select
 
-CORPUS = Path(__file__).resolve().with_name("pilot2_corpus_revised")
+CORPUS = Path(__file__).resolve().parents[3] / "pilot2_corpus_revised"
 
 
 def translate(reference, active_session):

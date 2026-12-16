@@ -39,6 +39,6 @@ En Google Colab se verificó EmbeddingGemma y se reutilizó la configuración an
 
 Con las [mediciones descargadas](resultados/scores.jsonl), reproducir el [resumen](resultados/resumen.json) y el [detalle por consulta](resultados/detalle.csv) desde la raíz del repositorio.
 
-    PYTHONPATH=src python experiments/v2/analyze_competition.py
+    PYTHONPATH=src:experiments/v2 python experiments/v2/reports/recuerdos-competidores/scripts/analyze_competition.py
 
 El detalle registra el puesto semántico antes de aplicar cortes. Las listas visibles están ordenadas por identificador. Para consultar el orden de cada buscador usar el campo `ranks` de las mediciones.

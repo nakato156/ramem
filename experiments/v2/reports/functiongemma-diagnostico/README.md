@@ -69,4 +69,4 @@ Para reproducir en Colab, preparar el paquete con `experiments/v2/package_pilot.
 
 Las [mediciones originales](resultados/scores.jsonl), los [intervalos](resultados/intervalos.json) y la [tabla de tiempos](resultados/README.md) se descargaron de Colab. Para regenerar el [diagnóstico por pregunta](resultados/diagnostico.csv) y el [resumen de simulaciones](resultados/diagnostico.json) sin inferencia, ejecutar desde la raíz del repositorio.
 
-    PYTHONPATH=src python experiments/v2/audit_functiongemma.py
+    PYTHONPATH=src:experiments/v2 python experiments/v2/reports/functiongemma-diagnostico/scripts/audit_functiongemma.py

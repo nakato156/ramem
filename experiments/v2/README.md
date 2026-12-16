@@ -55,18 +55,18 @@ El [informe de la prueba reservada](reports/functiongemma-vs-v1/README.md) compa
 
 ## Índice de guiones por informe
 
-Esta carpeta está cerrada: sus guiones reproducen los informes y no se editan ni se mueven. Los experimentos nuevos siguen la [estructura común](../../docs/experiment_protocol.md).
+Los guiones reproducen los informes enlazados. Cada informe indica las entradas, las salidas y los comandos de su estudio. Los análisis de arquitectura y cierre comparten carpeta porque usan las mismas funciones. Los experimentos nuevos siguen la [estructura común](../../docs/experiment_protocol.md).
 
 | Informe | Guiones y datos que lo reproducen |
 |---|---|
 | [pilot-01](reports/pilot-01/README.md) | `corpus.py`, `audit.py`, `plans.py`, `pilot.py`, `evaluate.py`, `external.py`, `package_pilot.py`, `RaMem_v2_01_retrieval_baseline.ipynb`, `initial_audit.json`, `corpus/` |
 | [pilot-02](reports/pilot-02/README.md) | `pilot2_corpus.py`, `pilot2_revision.py`, `pilot2_run.py`, `retrieval_pilot.py`, `pilot2_corpus/`, `pilot2_corpus_revised/` |
 | [functiongemma-vs-v1](reports/functiongemma-vs-v1/README.md) | `compare_functiongemma.py`, `trace_functiongemma.py`, `diagnose_functiongemma.py` |
-| [functiongemma-diagnostico](reports/functiongemma-diagnostico/README.md) | `audit_functiongemma.py` |
-| [functiongemma-entrada](reports/functiongemma-entrada/README.md) | `input_experiment.py`, `audit_input_experiment.py`, `audit_plan_capacity.py`, `topic_probe.py` |
+| [functiongemma-diagnostico](reports/functiongemma-diagnostico/README.md) | [`audit_functiongemma.py`](reports/functiongemma-diagnostico/scripts/audit_functiongemma.py) |
+| [functiongemma-entrada](reports/functiongemma-entrada/README.md) | `input_experiment.py`, [`audit_input_experiment.py`](reports/functiongemma-entrada/scripts/audit_input_experiment.py), [`audit_plan_capacity.py`](reports/functiongemma-entrada/scripts/audit_plan_capacity.py), `topic_probe.py` |
 | [recuerdo-tematico](reports/recuerdo-tematico/README.md) | `topic_retrieval.py`, `analyze_topics.py`, `topic_stories.json` |
-| [recuerdos-competidores](reports/recuerdos-competidores/README.md) | `competing_memories.py`, `analyze_competition.py` |
-| [arquitectura-v2](reports/arquitectura-v2/README.md) | `paired_architecture.py`, `analyze_architecture.py`, `answer_pairs.py` |
-| [cierre-v2](reports/cierre-v2/README.md) | `planner_ablation.py`, `analyze_ablation.py` |
-| [evidencia](reports/evidencia/README.md) | `evidence_probe.py`, `analyze_evidence.py` |
-| [datos-modelos](reports/datos-modelos/README.md) | `audit_squad.py`, `audit_format.py`, `evidence_contract.py`, `evidence_cases.json` |
+| [recuerdos-competidores](reports/recuerdos-competidores/README.md) | `competing_memories.py`, [`analyze_competition.py`](reports/recuerdos-competidores/scripts/analyze_competition.py) |
+| [arquitectura-v2](reports/arquitectura-v2/README.md) | `paired_architecture.py`, [`analyze_architecture.py`](scripts/architecture/analyze_architecture.py), `answer_pairs.py` |
+| [cierre-v2](reports/cierre-v2/README.md) | `planner_ablation.py`, [`analyze_ablation.py`](scripts/architecture/analyze_ablation.py) |
+| [evidencia](reports/evidencia/README.md) | `evidence_probe.py`, [`analyze_evidence.py`](reports/evidencia/scripts/analyze_evidence.py) |
+| [datos-modelos](reports/datos-modelos/README.md) | `audit_squad.py`, [`audit_format.py`](reports/datos-modelos/scripts/audit_format.py), `evidence_contract.py`, `evidence_cases.json` |

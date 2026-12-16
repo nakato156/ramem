@@ -36,7 +36,7 @@ Se añadieron [48 preguntas sintéticas en ocho historias](../../evidence_cases.
 
 ## Método de entrenamiento y decisiones
 
-La [preparación anterior](../../../../src/ramem/training/prepare.py) produce una sola fuente por pregunta con la etiqueta D1. La copia completa no contiene preguntas sin respuesta y una sola fila tiene una posición inicial incorrecta. El [entrenador](../../../../src/ramem/training/train.py) ajusta adaptadores de bajo rango sobre pesos cuantizados a cuatro bits. La [configuración T4](../../../../configs/training/gemma_1b_t4_qlora.yaml) usa rango 16, dos épocas y longitud máxima de 1.024 tokens. El [control de longitud](../../audit_format.py) reconstruyó el formato con el tokenizador verificado, sin cargar el modelo. Cuenta dos símbolos adicionales para inicio y fin. De 256 ejemplos de entrenamiento y 256 de validación simulados, uno por grupo superó 512 y ninguno superó 1.024. Los máximos fueron 616 y 535. Es una [inspección de muestra](format.json), no una prueba completa del empaquetado ni de la función de pérdida.
+La [preparación anterior](../../../../src/ramem/training/prepare.py) produce una sola fuente por pregunta con la etiqueta D1. La copia completa no contiene preguntas sin respuesta y una sola fila tiene una posición inicial incorrecta. El [entrenador](../../../../src/ramem/training/train.py) ajusta adaptadores de bajo rango sobre pesos cuantizados a cuatro bits. La [configuración T4](../../../../configs/training/gemma_1b_t4_qlora.yaml) usa rango 16, dos épocas y longitud máxima de 1.024 tokens. El [control de longitud](../../reports/datos-modelos/scripts/audit_format.py) reconstruyó el formato con el tokenizador verificado, sin cargar el modelo. Cuenta dos símbolos adicionales para inicio y fin. De 256 ejemplos de entrenamiento y 256 de validación simulados, uno por grupo superó 512 y ninguno superó 1.024. Los máximos fueron 616 y 535. Es una [inspección de muestra](format.json), no una prueba completa del empaquetado ni de la función de pérdida.
 
 ### Trabajo pendiente, en orden
 
@@ -52,6 +52,6 @@ Desde la raíz del repositorio con los mismos archivos locales, PyArrow, NumPy y
 
 ```sh
 PYTHONPATH=src python experiments/v2/audit_squad.py
-PYTHONPATH=src python experiments/v2/audit_format.py
+PYTHONPATH=src:experiments/v2 python experiments/v2/reports/datos-modelos/scripts/audit_format.py
 PYTHONPATH=src python experiments/v2/evidence_contract.py
 ```
