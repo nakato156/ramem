@@ -28,7 +28,7 @@ Cada columna temática tiene 20 casos. En las consultas mixtas el filtro por dí
 
 ## Controles y limitaciones
 
-La comparación se ejecutó en una Tesla T4 con los procesos del [notebook](../../RaMem_v2_01_retrieval_baseline.ipynb) llamados desde la interfaz de Colab. La prueba inicial de 16 bits produjo valores no finitos en FunctionGemma. Se descartó y se repitió la comparación completa en 32 bits con comprobación numérica, lotes de ocho y una sola generación por petición. El paquete de Transformers emitió una advertencia de expresión regular para el tokenizador local de Google. Se conservó la configuración del modelo sin aplicar el parche sugerido para otra familia.
+La comparación se ejecutó en una Tesla T4 con los procesos del [notebook](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/RaMem_v2_01_retrieval_baseline.ipynb) llamados desde la interfaz de Colab. La prueba inicial de 16 bits produjo valores no finitos en FunctionGemma. Se descartó y se repitió la comparación completa en 32 bits con comprobación numérica, lotes de ocho y una sola generación por petición. El paquete de Transformers emitió una advertencia de expresión regular para el tokenizador local de Google. Se conservó la configuración del modelo sin aplicar el parche sugerido para otra familia.
 
 Durante el desarrollo se corrigió el cierre de llamada nativo de FunctionGemma, se adaptó el esquema de SmolLM2 a la ficha de Chloemp y se expresó el contexto reciente en una frase común. Los resultados son exploratorios. Los formatos previos quedan excluidos de la tabla. Los historiales de viaje comparten vocabulario y los intervalos por historia no capturan toda la incertidumbre entre plantillas.
 

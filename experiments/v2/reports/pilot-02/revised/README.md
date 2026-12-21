@@ -8,9 +8,9 @@ Las 180 preguntas reservadas revisadas ya se han reutilizado en varias comparaci
 
 La procedencia del corpus sigue siendo sintética. La revisión automatizada permite una comparación provisional del comportamiento del evaluador. El criterio de integración del plan aprobado requiere que una persona aporte preguntas originales y valide las anotaciones.
 
-- [Desarrollo revisado](../../../pilot2_corpus_revised/development.jsonl)
-- [Prueba reservada revisada](../../../pilot2_corpus_revised/test.jsonl)
-- [Manifiesto revisado](../../../pilot2_corpus_revised/manifest.json)
+- [Desarrollo revisado](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus_revised/development.jsonl)
+- [Prueba reservada revisada](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus_revised/test.jsonl)
+- [Manifiesto revisado](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus_revised/manifest.json)
 
 ## Resultados del experimento de reglas y planes anotados
 

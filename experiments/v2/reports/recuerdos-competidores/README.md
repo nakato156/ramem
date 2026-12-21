@@ -4,7 +4,7 @@
 
 ## Una prueba para dos problemas
 
-Se reutilizó el [ejecutor de recuerdo temático](../../topic_retrieval.py) sobre [diez historias sintéticas nuevas](../../competing_memories.py). Cada historia tiene 42 mensajes e incluye una afirmación inicial del usuario, una corrección, un dato cercano y una sugerencia del asistente. Las cinco preguntas por historia se evalúan por separado. Tres piden la versión vigente, la inicial y el dato cercano. Dos piden información que el usuario nunca dio, una de ellas sobre la sugerencia sin confirmar. Los identificadores, nombres de archivo e importes aparecen dentro de esos casos.
+Se reutilizó el [ejecutor de recuerdo temático](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/topic_retrieval.py) sobre [diez historias sintéticas nuevas](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/competing_memories.py). Cada historia tiene 42 mensajes e incluye una afirmación inicial del usuario, una corrección, un dato cercano y una sugerencia del asistente. Las cinco preguntas por historia se evalúan por separado. Tres piden la versión vigente, la inicial y el dato cercano. Dos piden información que el usuario nunca dio, una de ellas sobre la sugerencia sin confirmar. Los identificadores, nombres de archivo e importes aparecen dentro de esos casos.
 
 Treinta preguntas tienen evidencia. Veinte carecen de ella. La cobertura acredita el mensaje solicitado aunque se incluya también la versión rival. La recuperación indebida cuenta consultas sin evidencia donde se añadió alguna memoria. Incluir ambas versiones puede ayudar a interpretar el cambio si se preserva el orden. No se midió la respuesta del generador.
 
@@ -32,7 +32,7 @@ La comparación es descriptiva, con diez familias y anotaciones sintéticas, sin
 
 ## Verificación
 
-En Google Colab se verificó EmbeddingGemma y se reutilizó la configuración anterior. [Dos casos iniciales](https://github.com/nakato156/ramem/blob/9652e7a1ee823fd37c215bea71c7eebeb743241d/experiments/v2/reports/recuerdos-competidores/resultados/smoke.jsonl) reprodujeron sus mensajes visibles en el lote. Desde el paquete de [preparación](../../package_pilot.py), con las dependencias y pesos de la [ejecución](resultados/run.json), usar estos comandos en Colab.
+En Google Colab se verificó EmbeddingGemma y se reutilizó la configuración anterior. [Dos casos iniciales](https://github.com/nakato156/ramem/blob/9652e7a1ee823fd37c215bea71c7eebeb743241d/experiments/v2/reports/recuerdos-competidores/resultados/smoke.jsonl) reprodujeron sus mensajes visibles en el lote. Desde el paquete de [preparación](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/package_pilot.py), con las dependencias y pesos de la [ejecución](resultados/run.json), usar estos comandos en Colab.
 
     PYTHONPATH=src python experiments/v2/topic_retrieval.py smoke --competition --smoke
     PYTHONPATH=src python experiments/v2/topic_retrieval.py result --competition

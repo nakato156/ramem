@@ -1,8 +1,10 @@
 # RaMem · Piloto de recuperación de la segunda versión
 
-[Resultados del piloto y recomendación](reports/pilot-01/README.md)
+> Documento archivado. Las rutas de guiones que menciona existen en la etiqueta de git `slm-v4-run`.
 
-El [protocolo de investigación](../../docs/ramem-v2.md) plantea dos preguntas. ¿Ayuda filtrar mensajes por autor, posición y fecha? ¿Pueden dos modelos pequeños elegir esos filtros sin entrenamiento adicional? El [notebook de comparación](RaMem_v2_01_retrieval_baseline.ipynb) evalúa recuperación. La calidad de la respuesta final queda para otro experimento.
+[Resultados del piloto y recomendación](../../experiments/v2/reports/pilot-01/README.md)
+
+El [protocolo de investigación](../ramem-v2.md) plantea dos preguntas. ¿Ayuda filtrar mensajes por autor, posición y fecha? ¿Pueden dos modelos pequeños elegir esos filtros sin entrenamiento adicional? El [notebook de comparación](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/RaMem_v2_01_retrieval_baseline.ipynb) evalúa recuperación. La calidad de la respuesta final queda para otro experimento.
 
 ## Reproducción
 
@@ -20,7 +22,7 @@ La semilla 42 distribuye 840 historias de viajes ficticias. Cada historia tiene 
 | Desarrollo, archivo `development` | 20 | 120 | Comparación actual y análisis de errores |
 | Prueba, archivo `test` | 20 | 120 | Evaluación futura con configuración congelada |
 
-El [manifiesto](corpus/manifest.json) fija el orden, los identificadores y las huellas criptográficas mediante el algoritmo seguro de resumen de 256 bits (SHA-256). La semilla por sí sola no basta. Cada caso conserva origen, familia, plantilla, fecha local, historial, pregunta, identificadores de evidencia y un plan con su consulta parametrizada en lenguaje de consulta estructurado (SQL). En una búsqueda temática, la consulta devuelve candidatos y la selección por significado se hace después.
+El [manifiesto](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/corpus/manifest.json) fija el orden, los identificadores y las huellas criptográficas mediante el algoritmo seguro de resumen de 256 bits (SHA-256). La semilla por sí sola no basta. Cada caso conserva origen, familia, plantilla, fecha local, historial, pregunta, identificadores de evidencia y un plan con su consulta parametrizada en lenguaje de consulta estructurado (SQL). En una búsqueda temática, la consulta devuelve candidatos y la selección por significado se hace después.
 
 La referencia se construye a partir de la plantilla y los datos generados. No procede de anotaciones humanas. Las formulaciones cambian por partición y se repiten dentro de cada una. Los objetivos con evidencia tienen un único mensaje relevante. Por ello la recuperación completa coincide con la cobertura en este piloto. El dominio, el uso frecuente de nombres de ciudades y la poca variedad de plantillas limitan la generalización. Antes de un ajuste real, incorporar historias humanas revisadas y casos con varias evidencias.
 
@@ -28,7 +30,7 @@ La referencia se construye a partir de la plantilla y los datos generados. No pr
 
 La generación de origen y la copia final deben coincidir byte por byte. La auditoría compara cada par de particiones en ambas direcciones. Marca familias, plantillas, historiales, secuencias de dos mensajes, pregunta con evidencia y pregunta con consulta normalizada. Marca también una similitud de Jaccard de al menos 0,85 sobre secuencias de cinco palabras. El criterio semántico exige un coseno de al menos 0,92 tanto en la pregunta con su evidencia como en el historial. Se usa un codificador multilingüe con ventana de 512 unidades de texto.
 
-La [primera auditoría](initial_audit.json) marcó nueve pares semánticos. Se sustituyeron solo las nueve historias de entrenamiento. La lista de exclusión queda en el generador. La auditoría final debe registrar cero alertas antes de inferir. La prioridad ante futuras coincidencias es prueba, desarrollo y después entrenamiento. Conservar la versión anterior y congelar una nueva versión tras sustituir las familias de menor prioridad.
+La [primera auditoría](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/initial_audit.json) marcó nueve pares semánticos. Se sustituyeron solo las nueve historias de entrenamiento. La lista de exclusión queda en el generador. La auditoría final debe registrar cero alertas antes de inferir. La prioridad ante futuras coincidencias es prueba, desarrollo y después entrenamiento. Conservar la versión anterior y congelar una nueva versión tras sustituir las familias de menor prioridad.
 
 La auditoría externa contrasta las preguntas y los fragmentos de dos mensajes con el borrador anterior en español, el conjunto de conversaciones largas LoCoMo y la evaluación de memoria prolongada LongMemEval. Solo registra conteos. El campo `semantic` de la matriz externa cuenta preguntas parecidas por sí solas. La similitud de intención entre historias independientes no implica que se haya copiado una conversación. Los conjuntos externos de evaluación nunca se proporcionan a los dos modelos de planificación.
 
@@ -47,26 +49,26 @@ La referencia híbrida de la primera versión usa el adaptador de evaluación de
 
 ## Segundo piloto
 
-El [segundo piloto](reports/pilot-02/README.md) usa el constructor de contexto de producción para comparar V1 con consultas estructuradas. Incluye el corpus de revisión, el evaluador y el procedimiento para congelar y medir la prueba reservada.
+El [segundo piloto](../../experiments/v2/reports/pilot-02/README.md) usa el constructor de contexto de producción para comparar V1 con consultas estructuradas. Incluye el corpus de revisión, el evaluador y el procedimiento para congelar y medir la prueba reservada.
 
 ## Comparación directa de V1 y V2 con FunctionGemma
 
-El [informe de la prueba reservada](reports/functiongemma-vs-v1/README.md) compara el constructor de contexto de V1 con FunctionGemma generando y ejecutando sus propios planes. La carpeta del informe contiene las mediciones y la configuración de esa ejecución.
+El [informe de la prueba reservada](../../experiments/v2/reports/functiongemma-vs-v1/README.md) compara el constructor de contexto de V1 con FunctionGemma generando y ejecutando sus propios planes. La carpeta del informe contiene las mediciones y la configuración de esa ejecución.
 
 ## Índice de guiones por informe
 
-Los guiones reproducen los informes enlazados. Cada informe indica las entradas, las salidas y los comandos de su estudio. Los análisis de arquitectura y cierre comparten carpeta porque usan las mismas funciones. Los experimentos nuevos siguen la [estructura común](../../docs/experiment_protocol.md).
+Los guiones reproducen los informes enlazados. Cada informe indica las entradas, las salidas y los comandos de su estudio. Los análisis de arquitectura y cierre comparten carpeta porque usan las mismas funciones. Los experimentos nuevos siguen la [estructura común](../experiment_protocol.md).
 
 | Informe | Guiones y datos que lo reproducen |
 |---|---|
-| [pilot-01](reports/pilot-01/README.md) | `corpus.py`, `audit.py`, `plans.py`, `pilot.py`, `evaluate.py`, `external.py`, `package_pilot.py`, `RaMem_v2_01_retrieval_baseline.ipynb`, `initial_audit.json`, `corpus/` |
-| [pilot-02](reports/pilot-02/README.md) | `pilot2_corpus.py`, `pilot2_revision.py`, `pilot2_run.py`, `retrieval_pilot.py`, `pilot2_corpus/`, `pilot2_corpus_revised/` |
-| [functiongemma-vs-v1](reports/functiongemma-vs-v1/README.md) | `compare_functiongemma.py`, `trace_functiongemma.py`, `diagnose_functiongemma.py` |
-| [functiongemma-diagnostico](reports/functiongemma-diagnostico/README.md) | [`audit_functiongemma.py`](reports/functiongemma-diagnostico/scripts/audit_functiongemma.py) |
-| [functiongemma-entrada](reports/functiongemma-entrada/README.md) | `input_experiment.py`, [`audit_input_experiment.py`](reports/functiongemma-entrada/scripts/audit_input_experiment.py), [`audit_plan_capacity.py`](reports/functiongemma-entrada/scripts/audit_plan_capacity.py), `topic_probe.py` |
-| [recuerdo-tematico](reports/recuerdo-tematico/README.md) | `topic_retrieval.py`, `analyze_topics.py`, `topic_stories.json` |
-| [recuerdos-competidores](reports/recuerdos-competidores/README.md) | `competing_memories.py`, [`analyze_competition.py`](reports/recuerdos-competidores/scripts/analyze_competition.py) |
-| [arquitectura-v2](reports/arquitectura-v2/README.md) | `paired_architecture.py`, [`analyze_architecture.py`](scripts/architecture/analyze_architecture.py), `answer_pairs.py` |
-| [cierre-v2](reports/cierre-v2/README.md) | `planner_ablation.py`, [`analyze_ablation.py`](scripts/architecture/analyze_ablation.py) |
-| [evidencia](reports/evidencia/README.md) | `evidence_probe.py`, [`analyze_evidence.py`](reports/evidencia/scripts/analyze_evidence.py) |
-| [datos-modelos](reports/datos-modelos/README.md) | `audit_squad.py`, [`audit_format.py`](reports/datos-modelos/scripts/audit_format.py), `evidence_contract.py`, `evidence_cases.json` |
+| [pilot-01](../../experiments/v2/reports/pilot-01/README.md) | `corpus.py`, `audit.py`, `plans.py`, `pilot.py`, `evaluate.py`, `external.py`, `package_pilot.py`, `RaMem_v2_01_retrieval_baseline.ipynb`, `initial_audit.json`, `corpus/` |
+| [pilot-02](../../experiments/v2/reports/pilot-02/README.md) | `pilot2_corpus.py`, `pilot2_revision.py`, `pilot2_run.py`, `retrieval_pilot.py`, `pilot2_corpus/`, `pilot2_corpus_revised/` |
+| [functiongemma-vs-v1](../../experiments/v2/reports/functiongemma-vs-v1/README.md) | `compare_functiongemma.py`, `trace_functiongemma.py`, `diagnose_functiongemma.py` |
+| [functiongemma-diagnostico](../../experiments/v2/reports/functiongemma-diagnostico/README.md) | [`audit_functiongemma.py`](../../experiments/v2/reports/functiongemma-diagnostico/scripts/audit_functiongemma.py) |
+| [functiongemma-entrada](../../experiments/v2/reports/functiongemma-entrada/README.md) | `input_experiment.py`, [`audit_input_experiment.py`](../../experiments/v2/reports/functiongemma-entrada/scripts/audit_input_experiment.py), [`audit_plan_capacity.py`](../../experiments/v2/reports/functiongemma-entrada/scripts/audit_plan_capacity.py), `topic_probe.py` |
+| [recuerdo-tematico](../../experiments/v2/reports/recuerdo-tematico/README.md) | `topic_retrieval.py`, `analyze_topics.py`, `topic_stories.json` |
+| [recuerdos-competidores](../../experiments/v2/reports/recuerdos-competidores/README.md) | `competing_memories.py`, [`analyze_competition.py`](../../experiments/v2/reports/recuerdos-competidores/scripts/analyze_competition.py) |
+| [arquitectura-v2](../../experiments/v2/reports/arquitectura-v2/README.md) | `paired_architecture.py`, [`analyze_architecture.py`](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/scripts/architecture/analyze_architecture.py), `answer_pairs.py` |
+| [cierre-v2](../../experiments/v2/reports/cierre-v2/README.md) | `planner_ablation.py`, [`analyze_ablation.py`](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/scripts/architecture/analyze_ablation.py) |
+| [evidencia](../../experiments/v2/reports/evidencia/README.md) | `evidence_probe.py`, [`analyze_evidence.py`](../../experiments/v2/reports/evidencia/scripts/analyze_evidence.py) |
+| [datos-modelos](../../experiments/v2/reports/datos-modelos/README.md) | `audit_squad.py`, [`audit_format.py`](../../experiments/v2/reports/datos-modelos/scripts/audit_format.py), `evidence_contract.py`, `evidence_cases.json` |

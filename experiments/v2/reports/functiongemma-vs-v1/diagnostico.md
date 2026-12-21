@@ -123,7 +123,7 @@ V1 mide cada consulta. Para V2, el tiempo de generación y lectura del plan se r
 - [Diagnóstico por pregunta](resultados/diagnostico-por-pregunta.csv) con los 180 enunciados, planes válidos, excepciones, candidatos de SQLite y resultados de ambos métodos.
 - [Traza por mensaje indispensable](resultados/traza-evidencia.csv) con los 198 textos anotados, su autor, sesión, fecha y etapa observada.
 - [Mediciones originales](resultados/scores.jsonl) con los 360 registros y [configuración y huellas](resultados/run.json).
-- [Script de reconstrucción](../../diagnose_functiongemma.py).
+- [Script de reconstrucción](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/diagnose_functiongemma.py).
 
 Desde la raíz del repositorio, el diagnóstico se puede regenerar en local sin cargar los modelos:
 

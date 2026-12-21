@@ -175,7 +175,7 @@ con sesiones relevantes sin turnos marcados.
 - [Protocolo y tabla de resultados](docs/memory-evaluation.md#resultados-de-locomo-y-longmemeval-en-gpu)
 - [Resultados por pregunta, métricas y registros](reports/benchmarking/locomo-longmemeval-2026-12-11/README.md)
 - [Tareas pendientes de evaluación de RAMEM V1](docs/planning/ramem-v1-evaluation-backlog.md)
-- [Notebook de entrenamiento de RAMEM V2](experiments/v2/RaMem_train_v2_functiongemma.ipynb)
+- [Notebook de entrenamiento de RAMEM V2](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/RaMem_train_v2_functiongemma.ipynb)
 
 Ragas se adoptará únicamente como dependencia opcional de evaluación semántica. Precision y recall
 por IDs seguirán en el runner determinista de RAMEM porque las variantes ID-based de Ragas aún

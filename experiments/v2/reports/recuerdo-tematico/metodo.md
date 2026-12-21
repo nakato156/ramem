@@ -2,7 +2,7 @@
 
 ## Datos y límites
 
-Las [doce historias sintéticas](../../topic_stories.json) son familias de desarrollo independientes del piloto anterior. Cada una contiene una propuesta personal escrita por el usuario. El [ejecutor](../../topic_retrieval.py) genera cuatro versiones. En las primeras tres la propuesta está en español, traducida al inglés o expresada indirectamente en español. En el control se sustituye por un mensaje ajeno al tema. Se mantienen los otros 41 mensajes, entre ellos un distractor del usuario con vocabulario similar y una sugerencia del asistente sobre el tema. Se varía la posición con semilla 42.
+Las [doce historias sintéticas](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/topic_stories.json) son familias de desarrollo independientes del piloto anterior. Cada una contiene una propuesta personal escrita por el usuario. El [ejecutor](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/topic_retrieval.py) genera cuatro versiones. En las primeras tres la propuesta está en español, traducida al inglés o expresada indirectamente en español. En el control se sustituye por un mensaje ajeno al tema. Se mantienen los otros 41 mensajes, entre ellos un distractor del usuario con vocabulario similar y una sugerencia del asistente sobre el tema. Se varía la posición con semilla 42.
 
 Cada versión recibe cinco preguntas sobre la misma idea. Se pregunta en español literal, por paráfrasis, con erratas, mezclando español e inglés y en inglés. Hay 12 familias, no 240 observaciones independientes. El idioma de la pregunta y el del recuerdo se cruzan. Las erratas afectan a veces a varias palabras. El resto del historial comparte material de relleno entre temas. Las historias no recibieron validación humana. Este ensayo no modifica las particiones anteriores ni se utiliza como prueba independiente de integración.
 
@@ -19,12 +19,12 @@ Los controles de calibración se calculan sobre las trazas verificadas. Para cad
 
 ## Reproducción
 
-Preparar el paquete con [package_pilot.py](../../package_pilot.py) y añadir `experiments/v2/topic_stories.json` al archivo comprimido en esa misma ruta. Verificar las huellas, los pesos de EmbeddingGemma y las dependencias de la [ejecución](resultados/run.json). En Google Colab, desde la raíz del paquete, ejecutar los dos controles iniciales y revisar la salida antes del lote completo.
+Preparar el paquete con [package_pilot.py](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/package_pilot.py) y añadir `experiments/v2/topic_stories.json` al archivo comprimido en esa misma ruta. Verificar las huellas, los pesos de EmbeddingGemma y las dependencias de la [ejecución](resultados/run.json). En Google Colab, desde la raíz del paquete, ejecutar los dos controles iniciales y revisar la salida antes del lote completo.
 
     PYTHONPATH=src python experiments/v2/topic_retrieval.py smoke --smoke
     PYTHONPATH=src python experiments/v2/topic_retrieval.py result
 
-Descargar los archivos de configuración y mediciones de `result` en la carpeta de resultados de este informe y guardar las mediciones de `smoke` como `smoke.jsonl`. El [análisis](../../analyze_topics.py) se regenera localmente desde la raíz del repositorio.
+Descargar los archivos de configuración y mediciones de `result` en la carpeta de resultados de este informe y guardar las mediciones de `smoke` como `smoke.jsonl`. El [análisis](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/analyze_topics.py) se regenera localmente desde la raíz del repositorio.
 
     PYTHONPATH=src python experiments/v2/analyze_topics.py
 

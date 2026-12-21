@@ -13,7 +13,7 @@ Este es un informe histórico. Las 180 preguntas ya se habían reutilizado, de m
 
 ### Diferencia de parada con el planificador del servicio
 
-La generación histórica de [compare_functiongemma.py](../../compare_functiongemma.py) paraba solo con el token de fin de secuencia del modelo o con 128 tokens nuevos. El [planificador del servicio](../../../../src/ramem/memory/planner.py) también para al cerrar la llamada con `<end_function_call>`. El ejecutor histórico podía recibir una segunda llamada y rechazar la secuencia completa. En la comparación de arquitectura también cambiaron la selección de candidatos y la ruta de respaldo, por lo que la contribución de cada cambio sigue sin medirse por separado.
+La generación histórica de [compare_functiongemma.py](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/compare_functiongemma.py) paraba solo con el token de fin de secuencia del modelo o con 128 tokens nuevos. El [planificador del servicio](../../../../src/ramem/memory/planner.py) también para al cerrar la llamada con `<end_function_call>`. El ejecutor histórico podía recibir una segunda llamada y rechazar la secuencia completa. En la comparación de arquitectura también cambiaron la selección de candidatos y la ruta de respaldo, por lo que la contribución de cada cambio sigue sin medirse por separado.
 
 ## Resultados de recuperación
 
@@ -49,8 +49,8 @@ El [diagnóstico por etapas](diagnostico.md) sigue los 198 mensajes indispensabl
 
 Se verificaron las 360 mediciones descargadas antes de cerrar la sesión de Colab.
 
-- [Evaluador de la comparación directa](../../compare_functiongemma.py)
-- [Corpus reservado](../../pilot2_corpus_revised/test.jsonl) y [auditoría del corpus](../pilot-02/revised/audit.json)
+- [Evaluador de la comparación directa](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/compare_functiongemma.py)
+- [Corpus reservado](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus_revised/test.jsonl) y [auditoría del corpus](../pilot-02/revised/audit.json)
 - [Mediciones por pregunta](resultados/scores.jsonl)
 - [Intervalos emparejados](resultados/intervalos.json)
 - [Configuración y huellas de la ejecución](resultados/run.json)

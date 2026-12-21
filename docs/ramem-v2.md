@@ -19,7 +19,7 @@ El ejemplo usa una tarjeta gráfica compatible con CUDA, la plataforma de cómpu
 
 Véase el [registro de hallazgos y decisiones de arquitectura](ramem-v2-hallazgos.md) para conocer los resultados y los límites de la propuesta.
 
-El [piloto reproducible](../experiments/v2/README.md) documenta las particiones, las comprobaciones de contaminación y la comparación sin ajuste fino.
+El [piloto reproducible](archive/ramem-v2-piloto.md) documenta las particiones, las comprobaciones de contaminación y la comparación sin ajuste fino.
 
 ## Qué queremos comprobar
 
@@ -113,4 +113,4 @@ La [evaluación de memoria existente](memory-evaluation.md) permite reutilizar a
 
 **Primer paso antes de entrenar.** Anotar un piloto de 20 preguntas por cada una de las cinco categorías anteriores, más casos sin evidencia. Comparar V1, reglas y planes manuales. Si ni los planes correctos mejoran la recuperación, revisar el esquema y el presupuesto de contexto antes de invertir en entrenamiento.
 
-El [notebook inicial](../experiments/v2/RaMem_train_v2_functiongemma.ipynb) explora llamadas a funciones. Referencia `datasets/train/RaMem_dataset.json`, archivo que no aparece en esta copia del repositorio, y usa `tools_2` sin definirlo. Resolver ambos puntos y revisar las etiquetas de entrenamiento antes de reutilizarlo.
+El [notebook inicial](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/RaMem_train_v2_functiongemma.ipynb) explora llamadas a funciones. Referencia `datasets/train/RaMem_dataset.json`, archivo que no aparece en esta copia del repositorio, y usa `tools_2` sin definirlo. Resolver ambos puntos y revisar las etiquetas de entrenamiento antes de reutilizarlo.

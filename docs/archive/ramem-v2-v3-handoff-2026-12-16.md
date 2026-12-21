@@ -1,5 +1,7 @@
 # Handoff de RaMem V2 y del corpus V3
 
+> Documento archivado. Las rutas de guiones que menciona existen en la etiqueta de git `slm-v4-run`.
+
 Actualizado el 16 de diciembre de 2026. Rama `experiment/slm-finetune`.
 
 ## Punto de partida para el siguiente agente
@@ -12,9 +14,9 @@ Actualizado el 16 de diciembre de 2026. Rama `experiment/slm-finetune`.
 
 ## Arquitectura y recuperación
 
-El [diseño de V2](docs/ramem-v2.md) define a FunctionGemma. Las reglas manuales que aparecieron en experimentos previos no definen V2. FunctionGemma genera una llamada a `memory`. RaMem valida el plan, recupera con EmbeddingGemma y tiene respaldo híbrido. El generador recibe una línea temporal ordenada con sesión, autor y marca de reciente. La opción de vecinos se activó expresamente en los pilotos de datos. Comprobar la configuración de servicio al reproducir.
+El [diseño de V2](../ramem-v2.md) define a FunctionGemma. Las reglas manuales que aparecieron en experimentos previos no definen V2. FunctionGemma genera una llamada a `memory`. RaMem valida el plan, recupera con EmbeddingGemma y tiene respaldo híbrido. El generador recibe una línea temporal ordenada con sesión, autor y marca de reciente. La opción de vecinos se activó expresamente en los pilotos de datos. Comprobar la configuración de servicio al reproducir.
 
-En el piloto emparejado de **Needle 3**, Cactus es el motor de inferencia. Retuvo todas las llamadas en la interfaz por defecto. Se validaron propuestas retenidas y se reprodujeron experimentalmente con el mismo recuperador. En los 50 positivos comunes, FunctionGemma pasó de 44/50 sin vecinos a 50/50 con vecinos. Needle pasó de 43/50 a 49/50. La mediana con vecinos fue 774 ms y 182 ms respectivamente para planificación y recuperación. Incluye integraciones distintas y excluye la generación final. Conservar FunctionGemma. Quedó pendiente explicar la retención de Cactus y medir el coste final de los aproximadamente 128 tokens adicionales de vecinos. [Informe de Needle](experiments/slm-finetune/README.md#needle-3-frente-a-functiongemma-como-planificador).
+En el piloto emparejado de **Needle 3**, Cactus es el motor de inferencia. Retuvo todas las llamadas en la interfaz por defecto. Se validaron propuestas retenidas y se reprodujeron experimentalmente con el mismo recuperador. En los 50 positivos comunes, FunctionGemma pasó de 44/50 sin vecinos a 50/50 con vecinos. Needle pasó de 43/50 a 49/50. La mediana con vecinos fue 774 ms y 182 ms respectivamente para planificación y recuperación. Incluye integraciones distintas y excluye la generación final. Conservar FunctionGemma. Quedó pendiente explicar la retención de Cactus y medir el coste final de los aproximadamente 128 tokens adicionales de vecinos. [Informe de Needle](slm-finetune-informe-v1-v3.md#needle-3-frente-a-functiongemma-como-planificador).
 
 ## Evolución del corpus
 
@@ -54,7 +56,7 @@ Las 60 historias de evaluación principal tienen 20 casos por acción, y se cong
 
 ## Cómo continuar y reproducir
 
-- Leer el [informe acumulado](experiments/slm-finetune/README.md). Contiene metodología, diferencias de protocolo, tablas por etapa y órdenes. Mantener la estructura existente de `experiments/slm-finetune/`. `consolidate.py` materializa los cortes, `run.py` entrena y genera, `analyze.py` compara y `params.yaml` fija datos y pesos.
+- Leer el [informe acumulado](slm-finetune-informe-v1-v3.md). Contiene metodología, diferencias de protocolo, tablas por etapa y órdenes. Mantener la estructura existente de `experiments/slm-finetune/`. `consolidate.py` materializa los cortes, `run.py` entrena y genera, `analyze.py` compara y `params.yaml` fija datos y pesos.
 - Recuperar `data/interim/v3-sft-eval.dvc` y `artifacts/slm-finetune/v2-baseline.dvc` para reutilizar la referencia. El manifiesto del baseline fija entradas, plantilla, decodificador, pesos y respuestas. Recalcular métricas a partir de las salidas guardadas. Si cambia el contexto, el contrato o el decodificador, versionar otro baseline.
 - Corpus en `data/processed/slm-v3-{candidates,full,weighted}.dvc`. Adaptadores y salidas en `artifacts/slm-finetune/v3-{pilot,full,weighted}-42.dvc`. Los pilotos anteriores viven en `data/interim/` con su propio puntero DVC. El remoto `local-backup` está fuera del repositorio en esta máquina. No presume disponibilidad en otra.
 - En nakato, usar los modelos secuencialmente y un directorio exclusivo para pesos fusionados. Liquid agotó espacio en una fusión. El adaptador estaba guardado y se recuperó sin repetir el ajuste moviendo la fusión a almacenamiento temporal. Guardar el adaptador antes de fusionar. Los pesos fusionados son regenerables.

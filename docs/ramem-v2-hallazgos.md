@@ -28,11 +28,11 @@ El piloto inicial exigía filtros obligatorios y una similitud de 0,55 cuando re
 
 ## Cómo continuar
 
-Usar Google Colab para inferencias y comparaciones, validar huellas, ejecutar primero dos casos y descargar resultados antes de cerrar la sesión propia. Usar localmente solo inspección y pruebas ligeras. No subir credenciales. Las revisiones fijadas están en [pilot.py](../experiments/v2/pilot.py). El tokenizador emitió una advertencia en ambos experimentos. Se preservó su configuración y no se ha aislado su efecto.
+Usar Google Colab para inferencias y comparaciones, validar huellas, ejecutar primero dos casos y descargar resultados antes de cerrar la sesión propia. Usar localmente solo inspección y pruebas ligeras. No subir credenciales. Las revisiones fijadas están en [pilot.py](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot.py). El tokenizador emitió una advertencia en ambos experimentos. Se preservó su configuración y no se ha aislado su efecto.
 
 ## Diagnóstico temático completado
 
-[Historias](../experiments/v2/topic_stories.json) y [ejecutor](../experiments/v2/topic_retrieval.py). Doce familias sintéticas, cinco preguntas por familia y cuatro versiones del historial. Se mantienen juntos los idiomas, erratas, paráfrasis y controles negativos de una misma familia. Comprobar la cobertura de las 180 preguntas con evidencia y la recuperación indebida de las 60 ausencias. Los controles conocen el autor y usan la pregunta completa. V1 usa su constructor de contexto habitual.
+[Historias](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/topic_stories.json) y [ejecutor](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/topic_retrieval.py). Doce familias sintéticas, cinco preguntas por familia y cuatro versiones del historial. Se mantienen juntos los idiomas, erratas, paráfrasis y controles negativos de una misma familia. Comprobar la cobertura de las 180 preguntas con evidencia y la recuperación indebida de las 60 ausencias. Los controles conocen el autor y usan la pregunta completa. V1 usa su constructor de contexto habitual.
 
 Para calibración exploratoria, dejar fuera una familia completa por turno y maximizar en las otras once la media de cobertura y proporción de ausencias sin memoria adicional. Evaluar tanto el valor máximo de similitud como la diferencia entre los dos candidatos mejor posicionados. Marcarlo como análisis de desarrollo. La comparación no mide respuestas finales ni autoriza promover un umbral a producción.
 

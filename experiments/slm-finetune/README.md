@@ -85,7 +85,7 @@ distribución con su entrenamiento, y no hay una medición de V3 sobre ella:
 
 El ajuste tardó 21 minutos con Liquid y 27 con Gemma en una RTX 4060 Ti de 16 GB, con picos de 6,2 y
 6,9 GiB. Es una sola semilla (42). El ajuste de Liquid no es determinista: repetirlo da un adaptador
-ligeramente distinto. En una prueba corta de dos pasos, el de Gemma salió idéntico.
+ligeramente distinto. En una prueba corta de cuatro pasos, el de Gemma salió idéntico.
 
 ## Límites
 

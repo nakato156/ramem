@@ -8,7 +8,7 @@ La ficha del generador [RaMem Gemma 1B](../../../../docs/model-card.md) identifi
 
 Se reutilizaron los cinco mensajes individuales de la [ejecución sin planificador](../cierre-v2/resultados/scores.jsonl). Son 50 preguntas sintéticas agrupadas en diez historias, con 30 preguntas positivas de un solo dato, diez sobre sugerencias sin confirmar y diez sobre información ausente. Los cinco mensajes contienen el dato buscado en las 30 positivas. La ventana reciente trata de una reserva y una reunión, no resuelve estas preguntas. Este diseño no evalúa consultas que necesitan referencias a turnos recientes.
 
-La [prueba](../../evidence_probe.py) genera cuatro respuestas por pregunta y una quinta en las veinte ausencias. Los nombres de los archivos corresponden a estas condiciones.
+La [prueba](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/evidence_probe.py) genera cuatro respuestas por pregunta y una quinta en las veinte ausencias. Los nombres de los archivos corresponden a estas condiciones.
 
 | Condición | Cambio sobre la referencia |
 |---|---|
@@ -24,7 +24,7 @@ La atribución por programa elimina las etiquetas generadas, normaliza mayúscul
 
 ## Ejecución
 
-En Google Colab con una tarjeta gráfica T4 preparar el [paquete del piloto](../../package_pilot.py) de la revisión `7703aa0`. Añadir al archivo comprimido las dos entradas `experiments/v2/reports/cierre-v2/resultados/scores.jsonl` y `experiments/v2/reports/cierre-v2/resultados/smoke-scores.jsonl` respetando sus rutas. Usar las versiones del [registro](resultados/run.json), instalar python-dotenv y colocar los pesos de la revisión indicada y su tokenizador en `/content/weights/generator`. Desde la raíz extraída ejecutar primero dos casos de desarrollo y verificar las ocho respuestas, las llamadas al tokenizador y la finitud de la generación.
+En Google Colab con una tarjeta gráfica T4 preparar el [paquete del piloto](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/package_pilot.py) de la revisión `7703aa0`. Añadir al archivo comprimido las dos entradas `experiments/v2/reports/cierre-v2/resultados/scores.jsonl` y `experiments/v2/reports/cierre-v2/resultados/smoke-scores.jsonl` respetando sus rutas. Usar las versiones del [registro](resultados/run.json), instalar python-dotenv y colocar los pesos de la revisión indicada y su tokenizador en `/content/weights/generator`. Desde la raíz extraída ejecutar primero dos casos de desarrollo y verificar las ocho respuestas, las llamadas al tokenizador y la finitud de la generación.
 
 ```sh
 PYTHONPATH=src python experiments/v2/evidence_probe.py smoke --smoke

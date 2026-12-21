@@ -14,7 +14,8 @@ en el [checklist de release](release.md).
 ## Evaluación y planificación
 
 - [Evaluación de memoria y resultados](memory-evaluation.md)
-- [Segunda versión de RaMem](ramem-v2.md) y [piloto de recuperación](../experiments/v2/README.md)
+- [Segunda versión de RaMem](ramem-v2.md) y [piloto de recuperación](archive/ramem-v2-piloto.md)
+- [Ajuste del generador pequeño](../experiments/slm-finetune/README.md)
 - [Protocolo experimental](experiment_protocol.md) y [evaluación opcional con Ragas](ragas-evaluation.md)
 - [Tareas pendientes de RAMEM V1](planning/ramem-v1-evaluation-backlog.md)
 - [Ficha del generador](model-card.md)
@@ -26,3 +27,6 @@ en el [checklist de release](release.md).
 - [Resumen del ajuste del generador](archive/resume-fase1.md)
 - [Piloto de recuperación documental en MIRACL](archive/retrieval_evaluation.md)
 - [Plan original de LoCoMo y LongMemEval](archive/plan-eval-locomo-longmemeval.md)
+- [Comparación base de generadores pequeños](archive/slm-comparison.md)
+- [Informe de los ajustes V1 a V3 y pilotos de V4](archive/slm-finetune-informe-v1-v3.md)
+- [Traspaso de V2 y del corpus V3 del 16 de diciembre de 2026](archive/ramem-v2-v3-handoff-2026-12-16.md)

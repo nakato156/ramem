@@ -1,6 +1,6 @@
 # Reproducción de la comparación final
 
-La [primera ejecución](../arquitectura-v2/metodo.md) fija los cuatro conjuntos, los modelos y sus dependencias. Reutilizar en Google Colab el paquete de [preparación](../../package_pilot.py) desde la revisión `d4d2cae`. Añadir al archivo comprimido, respetando las rutas, `experiments/v2/reports/arquitectura-v2/resultados/run.json` y `experiments/v2/reports/arquitectura-v2/resultados/scores.jsonl`. El primer archivo contiene las huellas y el segundo las salidas originales del planificador. Solo se cargan EmbeddingGemma y el generador de RaMem. Los pesos se verifican antes de ejecutar.
+La [primera ejecución](../arquitectura-v2/metodo.md) fija los cuatro conjuntos, los modelos y sus dependencias. Reutilizar en Google Colab el paquete de [preparación](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/package_pilot.py) desde la revisión `d4d2cae`. Añadir al archivo comprimido, respetando las rutas, `experiments/v2/reports/arquitectura-v2/resultados/run.json` y `experiments/v2/reports/arquitectura-v2/resultados/scores.jsonl`. El primer archivo contiene las huellas y el segundo las salidas originales del planificador. Solo se cargan EmbeddingGemma y el generador de RaMem. Los pesos se verifican antes de ejecutar.
 
 Desde la raíz extraída, con las dependencias de [la ejecución](resultados/run.json), usar una tarjeta gráfica T4 y precisión de 32 bits.
 

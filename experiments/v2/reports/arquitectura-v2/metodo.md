@@ -12,7 +12,7 @@ La implementación vuelve a calcular vectores por mensaje en cada búsqueda tem�
 
 ## Ejecución
 
-En Google Colab usar el [paquete del piloto](../../package_pilot.py), las dependencias y revisiones de [la ejecución](resultados/run.json) y los pesos verificados del [generador de RaMem](resultados/generator.json) en la [revisión registrada](resultados/generator.revision). El directorio de pesos debe contener `google/functiongemma-270m-it`, `google/embeddinggemma-300m` y `generator`. Ejecutar desde la raíz del paquete extraído.
+En Google Colab usar el [paquete del piloto](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/package_pilot.py), las dependencias y revisiones de [la ejecución](resultados/run.json) y los pesos verificados del [generador de RaMem](resultados/generator.json) en la [revisión registrada](resultados/generator.revision). El directorio de pesos debe contener `google/functiongemma-270m-it`, `google/embeddinggemma-300m` y `generator`. Ejecutar desde la raíz del paquete extraído.
 
 ```sh
 export PYTHONPATH=src RAMEM_WEIGHTS=/content/weights RAYON_NUM_THREADS=4

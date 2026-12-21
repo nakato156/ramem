@@ -20,9 +20,9 @@ En el nuevo desarrollo, la cobertura media por pregunta de las reglas subió del
 
 ## Corpus para revisión
 
-- [Desarrollo](../../pilot2_corpus/development.jsonl)
-- [Prueba reservada](../../pilot2_corpus/test.jsonl)
-- [Manifiesto](../../pilot2_corpus/manifest.json)
+- [Desarrollo](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus/development.jsonl)
+- [Prueba reservada](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus/test.jsonl)
+- [Manifiesto](https://github.com/nakato156/ramem/blob/slm-v4-run/experiments/v2/pilot2_corpus/manifest.json)
 - [Revisión de Claude y comprobaciones](revision-claude.md)
 
 Cada línea de los archivos contiene una pregunta y su historia. Las sesiones se guardan desde cero y se muestran desde uno en las preguntas. `at` fija el instante de la pregunta junto con el desplazamiento horario y `zone` fija la zona para interpretar fechas locales. `evidence` lista los identificadores de los mensajes indispensables. En `need`, `evidence` indica que existen mensajes indispensables, `absence` indica que la historia carece de respuesta y `clarify` indica que la consulta necesita aclaración.
