@@ -1,19 +1,14 @@
-"""Historias con etiqueta por construcción para el corpus V4 de RaMem.
+"""Genera las historias sintéticas de RaMem, con etiqueta por construcción.
 
 Uso, desde la raíz del repositorio:
-    python experiments/slm-finetune/stories.py plan <corte> <historias> [semilla]
-    python experiments/slm-finetune/stories.py generate <corte> [modelo]
-    python experiments/slm-finetune/stories.py rows <corte>
-    python experiments/slm-finetune/stories.py report <corte>
-    python experiments/slm-finetune/stories.py judge <corte>   # dos jueces; ante la duda, se descarta
-    python experiments/slm-finetune/stories.py harvest   # sesiones propias permitidas -> semillas
+    python experiments/slm-finetune/generate.py plan <corte> <historias> [semilla]
+    python experiments/slm-finetune/generate.py generate <corte> [modelo]   # opus, gpt-…, deepseek-… o mix
 
 La cita se comprueba por código contra el mensaje que la contiene. Las variantes de una misma
 historia (responder, abstenerse, aclarar) se derivan quitando o añadiendo mensajes.
 """
 
 # ruff: noqa: E501 (las instrucciones al generador son texto largo)
-import hashlib
 import json
 import random
 import re
@@ -56,7 +51,6 @@ def allocate(weights, n):
 
 def plan(split, n, seed=0):
     rng = random.Random(f"{SPEC['seed']}:{split}:{seed}")
-    seeds = lines(ROOT / "sessions/seeds.jsonl") if split == "sessions" else []
     names = allocate({k: v["rows"] for k, v in SPEC["phenomena"].items()}, n)
     rng.shuffle(names)
     specs = []
@@ -96,25 +90,6 @@ def plan(split, n, seed=0):
             asking=rng.choice(SPEC["asking"]),
             abstention=rng.choice(SPEC["abstention"]),
         )
-        if seeds:  # sustrato real: mensajes del usuario de un mismo proyecto, en orden
-            project = rng.choice(sorted({s["project"] for s in seeds}))
-            pool = sorted((s for s in seeds if s["project"] == project), key=lambda s: s["at"])
-            size = min(len(pool), rng.randint(*SPEC["sessions"]["group"]))
-            first = rng.randrange(len(pool) - size + 1)
-            group = pool[first : first + size]
-            order = list(dict.fromkeys(s["session"] for s in group))
-            spec.update(
-                seed=[
-                    dict(session=order.index(s["session"]) + 1, content=s["content"]) for s in group
-                ],
-                sessions=[next(s["at"] for s in group if s["session"] == o) for o in order],
-                messages=2 * size,
-                evidence=1,
-                role="user",
-                long=False,
-                phenomenon="agent_session",
-                language="es",
-            )
         specs.append(spec)
     write(ROOT / split / "specs.jsonl", specs)
     print(len(specs), Counter(s["phenomenon"] for s in specs))
@@ -137,14 +112,7 @@ FORMAT = (
 
 
 def task(spec):
-    brief = (
-        SPEC["phenomena"]
-        .get(spec["phenomenon"], {})
-        .get(
-            "brief",
-            "La persona pregunta después por un dato o una decisión que escribió en uno de sus mensajes.",
-        )
-    )
+    brief = SPEC["phenomena"][spec["phenomenon"]]["brief"]
     author = "el asistente" if spec["role"] == "assistant" else "la persona"
     parts = [
         "Escribe una conversación ficticia entre una persona y su asistente de inteligencia artificial. "
@@ -164,16 +132,6 @@ def task(spec):
     if spec["long"]:
         parts.append(
             "LARGO: al menos un mensaje supera los 500 caracteres y los demás varían mucho de tamaño."
-        )
-    if "seed" in spec:
-        real = "\n".join(
-            f"- (sesión {s['session']}) {json.dumps(s['content'], ensure_ascii=False)}"
-            for s in spec["seed"]
-        )
-        parts.append(
-            "MENSAJES REALES: los mensajes de la persona son estos, en este orden y sin cambiar ni un carácter. "
-            "Escribe solo las respuestas del asistente, una después de cada mensaje, breves y sin afirmar que ejecutó "
-            f"nada. Elige la evidencia entre los mensajes de la persona.\n{real}"
         )
     parts.append(
         "REGLAS:\n"
@@ -275,12 +233,8 @@ def check(spec, story):
     ]
     if len(messages) % 2 or set(turns) != {("user", "assistant", True)}:
         raise ValueError("los mensajes no alternan persona y asistente dentro de cada sesión")
-    if "seed" in spec and [m["content"] for m in messages if m["role"] == "user"] != [
-        s["content"] for s in spec["seed"]
-    ]:
-        raise ValueError("los mensajes reales fueron alterados")
     typed = [m["content"] for m in messages if m["role"] == "user"] + [story.get("question") or ""]
-    if "seed" not in spec and any("¿" in x or "¡" in x for x in typed):
+    if any("¿" in x or "¡" in x for x in typed):
         raise ValueError("la persona usa signos de apertura (¿ ¡), que nadie escribe en un chat")
     if spec["long"] and max(len(m["content"]) for m in messages) <= 500:
         raise ValueError("falta el mensaje largo")
@@ -457,7 +411,7 @@ def _variants(spec, story, rng):
     plans = [
         ("answer", story["answer"], cited, set(fillers[: len(evidence)])),
         ("insufficient", story["absent_answer"], {}, evidence),
-    ][: 1 + SPEC["phenomena"].get(spec["phenomenon"], {}).get("absent", True)]
+    ][: 1 + SPEC["phenomena"][spec["phenomenon"]].get("absent", True)]
     rival = story["rival"]
     if rival:
         session = messages[rival["after"] - 1]["session"]
@@ -492,7 +446,7 @@ def _variants(spec, story, rng):
             )
         yield dict(
             id=f"v4:{spec['id']}:{action}",
-            source="agent-sessions" if "seed" in spec else "v4-story",
+            source="v4-story",
             language=spec["language"],
             family=f"v4:{spec['id']}",
             phenomenon=spec["phenomenon"],
@@ -511,349 +465,9 @@ def _variants(spec, story, rng):
         )
 
 
-def rows(split):
-    from ramem.conversation.timeline import structured_answer, training_prompt
-
-    out, unsupported = [], []
-    for spec in lines(ROOT / split / "specs.jsonl"):
-        path = ROOT / split / "stories" / f"{spec['id']}.json"
-        if not path.exists():
-            continue
-        story = json.loads(path.read_text())
-        try:
-            found = variants(spec, story) if supported(story, spec["language"]) else None
-        except ValueError:
-            found = None
-        if not found:
-            unsupported.append(spec["id"])
-            continue
-        for row in found:
-            training_prompt(row["question"], row["messages"])
-            structured_answer(
-                json.dumps(row["target"], ensure_ascii=False),
-                tuple(m["content"] for m in row["messages"]),
-            )
-            # Historias anteriores a este campo: las pares las escribió Opus y las impares DeepSeek.
-            row["writer"] = (
-                story.get("writer") or ("opus", "deepseek-flash")[int(spec["id"][-4:]) % 2]
-            )
-            out.append(row)
-    write(ROOT / split / "rows.jsonl", out)
-    print(
-        len(out),
-        "filas;",
-        len(unsupported),
-        "historias retiradas por falta de respaldo:",
-        unsupported,
-    )
-
-
-def report(split):
-    """Cobertura frente a las cuotas y diagnósticos de repetición y atajos."""
-    from math import log2
-
-    from sklearn.model_selection import GroupKFold, cross_val_score
-    from sklearn.tree import DecisionTreeClassifier
-
-    data = lines(ROOT / split / "rows.jsonl")
-    families = {r["family"]: r for r in data}.values()
-    quota = {k: v["rows"] for k, v in SPEC["phenomena"].items()}
-    seen = Counter(r["phenomenon"] for r in families if r["phenomenon"] in quota)
-
-    def divergence(p, q):
-        p, q = ({k: d.get(k, 0) / sum(d.values()) for k in quota} for d in (p, q))
-        m = {k: (p[k] + q[k]) / 2 for k in quota}
-        return sum(d[k] * log2(d[k] / m[k]) for d in (p, q) for k in quota if d[k]) / 2
-
-    def spread(values):
-        values = sorted(values)
-        return [values[int(len(values) * f)] for f in (0, 0.1, 0.5, 0.9)] + [values[-1]]
-
-    words = Counter(
-        w for r in families for m in r["messages"] for w in re.findall(r"\w+", m["content"].lower())
-    )
-    features = [
-        [
-            len(r["messages"]),
-            sum(m["role"] == "user" for m in r["messages"]),
-            sum(len(m["content"]) for m in r["messages"]),
-            len({m["session"] for m in r["messages"]}),
-            sum(m["recent"] for m in r["messages"]),
-        ]
-        for r in data
-    ]
-    actions = [r["category"] for r in data]
-    result = dict(
-        rows=len(data),
-        families=len(families),
-        actions=Counter(actions),
-        languages=Counter(r["language"] for r in families),
-        phenomena=dict(seen),
-        phenomena_jensen_shannon=round(divergence(seen, quota), 4) if seen else None,
-        messages_per_row=spread([len(r["messages"]) for r in data]),
-        message_chars=spread([len(m["content"]) for r in families for m in r["messages"]]),
-        context_chars=spread([sum(len(m["content"]) for m in r["messages"]) for r in data]),
-        estimated_tokens_over_1024=sum(
-            sum(len(m["content"]) for m in r["messages"]) / 3.2 + 250 > 1024 for r in data
-        ),
-        families_with_long_message=sum(
-            any(len(m["content"]) > 500 for m in r["messages"]) for r in families
-        ),
-        families_with_structure=sum(
-            any(re.search(r"```|https?://|\n\s*[-*\d]", m["content"]) for m in r["messages"])
-            for r in families
-        ),
-        multi_session_families=sum(
-            len({m["session"] for m in r["messages"]}) > 1 for r in families
-        ),
-        quote_chars=spread([len(e["quote"]) for r in data for e in r["target"]["evidence"]] or [0]),
-        evidence_by_assistant=sum(
-            r["messages"][e["message"] - 1]["role"] == "assistant"
-            for r in data
-            for e in r["target"]["evidence"]
-        ),
-        vocabulary=len(words),
-        question_starts=Counter(
-            " ".join(r["question"].lower().split()[:2]) for r in families
-        ).most_common(8),
-        repeated_answers=[
-            x
-            for x in Counter(
-                r["target"]["answer"] for r in data if r["category"] != "answer"
-            ).most_common(3)
-            if x[1] > 1
-        ],
-        majority_action=round(max(Counter(actions).values()) / len(actions), 3),
-        # La pregunta es idéntica en las variantes de una historia: sola no puede predecir la acción.
-        shape_only_tree_accuracy=round(
-            cross_val_score(
-                DecisionTreeClassifier(max_depth=4, random_state=0),
-                features,
-                actions,
-                groups=[r["family"] for r in data],
-                cv=GroupKFold(5),
-            ).mean(),
-            3,
-        ),
-    )
-    (ROOT / split / "report.json").write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n"
-    )
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-
-
-KEY = re.compile(
-    r"sk-[\w-]{12,}|gh[pousr]_\w{20,}|hf_\w{20,}|AKIA\w{12,}|Bearer\s+\S{12,}|-----BEGIN|eyJ[\w-]{20,}"
-)
-SCRUB = [
-    (re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+"), "<correo>"),
-    (re.compile(r"https?://\S+"), "<enlace>"),
-    (re.compile(r"\b\d{1,3}(\.\d{1,3}){3}\b"), "<ip>"),
-    (re.compile(r"(/home/|/Users/|[A-Z]:\\Users\\)[^\s/\\]+"), "<carpeta>"),
-    (re.compile(r"(?<!\w)\+?\d[\d ()-]{7,}\d"), "<número>"),
-]
-
-
-def scrub(text):
-    """Devuelve el texto sin datos personales evidentes, o None si contiene algo con forma de clave."""
-    if KEY.search(text):
-        return None
-    for pattern, label in SCRUB:
-        text = pattern.sub(label, text)
-    return text
-
-
-def typed(text):
-    """Mensaje escrito a mano: ni instrucciones inyectadas, ni pegados, ni órdenes cortas."""
-    low, high = SPEC["sessions"]["length"]
-    return (
-        isinstance(text, str)
-        and low <= len(text.strip()) <= high
-        and not text.lstrip().startswith(("<", "#", "{", "["))
-        and text.count("\n") <= 30
-        and "```" not in text
-        and "Traceback" not in text
-    )
-
-
-def permitted(folder):
-    rules = SPEC["sessions"]
-    return any(
-        folder == a or folder.startswith(a.rstrip("/") + "/") for a in rules["allow"]
-    ) and not any(d in folder for d in rules["deny"])
-
-
-def harvest():
-    if not SPEC["sessions"]["allow"]:
-        sys.exit("sessions.allow está vacía: el usuario debe aprobar las carpetas en spec-v4.yaml")
-    found = {}
-
-    def add(folder, session, at, text):
-        if folder and permitted(folder) and typed(text) and (clean := scrub(text.strip())):
-            found.setdefault(clean, dict(project=hashlib.sha256(folder.encode()).hexdigest()[:12], session=session, at=at, content=clean))  # fmt: skip
-
-    for path in Path.home().glob(".codex/sessions/*/*/*/*.jsonl"):
-        folder = None
-        with path.open() as file:
-            for line in file:
-                r = json.loads(line)
-                p = r.get("payload") or {}
-                if r["type"] == "session_meta":
-                    # Las sesiones de subagentes y de ejecución no las escribió una persona.
-                    folder = p.get("cwd") if p.get("source") in ("vscode", "cli") else None
-                elif folder and p.get("type") == "message" and p.get("role") == "user":
-                    add(
-                        folder,
-                        path.stem,
-                        r["timestamp"],
-                        "".join(c.get("text", "") for c in p["content"]),
-                    )
-    for path in Path.home().glob(".claude/projects/*/*.jsonl"):
-        with path.open() as file:
-            for line in file:
-                r = json.loads(line)
-                content = (r.get("message") or {}).get("content")
-                if r.get("type") == "user" and not r.get("isMeta") and not r.get("isSidechain"):
-                    add(r.get("cwd"), path.stem, r.get("timestamp"), content)
-    write(
-        ROOT / "sessions/seeds.jsonl", sorted(found.values(), key=lambda s: (s["project"], s["at"]))
-    )
-    print(len(found), "mensajes;", Counter(s["project"] for s in found.values()))
-
-
-JUDGE = """Revisión de datos, sin herramientas: todo lo necesario está en este mensaje. No ejecutes comandos ni leas archivos.
-
-Son filas para entrenar un modelo pequeño que responde preguntas sobre conversaciones pasadas. Cada fila muestra
-algunos mensajes recuperados de la memoria (no la conversación completa: que falten mensajes intermedios es normal),
-una pregunta posterior de la persona y la salida esperada: answer (responde y cita), insufficient (se abstiene porque
-el dato no consta) o clarify (pide aclarar porque la pregunta puede aludir a dos cosas distintas). Las escribió otro
-modelo. Las citas ya se comprobaron como literales.
-
-Juzga cada fila leyendo SOLO lo que la fila muestra. La fila FALLA si ocurre cualquiera de estas cosas:
-1. answer: la respuesta añade algo que los mensajes no dicen (una moneda, una hora, un lugar, que algo ya ocurrió),
-   contradice un mensaje, la cita no basta para sostenerla, u otro mensaje mostrado corrige o deja sin vigencia el dato.
-2. insufficient: el dato pedido sí se puede obtener de los mensajes mostrados (literal, parafraseado, traducido o
-   deducible), o la abstención menciona personas, cosas o hechos que los mensajes mostrados no contienen, o sugiere un valor.
-3. clarify: la pregunta no es ambigua de verdad (una palabra de la pregunta, una fecha o el contexto ya eligen un
-   referente; o un mensaje descarta uno de los dos), o la aclaración no nombra los dos referentes, o añade datos sin respaldo.
-4. Cualquier acción: la acción esperada no es la correcta; la pregunta o algún mensaje suenan a plantilla o a texto
-   de máquina; la pregunta cambia de idioma de forma brusca respecto a cómo escribe la persona; la pregunta copia
-   palabras raras de la evidencia que nadie repetiría de memoria.
-La longitud del texto no cuenta. Si no puedes decidir, usa "dudoso": esas filas se descartan, así que sé estricto.
-
-Ejemplos de fallos confirmados por un revisor humano:
-- El mensaje dice «tengo $640.000 apartados» y la respuesta dice «$640.000 Chilean pesos»: falla, la moneda no consta.
-- La abstención termina con «quizá su esposa la recuerde» y ningún mensaje mostrado menciona a una esposa: falla.
-- La pregunta dice «la prueba de Maipú» y solo uno de los dos referentes ocurre en Maipú: falla, no es ambigua.
-
-Devuelve SOLO líneas JSON, exactamente una por fila y en el mismo orden, sin texto alrededor. Escribe la crítica antes
-del veredicto:
-{"id":"<id de la fila>","critica":"<una o dos frases que citan los mensajes por su número D>","veredicto":"pasa"|"falla"|"dudoso"}
-
-FILAS:
-"""
-
-
-def show(row, number=None):
-    """Una fila en texto legible, para el juez y para la hoja de control humano."""
-    target = row["target"]
-    out = [f"## {number or row['id']}"]
-    for i, m in enumerate(row["messages"], 1):
-        who = "Usuario" if m["role"] == "user" else "Asistente"
-        out.append(f"D{i} · {m['at'][:16]} · sesión {m['session']} · {who}: {m['content']}")
-    out += [
-        f"Pregunta: {row['question']}",
-        f"Acción esperada: {target['action']}",
-        f"Respuesta esperada: {target['answer']}",
-    ]
-    out += [f"Cita en D{e['message']}: «{e['quote']}»" for e in target["evidence"]]
-    return "\n\n".join(out)
-
-
-def judge(split, only=None, size=15):
-    """A cada fila la revisan los jueces de una familia distinta a la de su autor. Solo queda la aprobada.
-
-    Opus -> Codex; Codex -> Claude; otro autor (DeepSeek) -> los dos. Un modelo no juzga su propio texto.
-    """
-    found = lines(ROOT / split / "rows.jsonl")
-    judges = dict(codex=codex, claude=lambda text: say(text, "sonnet"))
-    own = dict(codex="gpt", claude="opus")
-
-    def needed(row):
-        return [n for n in judges if not row["writer"].startswith(own[n])]
-
-    cache = ROOT / split / "judge"
-    cache.mkdir(exist_ok=True)
-
-    def cached(name):
-        """Veredictos ya pagados de un juez, por fila, sin importar en qué lote llegaron."""
-        seen = {}
-        for path in cache.glob(f"{name}-*.txt"):
-            for line in path.read_text().splitlines():
-                try:
-                    verdict = json.loads(line[line.index("{") : line.rindex("}") + 1])
-                    seen[verdict["id"]] = verdict
-                except (ValueError, KeyError, TypeError):
-                    continue
-        return seen
-
-    def one(job):
-        name, chunk = job
-        key = hashlib.sha256("".join(r["id"] for r in chunk).encode()).hexdigest()[:12]
-        try:
-            raw = judges[name](JUDGE + "\n\n".join(map(show, chunk)))
-            if '"veredicto"' in raw:  # un aviso de límite de uso no se guarda como veredicto
-                (cache / f"{name}-{key}.txt").write_text(raw)
-            elif "safeguards" in raw and len(chunk) > 1:
-                # Un filtro del proveedor rechazó el lote entero: se reintenta fila por fila.
-                for row in chunk:
-                    one((name, [row]))
-                return
-        except (OSError, subprocess.TimeoutExpired) as e:
-            print(name, "ERROR", e, flush=True)
-        print(name, len(chunk), flush=True)
-
-    jobs = []
-    for name in [only] if only else judges:  # `judge full codex`: solo lanza ese juez
-        seen = cached(name)
-        todo = [r for r in found if name in needed(r) and r["id"] not in seen]
-        jobs += [(name, todo[i : i + size]) for i in range(0, len(todo), size)]
-    with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, jobs))
-    verdicts = {r["id"]: dict(id=r["id"]) for r in found}
-    missing = dict(veredicto="dudoso", critica="sin veredicto")  # sin veredicto: se descarta
-    for name in judges:
-        seen = cached(name)
-        for r in found:
-            if name in needed(r):
-                verdict = seen.get(r["id"], missing)
-                verdicts[r["id"]][name] = dict(
-                    veredicto=verdict.get("veredicto"), critica=verdict.get("critica")
-                )
-    write(ROOT / split / "judged.jsonl", verdicts.values())
-    clean = [
-        r for r in found if all(verdicts[r["id"]][n]["veredicto"] == "pasa" for n in needed(r))
-    ]
-    write(ROOT / split / "rows-clean.jsonl", clean)
-    sample = random.Random(SPEC["seed"]).sample(clean, min(10, len(clean)))
-    (ROOT / split / "control.md").write_text(
-        "# Control humano: 10 filas aprobadas por los jueces\n\nEscribe en «Notas» solo si algo está mal.\n\n"
-        + "\n\n".join(show(r, i) + "\n\nNotas:\n" for i, r in enumerate(sample, 1))
-    )
-    print(
-        len(clean),
-        "de",
-        len(found),
-        "filas aprobadas;",
-        Counter(tuple(v.get(n, {}).get("veredicto") for n in judges) for v in verdicts.values()),
-    )
-
-
 if __name__ == "__main__":
-    command, *args = sys.argv[1:]
+    command, split, *args = sys.argv[1:]
     if command == "plan":
-        plan(args[0], int(args[1]), *map(int, args[2:]))
+        plan(split, *map(int, args))
     else:
-        dict(generate=generate, rows=rows, report=report, harvest=harvest, judge=judge)[command](
-            *args
-        )
+        dict(generate=generate)[command](split, *args)

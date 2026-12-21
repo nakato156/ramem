@@ -1,30 +1,17 @@
-# batch es el lote de generación, igual que en la comparación base.
+# batch es el lote de generación de los 60 casos. Con los cortes de slm-v4 no cabe en 16 GB: usar 4.
 # vram_cap_gib limita la memoria de la tarjeta durante el entrenamiento.
 seed: 42
 batch: 20
 data:
-  slm-v1:
-    train.jsonl: 40652bc9e80ed2959f44d8917a09f577be6853781a1749cc7a2c0b7f14cd7233
-    development.jsonl: ad14949017612b038c71d5116dc641f7b436fb994b01396143636b378259ef4e
-  slm-v2:
-    train.jsonl: 14e2675777e13fff8285368fe8c69dd864b20de4d488d89a96c99e4aa6581c4b
-    development.jsonl: 8ebab0f421736aa1012b398c1e5ee1dc1e645890acd3ae16faa58ed7ef845b51
-  slm-v3:
-    train.jsonl: 9b3796b945200baf736282d865f56c711970b2264d129cc0bf604f7d43ac8b81
-    development.jsonl: fa7c42ea61a44ca978d734ef2f97ad707252ee42df1e914359c62ac8e60a1a5e
-    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
-  slm-v3-full:
-    train.jsonl: c0326e539d3b0934c997e274f26bf6155b69eb453e7275b109b6391638947588
-    development.jsonl: f5ee32ad467f5c88fedad610d1b262bac7dcecd167132ab88a3712f8cddea7f9
-    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
-  slm-v3-weighted:
-    train.jsonl: d8fd245f0fa071c9e72b8f6bb67f20a64da27cf2f0e5327f21edd4d87da9d56b
-    development.jsonl: f5ee32ad467f5c88fedad610d1b262bac7dcecd167132ab88a3712f8cddea7f9
-    test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
-  slm-v4:
+  path: data/processed/slm-v4
+  files:
     train.jsonl: bdc460fbf6756a207849e3fa5f656c3b2785d373cdc9f87e81c6ef85a809c28d
     development.jsonl: 18675cb24c87df7c0e5b66f7fddf754d3ad21307a0926bb53c2d5f107ef85b40
     test.jsonl: 4df855757858957347c73419c27247b7960697df9d93c03a7abec4c80de6aee0
+# Los 60 casos independientes, con el contexto recuperado por V2. Nunca entran al entrenamiento.
+independent:
+  path: data/interim/v3-sft-eval/evaluation.jsonl
+  sha256: bb1219bbc67d6eb9a0876d1a9808adb68e9cd9d959cf8cce188c059b4d7564b7
 training:
   max_length: 4096
   vram_cap_gib: 15
@@ -41,7 +28,7 @@ models:
     repo: google/gemma-3-1b-it
     revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
     sha256: 3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6
-    target_modules: &id001
+    target_modules:
     - q_proj
     - k_proj
     - v_proj
@@ -56,17 +43,6 @@ models:
       generation_config.json: fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3
       config.json: 19cb5d28c97778271ba2b3c3df47bf76bdd6706724777a2318b3522230afe91e
       tokenizer.json: 4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795
-  qwen:
-    repo: Qwen/Qwen2.5-1.5B-Instruct
-    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
-    sha256: dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
-    target_modules: *id001
-    files:
-      tokenizer_config.json: 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
-      tokenizer.json: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
-      vocab.json: ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
-      generation_config.json: e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
-      config.json: 98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670
   liquid:
     repo: LiquidAI/LFM2.5-1.2B-Instruct
     revision: b9d816ab510f9a28dca37cb182e9da8b0226e13c

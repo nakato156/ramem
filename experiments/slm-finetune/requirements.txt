@@ -10,3 +10,6 @@ datasets==4.8.5
 trl==1.19.0
 xformers==0.0.36
 pyyaml
+# Los importa el paquete ramem.
+python-dotenv==1.2.4
+platformdirs==4.16.0

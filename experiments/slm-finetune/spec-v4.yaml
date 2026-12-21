@@ -117,10 +117,3 @@ topics: [mudanza a otro departamento, plan de entrenamiento para una carrera, pr
          entrevista para una beca, remodelación de un taller, cosecha y venta en feria, rutina de sueño, fotografía de un evento,
          organización de un congreso, reparación de electrodomésticos, plan de estudios del semestre, venta de garaje,
          adopción de un perro, torneo de ajedrez, pódcast casero]
-
-# Fuente añadida: sesiones propias de Codex y Claude Code. Vacía hasta que el usuario apruebe las carpetas.
-sessions:
-  allow: []          # rutas absolutas de carpetas de trabajo permitidas
-  deny: [ramem, /Documentos/sbs/]
-  length: [80, 1500]
-  group: [4, 8]      # mensajes reales del usuario por historia

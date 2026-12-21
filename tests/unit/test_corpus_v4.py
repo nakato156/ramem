@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[2] / "experiments/slm-finetune"))
-import stories
+import generate
 
 from ramem.conversation.timeline import structured_answer, training_prompt
 
@@ -39,9 +39,9 @@ def story():
 
 
 def test_variants_share_shape_and_keep_literal_quotes():
-    checked = stories.check(SPEC, story())
-    assert stories.supported(checked, "es")
-    rows = {r["category"]: r for r in stories.variants(SPEC, checked)}
+    checked = generate.check(SPEC, story())
+    assert generate.supported(checked, "es")
+    rows = {r["category"]: r for r in generate.variants(SPEC, checked)}
     assert set(rows) == {"answer", "insufficient", "clarify"}
     assert len({len(r["messages"]) for r in rows.values()}) == 1
     for row in rows.values():
@@ -73,17 +73,4 @@ def test_check_rejects_broken_labels(change):
     broken = story()
     change(broken)
     with pytest.raises(ValueError):
-        stories.check(SPEC, broken)
-
-
-def test_scrub_and_typed():
-    assert stories.scrub("mi token es sk-abcdefghijklmnop1234") is None
-    clean = stories.scrub(
-        "escribe a ana@example.org o entra por ssh a 10.0.0.7 en /home/ana/proyecto"
-    )
-    assert "ana@" not in clean and "10.0.0.7" not in clean and "/home/ana" not in clean
-    assert not stories.typed("continue")
-    assert not stories.typed("<system-reminder>" + "x" * 100)
-    assert stories.typed(
-        "al final mejor usa la tabla de ventas de marzo y no la de abril, que esta incompleta todavia"
-    )
+        generate.check(SPEC, broken)
