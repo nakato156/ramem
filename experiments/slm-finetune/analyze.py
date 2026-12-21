@@ -9,7 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-def paired(evaluation, output, split="primary", baseline=None):
+def paired(evaluation, output, split="primary", baseline=None, tag=None):
+    """`tag` (p. ej. _ft_v4) puntúa los ajustados de ese corpus; sin baseline, sin brazo base."""
     import hashlib
     import random
 
@@ -25,6 +26,8 @@ def paired(evaluation, output, split="primary", baseline=None):
         for model in ("gemma", "liquid")
         for arm in ("base", "sft")
     }
+    if tag:
+        runs = {f"{model}/sft": output / f"{model}{tag}" / "sft" for model in ("gemma", "liquid")}
     if baseline:
         baseline = Path(baseline)
         manifest = json.loads((baseline / "manifest.json").read_text())
@@ -46,7 +49,7 @@ def paired(evaluation, output, split="primary", baseline=None):
             },
             "ramem-original/base": baseline / "gemma_ft_v3_full" / "ramem-original",
             **{
-                f"{model}/sft": output / f"{model}_ft_v3_full" / "sft"
+                f"{model}/sft": output / f"{model}{tag or '_ft_v3_full'}" / "sft"
                 for model in ("gemma", "liquid")
             },
         }

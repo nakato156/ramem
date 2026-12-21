@@ -23,7 +23,7 @@ sys.path[:0] = [str(HERE.parent / "slm-comparison"), str(HERE.parent / "v2")]
 SETTINGS = yaml.safe_load((HERE / "params.yaml").read_text())
 # Corpus de entrenamiento y sufijo de sus resultados; RAMEM_CORPUS lo fija --corpus.
 CORPUS = os.environ.get("RAMEM_CORPUS", "slm-v1")
-TIMELINE = CORPUS.startswith("slm-v3")
+TIMELINE = CORPUS.startswith(("slm-v3", "slm-v4"))
 DATA = Path(
     os.getenv(
         "RAMEM_DATA",
@@ -36,6 +36,7 @@ TAG = {
     "slm-v3": "_ft_v3",
     "slm-v3-full": "_ft_v3_full",
     "slm-v3-weighted": "_ft_v3_full",
+    "slm-v4": "_ft_v4",
 }[CORPUS]
 WEIGHTS = Path(os.environ.setdefault("RAMEM_WEIGHTS", "weights"))
 PACKAGES = ("torch", "transformers", "unsloth", "unsloth_zoo", "peft", "bitsandbytes")
@@ -278,7 +279,7 @@ def paired(name, out, smoke):
         raise ValueError("La evaluación no coincide con la huella congelada")
     answer_pairs.BATCH_SIZE = SETTINGS["batch"]
     arms = (("base", name), ("sft", f"{name}{TAG}"))
-    if CORPUS in {"slm-v3-full", "slm-v3-weighted"}:
+    if CORPUS in {"slm-v3-full", "slm-v3-weighted", "slm-v4"}:
         arms = (("sft", f"{name}{TAG}"),)
     if reference := os.getenv("RAMEM_REFERENCE"):
         arms = (("ramem-original", reference),)

@@ -21,9 +21,13 @@ data:
     train.jsonl: d8fd245f0fa071c9e72b8f6bb67f20a64da27cf2f0e5327f21edd4d87da9d56b
     development.jsonl: f5ee32ad467f5c88fedad610d1b262bac7dcecd167132ab88a3712f8cddea7f9
     test.jsonl: b1ccf60d57b0505a199031675a98b40b49a81bb6248a341e10bc3a9a8d273ab9
+  slm-v4:
+    train.jsonl: bdc460fbf6756a207849e3fa5f656c3b2785d373cdc9f87e81c6ef85a809c28d
+    development.jsonl: 18675cb24c87df7c0e5b66f7fddf754d3ad21307a0926bb53c2d5f107ef85b40
+    test.jsonl: 4df855757858957347c73419c27247b7960697df9d93c03a7abec4c80de6aee0
 training:
-  max_length: 1024
-  vram_cap_gib: 3.5
+  max_length: 4096
+  vram_cap_gib: 15
   batch: 1
   accumulation: 16
   epochs: 2
