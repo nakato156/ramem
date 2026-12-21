@@ -1,0 +1,6 @@
+outs:
+- md5: 7ea3ef42c4786273cef741ee04306e64.dir
+  size: 23312476
+  nfiles: 4
+  hash: md5
+  path: slm-v4

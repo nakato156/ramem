@@ -50,3 +50,6 @@ artifacts/slm-finetune/*
 !artifacts/slm-finetune/v2-baseline.dvc
 !data/processed/slm-v3-weighted.dvc
 !artifacts/slm-finetune/v3-weighted-42.dvc
+!data/processed/slm-v4.dvc
+!data/interim/v4.dvc
+!artifacts/slm-finetune/v4-42.dvc
