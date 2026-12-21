@@ -1,5 +1,7 @@
 # Comparación base de tres generadores pequeños en RaMem
 
+> Documento archivado. Las rutas de guiones que menciona existen en la etiqueta de git `slm-v4-run`.
+
 **Decisión del 13 de diciembre de 2026. Mantener la primera versión (V1) como predeterminada.** Ningún generador pasa los cuatro criterios. En la segunda versión (V2) con FunctionGemma hay dos problemas separables. Cuando compiten recuerdos parecidos, los tres generadores tienen acceso a la respuesta y fallan al justificarla o al abstenerse. Cuando se pide una posición en la conversación, a menudo falta la fuente antes de generar. No se ajustaron pesos.
 
 ## Recuerdos que compiten
@@ -13,7 +15,7 @@ Las mismas diez historias dan lugar a 30 preguntas con respuesta y 20 sin respal
 | Qwen2.5 1.5B Instruct | 17 | 0 | 2 | 8 | 2 | 6 |
 | Liquid LFM2.5 1.2B Instruct | 19 | 0 | 0 | 11 | 2 | 9 |
 
-Liquid evita mejor las preguntas sin dato alguno. Su ventaja se reduce cuando el asistente hizo una propuesta. En el ejemplo del tren convirtió una sugerencia de asiento en una reserva confirmada. Qwen inventó que el informe tenía 100 páginas. Gemma acertó nueve respuestas con fuente, siete si se exige además que terminen y que no copien el encabezado de sesión. Las 100 respuestas de Gemma, con y sin planificador, coinciden literalmente con el [cierre previo](../v2/reports/cierre-v2/README.md).
+Liquid evita mejor las preguntas sin dato alguno. Su ventaja se reduce cuando el asistente hizo una propuesta. En el ejemplo del tren convirtió una sugerencia de asiento en una reserva confirmada. Qwen inventó que el informe tenía 100 páginas. Gemma acertó nueve respuestas con fuente, siete si se exige además que terminen y que no copien el encabezado de sesión. Las 100 respuestas de Gemma, con y sin planificador, coinciden literalmente con el [cierre previo](../../experiments/v2/reports/cierre-v2/README.md).
 
 **Sensibilidad al evaluador.** El comparador léxico congelado para esta ronda detectó 22, 20 y 21 valores y 0, 0 y 4 abstenciones respectivamente. Puede premiar respuestas que mencionan un valor mientras niegan conocerlo o penalizar una abstención por empezar con una disculpa. Un segundo agente leyó las 150 respuestas sin usar esas expresiones regulares. Exigió afirmar el dato sin contradecirlo, o reconocer expresamente que faltaba. Repetir una sugerencia sin indicar que faltaba confirmar no cuenta como abstención. Las decisiones y razones están vinculadas por huella a las salidas en `review/`. Esta lectura también puede equivocarse. Falta evaluación humana. Con cualquiera de los dos métodos, los tres quedan fuera.
 

@@ -25,15 +25,16 @@ scores entre versiones.
 
 ## Estructura de un experimento nuevo
 
-Cada experimento vive en su propia carpeta. `experiments/slm-comparison/` es el modelo a seguir.
+Cada experimento vive en su propia carpeta. `experiments/slm-finetune/` es el modelo a seguir.
 
 ```
 experiments/<nombre>/
   README.md     informe: decisión, tablas, límites y órdenes de reproducción
   params.yaml   modelos, revisiones, huellas y semilla
-  run.py        ejecución pesada, en Colab o en otra máquina con tarjeta gráfica
-  analyze.py    de los resultados a las tablas del informe
+  generate.py   solo si hay que generar datos sintéticos
   prepare.py    solo si hay que construir datos
+  train.py      ajuste, en Colab o en otra máquina con tarjeta gráfica
+  benchmark.py  generación de respuestas y puntuación
 ```
 
 1. Las variantes van en `params.yaml`, no en guiones nuevos.
@@ -45,5 +46,5 @@ experiments/<nombre>/
 4. Al cerrar el experimento se borran los archivos temporales y los guiones no se vuelven a editar.
    Un cambio es un experimento nuevo.
 
-`experiments/v2/` es anterior a este estándar y está cerrado. Sus guiones no se mueven porque sus
-rutas están fijadas en `dvc.yaml` y en los manifiestos.
+`experiments/v2/` es anterior a este estándar y está cerrado. La rama conserva sus informes. El código de
+los experimentos cerrados y `dvc.yaml` están en las etiquetas de git `slm-v3-run` y `slm-v4-run`.

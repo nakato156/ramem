@@ -50,7 +50,7 @@ datasets:
     sha256: c9888471e1c3e715226cbc8d8e7864aa160c0675ff38def44b9b1e97741c60e2
     function: train
     blocked: false
-    notes: The hash identifies v2.0.0/train/0000.parquet. Only its unanswerable questions are used, by experiments/slm-finetune/corpus.py.
+    notes: The hash identifies v2.0.0/train/0000.parquet. Only its unanswerable questions are used, by experiments/slm-finetune/corpus.py at git tag slm-v4-run.
   - name: MLQA-es
     version: refs/convert/parquet_resolved_and_recorded_at_download
     url: https://huggingface.co/datasets/facebook/mlqa
