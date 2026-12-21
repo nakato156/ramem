@@ -229,6 +229,24 @@ def main():
     print(report["partitions"], len(excluded))
 
 
+def fingerprints(rows):
+    return {
+        "ids": {r["id"] for r in rows},
+        "families": {r["family"] for r in rows if r.get("family")},
+        "questions": {fingerprint(r.get("question", r.get("query"))) for r in rows},
+        "long_messages": {
+            fingerprint(m["content"])
+            for r in rows
+            for m in r.get("messages", r.get("history"))
+            if len(m["content"]) >= 70
+        },
+        "contexts": {
+            fingerprint(" ".join(m["content"] for m in r.get("messages", r.get("history"))))
+            for r in rows
+        },
+    }
+
+
 def build_full():
     """Une el corpus histórico acumulado y el último corte revisado de V3."""
     historical = OUT.with_name("slm-v2")
@@ -257,23 +275,6 @@ def build_full():
         manifest[split] = dict(historical=len(old), reviewed_v3=len(new))
     independent = read(ROOT.with_name("v3-sft-eval") / "input.json")
     partitions["independent"] = independent
-
-    def fingerprints(rows):
-        return {
-            "ids": {r["id"] for r in rows},
-            "families": {r["family"] for r in rows if r.get("family")},
-            "questions": {fingerprint(r.get("question", r.get("query"))) for r in rows},
-            "long_messages": {
-                fingerprint(m["content"])
-                for r in rows
-                for m in r.get("messages", r.get("history"))
-                if len(m["content"]) >= 70
-            },
-            "contexts": {
-                fingerprint(" ".join(m["content"] for m in r.get("messages", r.get("history"))))
-                for r in rows
-            },
-        }
 
     from itertools import combinations
 
@@ -333,6 +334,58 @@ def build_weighted():
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
+def build_v4():
+    """Corpus V4: historias aprobadas por los jueces más lo que se conserva del corpus anterior.
+
+    Se retiran las plantillas sintéticas y casi todo SQuAD traducido. Ninguna familia de un corte
+    comparte texto con uno de mayor prioridad (independiente > prueba > desarrollo > entrenamiento).
+    """
+    import random
+
+    stories = Path("data/interim/v4")
+    parent = OUT.with_name("slm-v3-full")
+    destination = OUT.with_name("slm-v4")
+    old = lines(parent / "train.jsonl")
+    rng = random.Random(42)
+    kept = [r for r in old if r["source"] in ("original", "qaconv", "trust")]
+    for source, quota in (("squad-es", 350), ("squad-es-v2", 150)):
+        kept += rng.sample([r for r in old if r["source"] == source], quota)
+    partitions = {
+        "independent": read(ROOT.with_name("v3-sft-eval") / "input.json"),
+        "test": lines(stories / "test/rows-clean.jsonl"),
+        "development": lines(stories / "dev/rows-clean.jsonl"),
+        "train": lines(stories / "full/rows-clean.jsonl") + kept,
+    }
+    manifest, above = {}, {}
+    for split, rows in partitions.items():
+        clash = set()
+        for row in rows:
+            mine = fingerprints([row])
+            if any(mine[k] & v for k, v in above.items() if k != "families"):
+                clash.add(row.get("family", row["id"]))
+        rows = [r for r in rows if r.get("family", r["id"]) not in clash]
+        for key, values in fingerprints(rows).items():
+            above.setdefault(key, set()).update(values)
+        if split == "independent":
+            continue
+        if len({r["id"] for r in rows}) != len(rows):
+            raise ValueError(f"Identificadores repetidos en {split}")
+        rng.shuffle(rows)
+        write(destination / f"{split}.jsonl", rows)
+        manifest[split] = dict(
+            rows=len(rows),
+            families_removed_for_overlap=len(clash),
+            sources=dict(Counter(r["source"] for r in rows)),
+            actions=dict(Counter(r["target"]["action"] for r in rows)),
+            writers=dict(Counter(r.get("writer", "anterior") for r in rows)),
+            sha256=digest(destination / f"{split}.jsonl"),
+        )
+    (destination / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    )
+    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+
+
 if __name__ == "__main__":
     import sys
 
@@ -340,5 +393,7 @@ if __name__ == "__main__":
         build_full()
     elif sys.argv[1:] == ["weighted"]:
         build_weighted()
+    elif sys.argv[1:] == ["v4"]:
+        build_v4()
     else:
         main()

@@ -1029,3 +1029,127 @@ describe una semilla y una regla concreta de muestreo.
 
 Salidas, adaptadores y registro en
 `artifacts/slm-finetune/v3-weighted-42.dvc`.
+
+## Corpus V4: historias con etiqueta por construcción — piloto del 16 de diciembre de 2026
+
+El corpus `slm-v3-full` no se parece a una conversación real. El 59 % es
+SQuAD traducido en un solo mensaje y el 39 % son plantillas con 201
+palabras distintas. Sobre conversaciones reales reservadas para
+evaluación, los dos modelos ajustados cumplieron el contrato en 43 % a
+52 % de 421 casos, inventaron entre 23 % y 34 % de las citas y casi nunca
+se abstuvieron. Este piloto prueba otra forma de construir los datos.
+
+`stories.py` genera cada historia con una instrucción directa a Claude
+Opus, por la interfaz de línea de comandos de Claude Code. `spec-v4.yaml`
+fija las cuotas por situación, idioma, forma de escribir, número de
+sesiones y longitud. La etiqueta sale de la construcción:
+
+- El generador marca el mensaje de evidencia, la cita y el dato. El
+  código comprueba que la cita sea literal, que el dato esté en la cita y
+  que no aparezca en ningún otro mensaje.
+- De cada historia salen hasta tres filas con la misma pregunta. La fila
+  de respuesta conserva la evidencia. La fila de abstención la retira. La
+  fila de aclaración añade un mensaje con un segundo referente posible.
+- Las tres filas tienen el mismo número de mensajes y el mismo reparto
+  de autores, para que la forma no delate la acción.
+- La respuesta debe contener el dato citado. En idioma mixto no se exige,
+  porque el dato puede estar traducido.
+
+```bash
+python experiments/slm-finetune/stories.py plan pilot 150
+python experiments/slm-finetune/stories.py generate pilot
+python experiments/slm-finetune/stories.py rows pilot
+python experiments/slm-finetune/stories.py report pilot
+```
+
+### Resultado del piloto
+
+Las 150 historias pasaron las comprobaciones. Cuatro se retiraron
+después porque la respuesta no contenía el dato citado. Quedan 146
+historias y 374 filas en `data/interim/v4/pilot`.
+
+| Medida | `slm-v3-full` | Piloto V4 |
+|---|---:|---:|
+| Filas | 7.611 | 374 |
+| Palabras distintas | 201 en las plantillas | 12.593 |
+| Mensajes por fila (mediana) | 1 | 10 |
+| Caracteres por mensaje (mediana) | 80 | 299 |
+| Historias con más de una sesión | 38 filas | 93 de 146 |
+| Mensajes con fecha | 0 | todos |
+| Historias con un mensaje de más de 500 caracteres | solo párrafos de Wikipedia | 75 de 146 |
+| Historias con listas, código o enlaces | 0 | 64 de 146 |
+| Cita (mediana de caracteres) | 10 | 48 |
+| Abstenciones o aclaraciones con texto repetido | 6 frases cubren 1.200 filas | ninguna |
+
+Acciones: 146 respuestas, 146 abstenciones y 82 aclaraciones. Idiomas:
+63 historias en español, 45 en inglés y 38 mixtas. Un árbol de decisión
+que solo ve la forma de la fila (número de mensajes, autores, caracteres,
+sesiones y mensajes recientes) acierta la acción en 37,2 % de los casos,
+por debajo del 39,0 % de elegir siempre la acción más frecuente. La
+pregunta es la misma en las filas de una historia, así que sola no puede
+predecir la acción. No hay preguntas ni mensajes repetidos respecto de
+`slm-v3-full` ni de `v3-sft-eval`.
+
+### Límites y pendientes
+
+- **Longitud.** Con una estimación de 3,2 caracteres por token, solo 83
+  de 374 filas caben en los 1.024 tokens de `training.max_length`. Con
+  2.048 caben 350. Hay que medirlo con los tokenizadores reales y
+  comprobar la memoria antes de entrenar.
+- **Revisión.** Ninguna persona ha revisado las filas. El generador y el
+  autor de las comprobaciones son de la misma familia de modelos. Las
+  aclaraciones son la etiqueta más frágil: dependen de que el segundo
+  referente vuelva ambigua la pregunta.
+- **Contexto.** Los mensajes visibles se eligen al azar entre los de
+  relleno. Falta pasar las historias por el recuperador real
+  (`retrieval.py live`).
+- **Particiones.** Faltan los conjuntos nuevos de desarrollo y prueba, la
+  mezcla final y su etapa en `dvc.yaml`.
+- **Sesiones propias.** `stories.py harvest` extrae mensajes escritos por
+  el usuario en sus sesiones de Codex y Claude Code, retira los que
+  contienen algo con forma de clave y sustituye correos, enlaces,
+  direcciones, carpetas y números. No se ha ejecutado: `sessions.allow`
+  está vacía hasta que el usuario apruebe las carpetas.
+- Las cifras de este piloto son de una sola semilla.
+
+### Revisión independiente y segundo piloto
+
+Codex, con el modelo `gpt-6.1-terra` en esfuerzo medio, revisó las filas
+del piloto sin herramientas: recibió las historias dentro de la
+instrucción, en seis partes. Es el juicio de un modelo de otra familia,
+no una medición validada contra etiquetas humanas.
+
+En el primer piloto marcó 14 errores y 18 dudas en 374 filas. Diez
+errores tenían la misma causa: la abstención o la aclaración mencionaba
+un nombre que solo estaba en un mensaje de relleno retirado al igualar
+el tamaño de las filas. El generador se corrigió así:
+
+- `grounded` comprueba que cada nombre propio y cada cifra del texto
+  esperado consten en lo que la fila muestra. Si un reparto de relleno
+  deja un nombre sin respaldo, se prueban hasta 20 repartos; si ninguno
+  sirve, la historia se rechaza y se pide otra.
+- En las filas de respuesta, toda cifra debe estar en la cita, en la
+  pregunta o en la fecha del mensaje citado. Los totales de las
+  historias de conteo quedan exentos.
+- La instrucción prohíbe añadir en la respuesta lo que la cita no dice
+  y prohíbe en la pregunta marcas que ya elijan un referente.
+- Cada historia recibe una forma de preguntar y una forma de abstenerse
+  sorteadas entre las de `spec-v4.yaml`.
+
+El segundo piloto (`data/interim/v4/pilot2`, semilla 1) aceptó 144 de 150
+historias. Cinco se perdieron por cortes del filtro de seguridad del
+proveedor y una por la comprobación nueva. Otra se retiró al construir
+las filas. Quedan 143 historias y 373 filas.
+
+| Errores según Codex | Primer piloto | Segundo piloto |
+|---|---:|---:|
+| Responder | 3 de 146 | 0 de 143 |
+| Abstenerse | 4 de 146 | 0 de 143 |
+| Aclarar | 7 de 82 | 3 de 87 |
+| Dudas, todas las acciones | 18 | 18 |
+
+Los tres errores restantes son aclaraciones donde la pregunta ya señala
+un referente. Nueve dudas son de naturalidad y seis de ambigüedad. La
+comprobación de nombres no detecta sustantivos comunes sin respaldo,
+como «tu esposa». En el segundo piloto, el árbol de decisión que solo ve
+la forma acierta 39,4 % frente a 38,3 % de la acción más frecuente.
