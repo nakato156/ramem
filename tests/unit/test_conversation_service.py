@@ -210,7 +210,9 @@ def test_session_and_global_deletion_remove_canonical_and_rebuildable_data(
 
 def test_read_only_answer_uses_memory_without_indexing_queries(tmp_path: Path) -> None:
     service = ConversationService(
-        _config(tmp_path), backend=FakeBackend(), embedder=HashingEmbedder(64),
+        _config(tmp_path),
+        backend=FakeBackend(),
+        embedder=HashingEmbedder(64),
     )
     session = service.open_session(new=True, title="Preferencias")
     service.ask(session.session_id, "Mi color favorito es verde")

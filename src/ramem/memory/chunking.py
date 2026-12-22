@@ -58,17 +58,19 @@ class ConversationChunker:
         return tuple(chunks)
 
     def build_history_chunks(
-        self, messages: Sequence[ConversationMessage],
+        self,
+        messages: Sequence[ConversationMessage],
     ) -> tuple[MemoryChunk, ...]:
         chunks: list[MemoryChunk] = []
         index = 0
         while index < len(messages):
             message = messages[index]
             if (
-                message.role == "user" and index + 1 < len(messages)
+                message.role == "user"
+                and index + 1 < len(messages)
                 and messages[index + 1].role == "assistant"
             ):
-                chunks.extend(self.build_exchange_chunks(messages[max(0, index - 1):index + 2]))
+                chunks.extend(self.build_exchange_chunks(messages[max(0, index - 1) : index + 2]))
                 index += 2
                 continue
             rendered = self._render([message])

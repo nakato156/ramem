@@ -84,6 +84,10 @@ testpaths = ["tests"]
 line-length = 100
 target-version = "py312"
 
+[tool.ruff.format]
+# Frozen run: SHA256SUMS records the exact bytes of its scripts.
+exclude = ["reports/benchmarking/locomo-longmemeval-2026-12-11/*.py"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 

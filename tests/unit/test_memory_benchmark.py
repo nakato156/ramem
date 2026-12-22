@@ -39,27 +39,36 @@ def test_modes_isolate_corpora_and_exclude_abstention(tmp_path: Path) -> None:
     from ramem.evaluation.memory import MemoryBenchmarkCase, evaluate_memory_modes
 
     cases = tuple(
-        MemoryBenchmarkCase.model_validate({
-            "case_id": f"{corpus}-question",
-            "corpus_id": corpus,
-            "category": category,
-            "sessions": [{
-                "title": "Session", "source_id": "s1",
-                "messages": [
-                    {"source_id": "empty", "role": "user", "content": " "},
-                    {"source_id": "m1", "role": "assistant", "content": text},
+        MemoryBenchmarkCase.model_validate(
+            {
+                "case_id": f"{corpus}-question",
+                "corpus_id": corpus,
+                "category": category,
+                "sessions": [
+                    {
+                        "title": "Session",
+                        "source_id": "s1",
+                        "messages": [
+                            {"source_id": "empty", "role": "user", "content": " "},
+                            {"source_id": "m1", "role": "assistant", "content": text},
+                        ],
+                    }
                 ],
-            }],
-            "query": text, "relevant_session_ids": ["s1"], "relevant_turn_ids": ["m1"],
-        })
+                "query": text,
+                "relevant_session_ids": ["s1"],
+                "relevant_turn_ids": ["m1"],
+            }
+        )
         for corpus, category, text in [
-            ("a", "extraction", "Azul"), ("b", "abstention", "Verde"),
+            ("a", "extraction", "Azul"),
+            ("b", "abstention", "Verde"),
         ]
     )
     config = AppConfig(
         retrieval=RetrievalConfig(embedding_provider="hashing", embedding_dimension=64),
         storage=StorageConfig(
-            index_path=tmp_path / "ramem.sqlite3", lance_path=tmp_path / "memory.lance",
+            index_path=tmp_path / "ramem.sqlite3",
+            lance_path=tmp_path / "memory.lance",
         ),
     )
     service = ConversationService(config, embedder=HashingEmbedder(64))
@@ -67,12 +76,23 @@ def test_modes_isolate_corpora_and_exclude_abstention(tmp_path: Path) -> None:
     modes = ("bm25", "dense", "hybrid")
     checkpoint = (tmp_path / "checkpoint.json", "fixture")
     results = evaluate_memory_modes(
-        service, cases, modes=modes, predictions=predictions, checkpoint=checkpoint,
+        service,
+        cases,
+        modes=modes,
+        predictions=predictions,
+        checkpoint=checkpoint,
     )
     resumed: list[dict[str, object]] = []
-    assert evaluate_memory_modes(
-        service, cases, modes=modes, predictions=resumed, checkpoint=checkpoint,
-    ) == results
+    assert (
+        evaluate_memory_modes(
+            service,
+            cases,
+            modes=modes,
+            predictions=resumed,
+            checkpoint=checkpoint,
+        )
+        == results
+    )
     assert resumed == predictions
     for result in results.values():
         assert result.metrics["turn_recall@1"] == {"n": 1, "mean": 1.0}
@@ -88,10 +108,16 @@ def test_jsonl_keeps_unicode_line_separators_inside_a_record(tmp_path: Path) -> 
 
     path = tmp_path / "cases.jsonl"
     path.write_text(
-        json.dumps({
-            "case_id": "a", "category": "extraction", "sessions": [],
-            "query": "Previous\u2028conversation",
-        }, ensure_ascii=False) + "\n",
+        json.dumps(
+            {
+                "case_id": "a",
+                "category": "extraction",
+                "sessions": [],
+                "query": "Previous\u2028conversation",
+            },
+            ensure_ascii=False,
+        )
+        + "\n",
         encoding="utf-8",
     )
     assert load_memory_benchmark(path)[0].query == "Previous\u2028conversation"
